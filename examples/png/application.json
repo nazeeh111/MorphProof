@@ -1,0 +1,12 @@
+{
+  "schema": "morphproof/application@1",
+  "entry": "decode:read",
+  "sources": ["decode.py", "png.py"],
+  "effects": "pure",
+  "regions": {
+    "png:undo_filter_sub": "byte-loop",
+    "png:undo_filter_up": "byte-loop",
+    "png:undo_filter_average": "byte-loop",
+    "png:undo_filter_paeth": "byte-loop"
+  }
+}

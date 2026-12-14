@@ -29,3 +29,5 @@ Issues = "https://github.com/nazeeh111/MorphProof/issues"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.pytest.ini_options]
+testpaths = ["tests"]

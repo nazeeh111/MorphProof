@@ -11,6 +11,17 @@ MorphProof compiles supported numerical Python to Rust and compares the referenc
   <img src="docs/current-studio/witness-1280.png" alt="The current MorphProof Studio opens the seeded omission with input [1.0], Python reference 1.0, candidate 0.0, and buttons for the failure and restored attempts.">
 </picture>
 
+## Profile an application
+
+Run a [complete PyPNG decoder workload](examples/png/README.md) to see
+calls, data volume, allocations and connected migration candidates. The
+[application contract](docs/applications.md) explains the observations
+and limits. Use trusted code and disposable local effects only.
+
+```sh
+morphproof survey examples/png/application.json --workload examples/png/probe.json -o runs/png
+```
+
 ## Replay a repair
 
 A short counterexample is useful for debugging. A repair that handles only

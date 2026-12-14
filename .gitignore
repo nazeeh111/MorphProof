@@ -16,3 +16,7 @@ runs/
 
 # Known-source native snapshots for this public synthetic worked example.
 !docs/presentation/native/**/*.so
+
+.stackplus-review/
+pytest-cache-files-*/
+.ruff_cache/

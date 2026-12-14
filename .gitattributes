@@ -11,3 +11,5 @@ examples/demo/repaired/** -text
 docs/presentation/*.json -text
 docs/presentation/**/*.json -text
 docs/presentation/*.svg -text
+
+examples/png/png.py -text

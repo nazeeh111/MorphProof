@@ -52,8 +52,12 @@ def main(argv=None):
     prep.add_argument("-o", "--output", type=Path, required=True)
     check = commands.add_parser("check-agent", help="Reject modified acceptance inputs")
     check.add_argument("task", type=Path)
+    from .app.survey import configure
+    configure(commands)
     args = parser.parse_args(argv)
     try:
+        if hasattr(args, "execute"):
+            return args.execute(args)
         if args.command == "inspect":
             from .inspection import inspect_repository
             result = json.dumps(inspect_repository(args.repository), indent=2) + "\n"
