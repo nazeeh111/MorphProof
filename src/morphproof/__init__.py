@@ -12,3 +12,10 @@ def transform(*args, **kwargs):
     """Translate a supported numeric Python module into a Rust extension."""
     from .transform import transform as run
     return run(*args, **kwargs)
+
+
+
+def replay(*args, **kwargs):
+    """Retest a complete saved campaign with two trusted modules."""
+    from .campaign import replay as run
+    return run(*args, **kwargs)

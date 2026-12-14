@@ -26,7 +26,7 @@ Then return to the repository root:
 morphproof check-agent runs/agent-task
 morphproof verify runs/agent-task/acceptance/reference.py runs/native/candidate.py \
   --contract runs/agent-task/acceptance/contract.json -o runs/repaired --budget 256
-python runs/failed/replay.py runs/agent-task/acceptance/reference.py runs/native/candidate.py
+morphproof replay runs/agent-task/acceptance/reference.py runs/native/candidate.py --evidence runs/failed
 ```
 
 When changing Rust, rebuild using `morphproof.transform.build_candidate(Path(...))`
@@ -37,7 +37,7 @@ before verification. Loading an old binary is not verification of edited Rust.
 
 Open only the candidate working directory and provide the generated `TASK.md`,
 the failed report and counterexamples. The same `check-agent`, `verify` and
-`replay.py` commands apply. No model-specific protocol is required. This file
+`replay` commands apply. No model-specific protocol is required. This file
 handoff is the supported integration; MORPHPROOF does not invoke Claude Code
 or require a separate account.
 

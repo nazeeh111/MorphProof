@@ -6,3 +6,4 @@ recursive-include experiments *.py *.json *.md *.txt
 recursive-include experiments/upstream LICENSE
 prune examples/demo/native/target
 exclude experiments/*.partial.json
+include docs/presentation/worked-example.zip

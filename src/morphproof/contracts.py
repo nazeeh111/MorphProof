@@ -20,8 +20,12 @@ def discover(reference: Path) -> dict:
 
 
 def load_contract(path: Path) -> dict:
-    data = json.loads(Path(path).read_text())
-    if not isinstance(data, dict) or data.get("schema") != 1 or not isinstance(data.get("functions"), list) or not data["functions"]:
+    return validate_contract(json.loads(Path(path).read_text()))
+
+
+def validate_contract(data: dict) -> dict:
+    """One supported domain for CLI inputs, direct verification and replay."""
+    if not isinstance(data, dict) or type(data.get("schema")) is not int or data["schema"] != 1 or not isinstance(data.get("functions"), list) or not data["functions"]:
         raise ValueError("Expected schema 1 with a nonempty functions array")
     names = set()
     for f in data["functions"]:
