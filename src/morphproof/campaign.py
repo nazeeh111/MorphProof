@@ -7,10 +7,12 @@ import json
 import math
 from pathlib import Path
 
+from .contracts import unique_object
 from .oracle import (
     Worker,
     _artifact_hashes,
     _hash,
+    _keep_failure,
     _keyword_inputs,
     _validate,
     equivalent,
@@ -21,13 +23,6 @@ from .worker import decode
 def _canonical(value):
     # JSON comparisons keep -0.0 distinct from 0.0 and booleans distinct from numbers.
     return json.dumps(value, sort_keys=True, allow_nan=False)
-
-
-def _unique(pairs):
-    obj = dict(pairs)
-    if len(obj) != len(pairs):
-        raise ValueError("duplicate campaign JSON key")
-    return obj
 
 
 def _inputs(record, spec, *, minimized=False):
@@ -46,6 +41,84 @@ def _inputs(record, spec, *, minimized=False):
             continue
         raise ValueError("invalid float or nonfinite tag in saved input")
     return raw
+
+
+def _mismatch(spec, row, prefix=""):
+    left, right = row[prefix + "reference"], row[prefix + "candidate"]
+    for outcome in (left, right):
+        if not isinstance(outcome["type"], str) or outcome["kind"] not in ("return", "exception"):
+            raise ValueError("invalid saved observation")
+        if outcome["kind"] == "exception":
+            if not isinstance(outcome["message"], str):
+                raise ValueError("invalid saved exception")
+        elif outcome["type"] == "float" and type(decode(outcome["value"])) is not float:
+            raise ValueError("invalid saved float")
+    if left["kind"] == "return" and left["type"] != spec["output"]:
+        raise ValueError("recorded reference violates the contract")
+    return not equivalent(left, right, spec.get("rtol", 0.0), spec.get("atol", 0.0))
+
+
+def _check_counts(record, counts, status):
+    for key, expected in counts.items():
+        if type(record[key]) is not int or record[key] != expected:
+            raise ValueError(f"inconsistent campaign count: {key}")
+    expected = "incompatible" if counts["failures"] or counts["api_failures"] else "compatible"
+    if status != expected:
+        raise ValueError("campaign status conflicts with the recorded calls")
+
+
+def _check_witnesses(spec, rows, summary):
+    """Reconstruct expected witness origins from independently recorded calls."""
+    origins, signatures, unique = [], set(), set()
+    failures = api_failures = keywords = 0
+    for row in rows:
+        mismatch = _mismatch(spec, row)
+        if row["call"] == "positional":
+            unique.add(_canonical(row["input"]))
+            if mismatch:
+                failures += 1
+                if _keep_failure(signatures, row["reference"], row["candidate"], row["family"]):
+                    origins.append(row)
+        else:
+            keywords += 1
+            if mismatch or row.get("candidate_binding_error") is True:
+                api_failures += 1
+                origins.append(row)
+
+    witnesses = summary["counterexamples"]
+    if not isinstance(witnesses, list) or len(witnesses) != len(origins):
+        raise ValueError("missing or extra campaign witnesses")
+    shrink = 0
+    for row, witness in zip(origins, witnesses):
+        count = witness["minimization_calls"]
+        if type(count) is not int or not 0 <= count <= 128 - shrink:
+            raise ValueError("invalid minimization count")
+        shrink += count
+        origin = {key: value for key, value in row.items() if key not in ("call", "candidate_binding_error")}
+        if row["call"] == "keyword":
+            origin["family"] = "keyword-api"
+        if any(_canonical(witness[key]) != _canonical(value) for key, value in origin.items()):
+            raise ValueError("witness differs from its originating case")
+        if ("case_index" in witness) != ("case_index" in row) or witness.get("keyword") != row.get("keyword"):
+            raise ValueError("witness has the wrong call mode")
+        _inputs(witness, spec, minimized=True)
+        if row["call"] == "keyword" and count:
+            raise ValueError("keyword witnesses are not minimized")
+        if count == 0 and any(
+            _canonical(witness["minimized_" + key]) != _canonical(row[key])
+            for key in ("input", "reference", "candidate")
+        ):
+            raise ValueError("unminimized witness differs from the recorded call")
+        if count and not _mismatch(spec, witness, "minimized_"):
+            raise ValueError("minimized observation does not reproduce a failure")
+
+    counts = {"tested": len(rows) - keywords, "api_tested": keywords,
+              "failures": failures, "api_failures": api_failures, "shrink_executions": shrink}
+    # Early v1 archives predate the unique-input metric.
+    if "unique_inputs" in summary:
+        counts["unique_inputs"] = len(unique)
+    _check_counts(summary, counts, summary["status"])
+    return counts
 
 
 def _plan(report, contract, cases, witnesses):
@@ -67,15 +140,11 @@ def _plan(report, contract, cases, witnesses):
     plan = []
     offset = 0
     reduced = []
+    totals = {}
     for spec, summary in zip(functions, report["functions"]):
         name = spec["name"]
         keywords = list(_keyword_inputs(spec))
-        if (
-            summary["name"] != name
-            or summary["tested"] != budget
-            or summary["api_tested"] != len(keywords)
-            or summary["status"] not in ("compatible", "incompatible")
-        ):
+        if summary["name"] != name or summary["errors"] != []:
             raise ValueError("incomplete campaign function")
         start = offset
         for index in range(budget + len(keywords)):
@@ -94,40 +163,24 @@ def _plan(report, contract, cases, witnesses):
                     raise ValueError("missing or reordered positional case")
             elif (
                 row["call"] != "keyword"
+                or "case_index" in row
+                or type(row.get("candidate_binding_error", False)) is not bool
                 or row["keyword"] != spec.get("parameter", "values")
                 or _canonical(values) != _canonical(keywords[index - budget])
             ):
                 raise ValueError("missing or changed keyword case")
             plan.append((spec, row, row["call"]))
+        counts = _check_witnesses(spec, cases[start:offset], summary)
+        if ("unique_inputs" in counts) != ("unique_inputs" in report["totals"]):
+            raise ValueError("inconsistent unique input accounting")
+        for field, count in counts.items():
+            totals[field] = totals.get(field, 0) + count
         for witness in summary["counterexamples"]:
-            if witness["function"] != name:
-                raise ValueError("witness belongs to a different function")
-            if "keyword" in witness:
-                matches = cases[start + budget : offset]
-            else:
-                index = witness["case_index"]
-                if type(index) is not int or not 0 <= index < budget:
-                    raise ValueError("invalid originating case for witness")
-                matches = [cases[start + index]]
-            if not any(
-                witness.get("keyword") == row.get("keyword")
-                and all(
-                    _canonical(row[key]) == _canonical(witness[key])
-                    for key in ("input", "reference", "candidate")
-                )
-                for row in matches
-            ):
-                raise ValueError("witness differs from its originating case")
-            _inputs(witness, spec, minimized=True)
             reduced.append(witness)
             plan.append((spec, witness, "minimized"))
-    positional = len(functions) * budget
-    if report["totals"]["tested"] != positional or report["totals"]["api_tested"] != offset - positional:
-        raise ValueError("inconsistent recorded call totals")
+    _check_counts(report["totals"], totals, report["status"])
     if offset != len(cases) or _canonical(reduced) != _canonical(witnesses):
         raise ValueError("extra cases or changed counterexamples")
-    if bool(reduced) != (report["status"] == "incompatible"):
-        raise ValueError("witness count disagrees with the recorded campaign status")
     return plan
 
 
@@ -137,7 +190,7 @@ def _load(directory, reference):
     def read(name):
         raw = (directory / name).read_bytes()
         identities[name] = hashlib.sha256(raw).hexdigest()
-        return json.loads(raw, object_pairs_hook=_unique)
+        return json.loads(raw, object_pairs_hook=unique_object)
 
     report = read("report.json")
     contract = read("contract.snapshot.json")
@@ -155,6 +208,8 @@ def _load(directory, reference):
         raise ValueError("saved contract differs from campaign")
     if identities["tested-cases.json"] != provenance["tested_cases_sha256"]:
         raise ValueError("tested calls differ from campaign")
+    if "counterexamples_sha256" in provenance and identities["counterexamples.json"] != provenance["counterexamples_sha256"]:
+        raise ValueError("counterexamples differ from campaign")
     return _plan(report, contract, cases, witnesses), identities
 
 
@@ -191,7 +246,6 @@ def replay(reference: Path, candidate: Path, evidence: Path) -> dict:
             left = ref.call(name, values, keyword=keyword)
             right = cand.call(name, values, keyword=keyword)
             a, b = left["outcome"], right["outcome"]
-            counts[kind] += 1
             problem = None
             if any(v.get("kind") not in ("return", "exception") for v in (a, b)):
                 problem = "worker_error"
@@ -203,6 +257,8 @@ def replay(reference: Path, candidate: Path, evidence: Path) -> dict:
                 a, b, spec.get("rtol", 0.0), spec.get("atol", 0.0)
             ):
                 problem = "mismatch"
+            if problem in (None, "mismatch"):
+                counts[kind] += 1
             if problem is None:
                 continue
             detail = {

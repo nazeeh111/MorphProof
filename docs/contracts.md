@@ -11,7 +11,8 @@ The independent verifier also compares Python candidates outside the compiler's
 syntax subset, provided their observable API fits the declared domain. It compares
 return types, binary64 values, signed zero, infinities, NaN class, and exception
 type/message. Tolerances default to exact equality and may only be explicitly
-changed in the user-reviewed contract. NaN payload bits, traceback text, timing,
+changed in the user-reviewed contract. A duplicate JSON key anywhere in a
+contract is refused before snapshots are written. NaN payload bits, traceback text, timing,
 side effects, object identity and undocumented exports are outside this contract.
 
 ```json
@@ -78,6 +79,11 @@ print(report["status"], report["planned"])  # compatible 398
    `candidate.snapshot.py` together. MorphProof checks the v1 source and
    contract identities, tested-case digest, function order, call counts,
    input domain, keyword names and witness records before execution.
+   Replay derives the first four distinct positional failure signatures
+   per function and every keyword failure from the saved calls. It checks
+   the expected witnesses in order, the reported statuses, failure counts
+   and shrink totals. New campaigns also hash the counterexample file.
+   Older v1 runs without this digest still get the structural checks.
    Campaigns that ended in error are incomplete. Correct the cause and run
    a new verification.
 2. The current reference must match the recorded source bytes. The candidate
@@ -88,7 +94,9 @@ print(report["status"], report["planned"])  # compatible 398
    comparison applies the declared tolerances.
 3. Replay runs the **saved inputs**, including duplicate calls. It counts
    positional and keyword cases separately, then runs the minimized examples
-   for each function. A compatible campaign with no minimized examples still
+   for each function. Counts include completed comparisons only. A worker
+   that fails at startup leaves all comparison counts at zero.
+   A compatible campaign with no minimized examples still
    replays all original cases. Intermediate shrink attempts were never saved
    and are excluded. [Delta debugging](https://www.debuggingbook.org/html/DeltaDebugger.html)
    explains why a reduced example is valuable for diagnosis.

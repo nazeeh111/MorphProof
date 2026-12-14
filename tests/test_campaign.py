@@ -125,7 +125,9 @@ class CampaignTests(unittest.TestCase):
         run = self.root / "repaired"
         path = run / "tested-cases.json"
         calls = json.loads(path.read_text())
-        calls[0]["reference"]["value"] = -0.0
+        # Keep the archived pair mutually consistent so preflight passes.
+        # Only fresh reference execution can reveal this observation drift.
+        calls[0]["reference"]["value"] = calls[0]["candidate"]["value"] = -0.0
         path.write_text(json.dumps(calls))
         report = run / "report.json"
         receipt = json.loads(report.read_text())
@@ -140,6 +142,7 @@ class CampaignTests(unittest.TestCase):
         result = self.call(self.root / "repaired", 1)
         self.assertEqual(result["status"], "error")
         self.assertEqual(result["error"]["candidate"]["kind"], "load_error")
+        self.assertFalse(any(result["totals"].values()))
 
     def test_new_evidence_short_contract_and_changed_source(self):
         run = self.root / "fresh"
@@ -188,3 +191,92 @@ class CampaignTests(unittest.TestCase):
                     ).hexdigest()
                     report.write_text(json.dumps(receipt))
                     self.call(run, 2)
+
+    def test_legacy_roster_cannot_drop_or_swap_witnesses_in_both_files(self):
+        run = self.root / "failed"
+        report = run / "report.json"
+        original = report.read_bytes()
+        with patch("morphproof.campaign.Worker", side_effect=AssertionError("unexpected execution")):
+            for mode in ("missing-positional", "missing-keyword", "swap", "shrink-total"):
+                with self.subTest(mode=mode):
+                    data = json.loads(original)
+                    kept = data["functions"][0]["counterexamples"]
+                    if mode == "missing-positional":
+                        kept.pop(0)
+                    elif mode == "missing-keyword":
+                        kept.pop()
+                    elif mode == "swap":
+                        kept[0], kept[1] = kept[1], kept[0]
+                    else:
+                        kept[0]["minimization_calls"] += 1
+                    report.write_text(json.dumps(data))
+                    (run / "counterexamples.json").write_text(json.dumps(kept))
+                    self.call(run, 2)
+
+    def test_inconsistent_function_and_aggregate_counts_refuse_before_workers(self):
+        run = self.root / "failed"
+        report = run / "report.json"
+        original = report.read_bytes()
+        with patch("morphproof.campaign.Worker", side_effect=AssertionError("unexpected execution")):
+            for location in ("summary", "totals"):
+                for field in ("tested", "failures", "unique_inputs", "shrink_executions",
+                              "api_tested", "api_failures", "status"):
+                    with self.subTest(location=location, field=field):
+                        data = json.loads(original)
+                        aggregate = data if field == "status" else data["totals"]
+                        target = data["functions"][0] if location == "summary" else aggregate
+                        target[field] = "compatible" if field == "status" else target[field] + 1
+                        report.write_text(json.dumps(data))
+                        self.call(run, 2)
+
+    def test_new_campaign_witness_digest_catches_changed_minimized_input(self):
+        run = self.root / "fresh"
+        contract = json.loads((self.root / "failed/contract.snapshot.json").read_text())
+        self.candidate.write_text(REFERENCE.replace("return total", "return 0.0"))
+        data = verify(self.reference, self.candidate, contract, run, budget=6)
+        witnesses = data["functions"][0]["counterexamples"]
+        witnesses[0]["minimized_input"] = [-1.0]
+        (run / "counterexamples.json").write_text(json.dumps(witnesses))
+        (run / "report.json").write_text(json.dumps(data))
+        with patch("morphproof.campaign.Worker", side_effect=AssertionError("unexpected execution")):
+            self.assertIn("counterexamples", self.call(run, 2))
+
+    def test_contract_with_duplicate_tolerances_refuses_before_snapshots(self):
+        contract = self.root / "contract.json"
+        destination = self.root / "fresh"
+        spec = '{"name":"energy","input":"list[float]","output":"float","atol":0.0,"atol":2.0}'
+        for body in ('{"schema":1,"functions":[' + spec + ']}',
+                     '{"schema":2,"schema":1,"functions":[]}'):
+            contract.write_text(body)
+            error = io.StringIO()
+            with contextlib.redirect_stderr(error):
+                code = main(["verify", str(self.reference), str(self.candidate),
+                             "--contract", str(contract), "-o", str(destination)])
+            self.assertEqual(code, 2)
+            self.assertIn("duplicate", error.getvalue())
+            self.assertFalse(destination.exists())
+
+    def test_invalid_build_receipt_exits_two_without_traceback(self):
+        receipt = self.root / "morphproof-build.json"
+        with patch("morphproof.campaign.Worker", side_effect=AssertionError("unexpected execution")):
+            for value in ([], {"artifacts": [{}], "sha256": {}}, {"artifacts": [12]}):
+                with self.subTest(receipt=value):
+                    receipt.write_text(json.dumps(value))
+                    message = self.call(self.root / "failed", 2)
+                    self.assertIn("build", message)
+                    self.assertNotIn("Traceback", message)
+
+    def test_keyword_binding_error_survives_identical_exception_text(self):
+        run = self.root / "signature"
+        contract = json.loads((self.root / "failed/contract.snapshot.json").read_text())
+        self.reference.write_text(
+            '''def energy(values):
+    raise TypeError("energy() got an unexpected keyword argument 'values'")
+'''
+        )
+        self.candidate.write_text(self.reference.read_text().replace("(values)", "(renamed)"))
+        report = verify(self.reference, self.candidate, contract, run, budget=1)
+        self.assertEqual(report["totals"]["api_failures"], 3)
+        self.assertEqual(self.call(run, 1)["totals"]["mismatches"], 6)
+        self.candidate.write_bytes(self.reference.read_bytes())
+        self.assertEqual(self.call(run, 0)["planned"], 7)
