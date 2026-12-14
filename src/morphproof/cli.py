@@ -31,6 +31,16 @@ def main(argv=None):
     verify.add_argument("--budget", type=int, default=128)
     verify.add_argument("--seed", type=int, default=0)
     verify.add_argument("--strategy", choices=["adaptive", "random", "boundary", "uniform"], default="boundary", help="boundary is the evidence-backed default; adaptive is experimental")
+    replay = commands.add_parser(
+        "replay",
+        help="Retest every recorded call and minimized witness against a repair",
+        description="Read a complete evidence directory as data. Execute only your two trusted modules. "
+                    "Exit 0 for agreement on all saved calls, 1 for mismatch or worker error, "
+                    "2 for invalid evidence or changed files.",
+    )
+    replay.add_argument("reference", type=Path, help="Original trusted reference module, byte-for-byte")
+    replay.add_argument("candidate", type=Path, help="Current trusted Python module or generated wrapper")
+    replay.add_argument("--evidence", type=Path, required=True, help="A prior verify or transform evidence directory")
     studio = commands.add_parser("studio", help="Render or serve local evidence")
     studio.add_argument("run", type=Path)
     studio.add_argument("--serve", action="store_true")
@@ -82,6 +92,11 @@ def main(argv=None):
             render_studio(args.output)
             print(json.dumps({"status":result["status"], "totals":result["totals"], "report":str(args.output / "report.json")}, indent=2))
             return 0 if result["status"] == "compatible" else 1
+        elif args.command == "replay":
+            from .campaign import replay as replay_campaign
+            report = replay_campaign(args.reference, args.candidate, args.evidence)
+            print(json.dumps(report, indent=2, allow_nan=False))
+            return 0 if report["status"] == "compatible" else 1
         elif args.command == "studio":
             from .studio import render_studio, serve
             if args.serve:

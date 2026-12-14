@@ -15,6 +15,7 @@ import subprocess
 import sys
 import threading
 
+from .contracts import load_contract, unique_object, validate_contract
 from .inputs import Selector
 from .worker import decode, encode
 
@@ -38,7 +39,8 @@ class Worker:
             if not ready.get("ready"):
                 self.error = ready.get("error", {"kind": "load_error", "message": "worker did not become ready"})
         except (OSError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
-            self.error = {"kind": "load_error", "type": type(exc).__name__, "message": str(exc)}
+            kind = "timeout" if isinstance(exc, TimeoutError) else "load_error"
+            self.error = {"kind": kind, "phase": "startup", "type": type(exc).__name__, "message": str(exc)}
             self.close()
 
     def _read_lines(self):
@@ -126,19 +128,21 @@ def _artifact_hashes(candidate):
         return {}
     if manifest.is_symlink():
         raise ValueError("build manifest must not be a symlink")
-    data = json.loads(manifest.read_text())
+    data = json.loads(manifest.read_text(), object_pairs_hook=unique_object)
+    if not isinstance(data, dict):
+        raise ValueError("build manifest must be a JSON object")
     if data.get("built", True) is not True:
         raise ValueError("build receipt is not a successful build; rebuild the incomplete candidate")
     paths = data.get("artifacts")
     if not isinstance(paths, list) or not paths or len(paths) > 100:
         raise ValueError("build manifest artifacts must contain 1 to 100 relative paths")
+    if not all(isinstance(path, str) for path in paths):
+        raise ValueError("build artifact paths must be strings")
     hashes = {"morphproof-build.json": _hash(manifest)}
     expected = data.get("sha256")
     if expected is not None and (not isinstance(expected, dict) or set(expected) != set(paths)):
         raise ValueError("build receipt hash identities must match its artifacts")
     for value in paths:
-        if not isinstance(value, str):
-            raise ValueError("build artifact paths must be strings")
         relative = Path(value)
         if relative.is_absolute() or ".." in relative.parts or not relative.parts:
             raise ValueError("build artifact paths must stay within the candidate directory")
@@ -159,32 +163,23 @@ def _validate(contract, budget, seed):
         raise ValueError("budget must be an integer between 1 and 100000 per function")
     if isinstance(seed, bool) or not isinstance(seed, int):
         raise ValueError("seed must be an integer")
-    if not isinstance(contract, dict) or type(contract.get("schema")) is not int or contract.get("schema") != 1:
-        raise ValueError("contract schema must be 1")
-    functions = contract.get("functions")
-    if not isinstance(functions, list) or not functions:
-        raise ValueError("contract must declare at least one function")
-    names = set()
-    for item in functions:
-        if not isinstance(item, dict):
-            raise ValueError("each declared function must be an object")
-        name = item.get("name")
-        if not isinstance(name, str) or not name.isidentifier() or name in names:
-            raise ValueError("function names must be unique Python identifiers")
-        names.add(name)
-        if not isinstance(item.get("parameter", "values"), str) or not item.get("parameter", "values").isidentifier():
-            raise ValueError("parameter must be a Python identifier")
-        if not isinstance(item.get("allow_nonfinite", True), bool):
-            raise ValueError("allow_nonfinite must be a boolean")
-        if item.get("input") != "list[float]" or item.get("output") != "float":
-            raise ValueError("supported contract is one list[float] argument and float result")
-        length = item.get("max_length", 256)
-        if isinstance(length, bool) or not isinstance(length, int) or not 0 <= length <= 10000:
-            raise ValueError("max_length must be an integer between 0 and 10000")
-        for key in ("rtol", "atol"):
-            tolerance = item.get(key, 0.0)
-            if isinstance(tolerance, bool) or not isinstance(tolerance, (int, float)) or not math.isfinite(tolerance) or tolerance < 0:
-                raise ValueError(f"{key} must be finite and nonnegative")
+    validate_contract(contract)
+
+
+def _keyword_inputs(spec):
+    for values in ([], [0.0], [1.0, -1.0]):
+        if len(values) <= spec.get("max_length", 256):
+            yield values
+
+
+def _keep_failure(seen, reference, candidate, family):
+    """v1 shrinks the first positional case for up to four distinct signatures."""
+    signature = (reference["kind"], reference["type"], reference.get("message"),
+                 candidate["kind"], candidate["type"], candidate.get("message"), family)
+    if signature in seen or len(seen) >= 4:
+        return False
+    seen.add(signature)
+    return True
 
 
 def _shrink(values, mismatch, remaining):
@@ -248,8 +243,8 @@ def verify(reference: Path, candidate: Path, contract: dict, output: Path, budge
         raise ValueError("reference and candidate must be existing Python module files")
     if reference == candidate:
         raise ValueError("reference and candidate must be different files")
-    if (output / "report.json").exists():
-        raise FileExistsError("evidence report already exists; choose a fresh output directory")
+    if output.exists() and any(output.iterdir()):
+        raise FileExistsError("evidence directory is not empty; choose a fresh output directory")
     output.mkdir(parents=True, exist_ok=True)
     source = reference.read_text()
     ref_hash, cand_hash = _hash(reference), _hash(candidate)
@@ -263,8 +258,11 @@ def verify(reference: Path, candidate: Path, contract: dict, output: Path, budge
         "artifact_sha256": artifact_hashes,
     }
     # Snapshot individual source bytes, never copy an unbounded repository.
-    (output / "reference.snapshot.py").write_bytes(reference.read_bytes())
-    (output / "candidate.snapshot.py").write_bytes(candidate.read_bytes())
+    # Claim the first snapshot exclusively, including when two writers race
+    # to use the same empty directory.
+    for name, path in (("reference", reference), ("candidate", candidate)):
+        with (output / f"{name}.snapshot.py").open("xb") as stream:
+            stream.write(path.read_bytes())
     _atomic_json(output / "contract.snapshot.json", contract)
     report = {
         "schema": 1, "status": "compatible", "functions": [], "provenance": provenance,
@@ -317,10 +315,8 @@ def verify(reference: Path, candidate: Path, contract: dict, output: Path, budge
                     continue
                 result["failures"] += 1
                 result["status"] = "incompatible"
-                signature = (a.get("kind"), a.get("type"), a.get("message"), b.get("kind"), b.get("type"), b.get("message"), challenge.family)
-                if signature in failure_signatures or len(result["counterexamples"]) >= 4:
+                if not _keep_failure(failure_signatures, a, b, challenge.family):
                     continue
-                failure_signatures.add(signature)
                 observed = {}
                 def mismatch(values):
                     x = ref.call(name, values)["outcome"]
@@ -344,9 +340,7 @@ def verify(reference: Path, candidate: Path, contract: dict, output: Path, budge
                 result["counterexamples"].append(counterexample)
                 all_counterexamples.append(counterexample)
             if result["status"] != "error":
-                for values in [[], [0.0], [1.0, -1.0]]:
-                    if len(values) > spec.get("max_length", 256):
-                        continue
+                for values in _keyword_inputs(spec):
                     keyword = spec.get("parameter", "values")
                     left = ref.call(name, values, keyword=keyword)
                     right = cand.call(name, values, keyword=keyword)
@@ -368,7 +362,11 @@ def verify(reference: Path, candidate: Path, contract: dict, output: Path, budge
                         result["errors"].append({"reason": "invalid_reference_contract", "message": f"declared {spec['output']} result, reference returned {a.get('type')}",
                                                  "input": encode(values), "keyword": keyword, "reference": a, "candidate": b})
                         break
-                    if not equivalent(a, b, spec.get("rtol", 0.0), spec.get("atol", 0.0)):
+                    if right.get("binding_error"):
+                        # Retain a signature mismatch even when both callables raise
+                        # indistinguishable TypeErrors for different reasons.
+                        tested_cases[-1]["candidate_binding_error"] = True
+                    if right.get("binding_error") or not equivalent(a, b, spec.get("rtol", 0.0), spec.get("atol", 0.0)):
                         result["status"] = "incompatible"
                         result["api_failures"] += 1
                         counterexample = {"function": name, "family": "keyword-api", "keyword": keyword,
@@ -402,9 +400,10 @@ def verify(reference: Path, candidate: Path, contract: dict, output: Path, budge
     _atomic_json(output / "counterexamples.json", all_counterexamples)
     _atomic_json(output / "tested-cases.json", tested_cases)
     report["provenance"]["tested_cases_sha256"] = _hash(output / "tested-cases.json")
+    report["provenance"]["counterexamples_sha256"] = _hash(output / "counterexamples.json")
     report["artifacts"] = {"cases": "tested-cases.json", "counterexamples": "counterexamples.json",
                            "reference": "reference.snapshot.py", "candidate": "candidate.snapshot.py", "contract": "contract.snapshot.json", "replay": "replay.py"}
-    (output / "replay.py").write_text('''"""Replay saved counterexamples against a repaired candidate.
+    (output / "replay.py").write_text('''"""Replay the saved campaign and minimized counterexamples against a repaired candidate.
 Usage: python replay.py reference.py candidate.py
 Requires an installed morphproof package.
 """
@@ -420,9 +419,25 @@ if __name__ == "__main__":
 
 
 def replay_cases(reference: Path, candidate: Path, cases: Path, contract: Path) -> bool:
-    """Return whether the candidate now matches the reference on saved failures."""
-    specs = {item["name"]: item for item in json.loads(Path(contract).read_text())["functions"]}
-    records = json.loads(Path(cases).read_text())
+    """Run complete evidence for generated scripts. Retain detached witness replay."""
+    cases, contract = Path(cases).resolve(), Path(contract).resolve()
+    if cases.name == "counterexamples.json" and (
+        contract.name == "contract.snapshot.json" or (cases.parent / "report.json").exists()
+    ):
+        if contract != cases.with_name("contract.snapshot.json"):
+            raise ValueError("replay requires the campaign's own contract snapshot")
+        from .campaign import replay
+        try:
+            result = replay(reference, candidate, cases.parent)
+        except (OSError, ValueError) as exc:
+            print("morphproof: " + str(exc), file=sys.stderr)
+            return False
+        print(json.dumps(result, allow_nan=False))
+        return result["status"] == "compatible"
+    specs = {item["name"]: item for item in load_contract(contract)["functions"]}
+    records = json.loads(cases.read_text(), object_pairs_hook=unique_object)
+    if not isinstance(records, list) or not records:
+        return False
     ref, cand = Worker(Path(reference)), Worker(Path(candidate))
     passed = True
     try:

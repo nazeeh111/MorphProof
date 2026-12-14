@@ -2,7 +2,7 @@
 
 A deliberately seeded Rust loop skips its first item. On the recorded input `[1.0]`, Python returns **1.0** and the Rust candidate returns **0.0**. Restoring the generated loop passes 64 fresh positional comparisons and 3 keyword checks. Those finite checks leave other inputs untested.
 
-[Inspect the recorded case](docs/presentation/README.md) · [Download the complete worked-example ZIP](https://raw.githubusercontent.com/nazeeh111/MorphProof/131f4aee72c32653d849a8f6c2462a522fa86537/docs/presentation/worked-example.zip) · [Run the workflow](#a-small-complete-workflow)
+[Replay a repair](#replay-a-repair) · [Inspect the recorded case](docs/presentation/README.md) · [Download the complete worked-example ZIP](https://raw.githubusercontent.com/nazeeh111/MorphProof/131f4aee72c32653d849a8f6c2462a522fa86537/docs/presentation/worked-example.zip) · [Run the workflow](#a-small-complete-workflow)
 
 MorphProof compiles supported numerical Python to Rust and compares the reference and candidate in separate processes. Studio opens the recorded disagreement when one is available and lets you select the restored attempt, inspect the source and export either report. The recorded repair restored the generated source deterministically.
 
@@ -10,6 +10,33 @@ MorphProof compiles supported numerical Python to Rust and compares the referenc
   <source media="(max-width: 600px)" srcset="docs/current-studio/witness-390.png">
   <img src="docs/current-studio/witness-1280.png" alt="The current MorphProof Studio opens the seeded omission with input [1.0], Python reference 1.0, candidate 0.0, and buttons for the failure and restored attempts.">
 </picture>
+
+## Replay a repair
+
+A short counterexample is useful for debugging. A repair that handles only
+short lists can still fail the longer inputs. On the [recorded energy case](docs/presentation/README.md),
+a candidate that returns zero for lists of length three or more passes all
+five saved witnesses and fails **nine** of the original calls.
+
+Try the complete replay from a source checkout with Python 3.10+. The
+following comparison uses two trusted Python implementations and the existing
+[three-function campaign](examples/demo/README.md). No compiler is needed.
+
+```sh
+python -m pip install -e .
+morphproof replay examples/kernels.py examples/alternate.py --evidence examples/demo/failed
+```
+
+The [alternate implementation](examples/alternate.py) matched all **398**
+saved comparisons, including 384 positional calls, 9 keyword calls and 5
+minimized examples. The JSON report separates these counts. A mismatch
+identifies the call, its input and both fresh outcomes.
+
+Use your own original file and current candidate as the two module paths.
+Replay reads the prior campaign as data and starts each explicitly supplied
+module in its own process. **Run trusted code only.** Keep the six
+[evidence files](docs/contracts.md#replay-a-campaign) together. After a
+successful replay, run a fresh `verify` campaign to exercise new inputs.
 
 ## A small, complete workflow
 

@@ -1,6 +1,7 @@
 """Explicit, reviewable contract discovery. No inferred universal guarantees."""
 import ast
 import json
+import sys
 from pathlib import Path
 
 
@@ -19,9 +20,21 @@ def discover(reference: Path) -> dict:
                            "note":"Types and domain are a proposed bounded contract, not inferred facts."})
 
 
+def unique_object(pairs):
+    """A repeated key would silently change the contract or recorded evidence."""
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("duplicate JSON key in contract or evidence")
+    return obj
+
+
 def load_contract(path: Path) -> dict:
-    data = json.loads(Path(path).read_text())
-    if not isinstance(data, dict) or data.get("schema") != 1 or not isinstance(data.get("functions"), list) or not data["functions"]:
+    return validate_contract(json.loads(Path(path).read_text(), object_pairs_hook=unique_object))
+
+
+def validate_contract(data: dict) -> dict:
+    """One supported domain for CLI inputs, direct verification and replay."""
+    if not isinstance(data, dict) or type(data.get("schema")) is not int or data["schema"] != 1 or not isinstance(data.get("functions"), list) or not data["functions"]:
         raise ValueError("Expected schema 1 with a nonempty functions array")
     names = set()
     for f in data["functions"]:
@@ -42,6 +55,6 @@ def load_contract(path: Path) -> dict:
             raise ValueError("max_length must be an integer from 0 to 10000")
         for key in ("rtol", "atol"):
             value = f.get(key, 0.)
-            if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value < float("inf"):
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= sys.float_info.max:
                 raise ValueError(key + " must be finite and nonnegative")
     return data
