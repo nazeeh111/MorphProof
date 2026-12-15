@@ -29,6 +29,14 @@ development and independent execution evidence.
 | grid | A square built-in list of boolean rows, side 1–4096, with optional width | A handwritten Rust scorer provided in the manifest. Packs bytes and returns a signed 64-bit score |
 | byte-loop | Stride, current bytearray, previous bytes or bytearray, output is current | Ordered in-place loop with checked signed 64-bit arithmetic, byte writes masked with 255. Stride is 1–65535, lengths are equal and 1–2³¹, and previous is distinct. Valid indices and no integer overflow are required |
 
+For an array operation spelled with `np`, use one unambiguous top-level
+`import numpy as np`. A conditional import, an assignment of an unrelated
+object to `np`, or a rebound builtin can change the source operation.
+The checker declines these cases. Ordinary and quoted `list[int]` annotations
+require `int-reduce`. A declared float list conflicts with that integer
+contract. These static checks do not resolve runtime aliases, arbitrary
+type annotations or dependency modifications.
+
 The Rust implementation uses typed slices and a small C ABI. Only the
 generated bridge constructs slices. It requires valid, disjoint buffers
 for each call, held alive through the call. The Python runtime holds the

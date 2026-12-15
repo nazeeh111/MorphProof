@@ -72,19 +72,29 @@ def definitions(tree):
         "OverflowError",
     }
 
-    def imports(stmt):
+    def imports(stmt, *, direct=False):
         for item in stmt.names:
             if item.name == "*":
                 raise UnsupportedSource("Unresolved wildcard imports")
             key = item.asname or item.name.split(".")[0]
-            names[key] = None
+            # A name alone does not identify a NumPy operation. Require
+            # exactly one unambiguous direct import for this namespace.
+            numpy = (
+                direct
+                and key == "np"
+                and key not in names
+                and isinstance(stmt, ast.Import)
+                and item.name == "numpy"
+                and item.asname == "np"
+            )
+            names[key] = item if numpy else None
 
     for stmt in tree.body:
         if isinstance(stmt, (ast.FunctionDef, ast.ClassDef, ast.AsyncFunctionDef)):
             key = stmt.name
             names[key] = None if key in names else stmt
         elif isinstance(stmt, (ast.Import, ast.ImportFrom)):
-            imports(stmt)
+            imports(stmt, direct=True)
         else:
             # Imports, exception targets and pattern captures also bind
             # module names. They are not ordinary Name(Store) nodes.
@@ -102,9 +112,34 @@ def definitions(tree):
                     names[n.id] = None
                 if isinstance(n, (ast.FunctionDef, ast.ClassDef, ast.AsyncFunctionDef)):
                     names[n.name] = None
+    for expr in ast.walk(tree):
+        if isinstance(expr, ast.NamedExpr) and isinstance(expr.target, ast.Name):
+            # Defaults and decorators can bind globals while defining
+            # an unrelated function. Conservative if the scope is nested.
+            names[expr.target.id] = None
     if blocked.intersection(names):
         raise UnsupportedSource("Shadowed builtin at module scope")
     return names
+
+
+def list_element(node):
+    """Recognize ordinary, postponed and quoted list annotations without evaluation."""
+    if not isinstance(node, ast.FunctionDef) or len(node.args.args) != 1:
+        return None
+    note = node.args.args[0].annotation
+    if isinstance(note, ast.Constant) and type(note.value) is str:
+        try:
+            note = ast.parse(note.value.strip(), mode="eval").body
+        except SyntaxError:
+            return None
+    if isinstance(note, ast.Subscript) and ast.unparse(note.value) in (
+        "list",
+        "List",
+        "typing.List",
+        "builtins.list",
+    ):
+        return ast.unparse(note.slice)
+    return None
 
 
 def generate(manifest, files):
@@ -127,7 +162,33 @@ def generate(manifest, files):
             if (not requested or key in requested) and isinstance(
                 node, (ast.FunctionDef, ast.ClassDef)
             ):
-                functions[key] = node
+                elem = list_element(node)
+                if (
+                    elem in ("int", "builtins.int")
+                    and requested.get(key) != "int-reduce"
+                ):
+                    declined[key] = (
+                        "A list[int] entry requires an explicit int-reduce contract"
+                    )
+                elif (
+                    elem in ("float", "builtins.float")
+                    and requested.get(key) == "int-reduce"
+                ):
+                    declined[key] = (
+                        "An int-reduce contract conflicts with the declared float elements"
+                    )
+                elif (
+                    requested.get(key) == "array"
+                    and any(
+                        isinstance(n, ast.Name) and n.id == "np" for n in ast.walk(node)
+                    )
+                    and not isinstance(names.get("np"), ast.alias)
+                ):
+                    declined[key] = (
+                        "Use a single top-level import numpy as np with no rebinding"
+                    )
+                else:
+                    functions[key] = node
     code = [HEADER, RUST_NUMERIC]
     if "rust" in manifest:
         code.append(
@@ -188,11 +249,6 @@ def generate(manifest, files):
                 meta = dict(kind="byte-loop", params=params)
             else:
                 params = signature(node, 1)
-                note = node.args.args[0].annotation
-                if note and ast.unparse(note) == "list[int]":
-                    raise UnsupportedSource(
-                        "A list[int] entry requires an explicit int-reduce contract"
-                    )
                 special = (
                     builtin(node, params[0], symbol)
                     if kind in ("auto", "reduce")

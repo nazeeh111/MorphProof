@@ -2,7 +2,7 @@
 
 A whole-application comparison changed which code was worth moving. In the
 PyPNG workload, moving all four scanline filters together delivered **17.03×**
-the original warm decode speed. Replacing just the hottest filter delivered
+the original in-process decode speed. Replacing just the hottest filter delivered
 **1.73×**. On the NumPy workload, the fused, borrowed map reached **5.73×**.
 The original telemetry search kept Python. **None of the two prospective
 repository selections switched.** The three coding agents produced nearly
@@ -12,6 +12,11 @@ These are small, purposive experiments. The public development set includes
 real PyPNG and python-qrcode modules and two constructed applications. All
 development challenges were visible. There is no claim of general speedup,
 research priority, complete repository translation or formal equivalence.
+
+[Direct library comparisons](direct.md) later tested the chosen plan
+against Pillow, optimized NumPy or SciPy in the same timing pairs. That
+separate run also recorded the actual Python and Rust paths for every
+request and the costs of 81 development trials.
 
 ## Reproduce and check
 
@@ -44,6 +49,10 @@ replications even when the outcomes look similar.
 
 ## Whole-entry measurements
 
+Python measurements start at the public call after import and attachment
+in a fresh worker. The first call is included. Each worker executes one
+ordered list with no additional Python warmup pass.
+
 Numbers are original time divided by candidate time. The statistic is the
 median of five alternating **paired** ratios. It can differ from dividing
 two medians. Require four wall-time wins and at least 1.05× on both elapsed
@@ -63,7 +72,7 @@ Two reached the substantial threshold. The QR scoring functions were
 generated bindings. Two successful cases used generated algorithm code.
 Each library comparison has its own paired original. The alternatives are
 checked on the same calls. There is no direct paired Rust-versus-library
-race in these rows. In particular, importing SciPy and allocating an array
+race in these first rows. See the [later direct experiment](direct.md). In particular, importing SciPy and allocating an array
 for tiny calls has a real cost. A faster library may be the better choice.
 
 Between the freeze commit and afbf02a, the source tree under `src`, all

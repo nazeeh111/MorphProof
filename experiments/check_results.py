@@ -221,6 +221,12 @@ def check_sequence(data, plan):
             len(trace[k]) == 3 * n and all(len(r) == len(members) for r in trace[k]), k
         )
     total = [0] * len(members)
+    successes = trace["successful"]
+    check(
+        len(successes) == n and all(len(row) == len(members) for row in successes),
+        "Missing return counters",
+    )
+    returned = [set() for _ in members]
     kept = []
     for i in range(3 * n):
         fallback = bool(
@@ -238,7 +244,15 @@ def check_sequence(data, plan):
             )
             total[j] += 0 if host else units
             check(trace["python"][i][j] == (count if host else 0), "Host route")
+            if i < n:
+                now = successes[i][j]
+                check(type(now) is int, "Invalid return counter")
+                delta = now - (successes[i - 1][j] if i else 0)
+                check(0 <= delta <= (0 if host else count), "Native return count")
+                if delta:
+                    returned[j].add(data["request_ids"][i])
         check(total == trace["native"][i], "Native route")
+    check(all(len(ids) >= 2 for ids in returned), "Insufficient native returns")
     check(kept == data["retained_requests"], "Retained calls")
     check(trace["profiled_python"] == trace["python"][:n], "Profile path")
     check(
@@ -562,6 +576,80 @@ def node_examples():
         paired(dict(summary=summary, pairs=pairs))
 
 
+def audit():
+    failed = load("first-direct-panel.json")
+    check(
+        failed["conclusion"] == "failure"
+        and len([x for x in failed["jobs"] if x["conclusion"] == "failure"]) == 6,
+        "Missing failed jobs",
+    )
+    method = "ac89bf26ff5601d98a58de71141adb61e6f3ae750ca7b2e46ca67f8753975962"
+    first = load("first-direct-completed-jobs.json")
+    check(first["commit"] == failed["headSha"], "First panel revision")
+    panel(first["checks"], method, ("qr",))
+    data = load("github-audit.json")
+    jobs = data["checks"]
+    revision = "b32fd23e0d12019843abe42eb7df5d1c5e9c9eba"
+    check(
+        data["commit"] == revision
+        and len(jobs) == 10
+        and all(r["conclusion"] == "success" for r in jobs.values()),
+        "Incomplete replication",
+    )
+    apps = ("png", "qr", "array", "telemetry", "stream", "mixed", "subarray")
+    print("Direct comparisons and route evidence")
+    panel(jobs, method, apps)
+    for app in apps:
+        records = jobs[f"regions ({app})"]["notices"]
+        check(
+            records[-1]["environment"]["commit"] == revision
+            and "development" in records[0],
+            app + " provenance",
+        )
+        check(
+            len(records[-3]) == 11 and records[-3]["joint"] == records[-3]["fixed"],
+            app + " policy result",
+        )
+        direct = (
+            next(r["direct"] for r in records if "direct" in r)
+            if app not in ("qr", "telemetry")
+            else None
+        )
+        if direct:
+            check(direct["status"] == "compatible", app + " direct comparison")
+    for result in (data, first):
+        records = result["checks"]["portability"]["notices"]
+        table = next(r for r in records if isinstance(r, dict) and "node_trial" in r)
+        for name, score in table["node_trial"].items():
+            a, b = name.split("_over_")
+            pairs = [
+                dict(
+                    original_ns=r[a][0],
+                    candidate_ns=r[b][0],
+                    original_cpu_ns=r[a][1],
+                    candidate_cpu_ns=r[b][1],
+                )
+                for r in table["samples"]
+            ]
+            paired(dict(summary=score, pairs=pairs))
+        for row in table["samples"]:
+            check(
+                row["rust"][4] == 2 * (table["passes"] + 7)
+                and row["loop"][4] == row["map"][4] == 0,
+                "Node native counters",
+            )
+        paired(
+            next(
+                r for r in records if isinstance(r, dict) and "pillow_vs_selection" in r
+            )
+        )
+        cascade = next(r for r in records if isinstance(r, dict) and "cascade" in r)
+        check(
+            paired(cascade)["useful"] and cascade["rollback"] == "compatible",
+            "Map pipeline",
+        )
+
+
 def main():
     check(load("github-first.json")["commit"] == FROZEN, "Wrong first run")
     jobs = load("github-replication.json")["checks"]
@@ -574,6 +662,7 @@ def main():
     external()
     installed()
     node_examples()
+    audit()
     local()
     ablation = json.loads(gzip.decompress((BASE / "sensitivity.json.gz").read_bytes()))
     check(ablation["subjects"]["control"]["first_detected"] is None, "Control mismatch")

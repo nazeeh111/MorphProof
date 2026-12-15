@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1] / "examples" / "telemetry"
         "match {}:\n    case {**max}: pass",
         "try:\n    pass\nexcept TypeError as max:\n    pass",
         "if True:\n    from builtins import *",
+        "def unused(x=(max := min)): pass",
     ],
 )
 def test_compound_statement_binding_shadows_builtin(prefix):
@@ -110,3 +111,34 @@ def send(values):
             b["receivers_by_call"][0][0]["identity"] = "2"
             with pytest.raises(ValueError, match="receiver"):
                 check_transfer(targets, plan, a, b, 2)
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "class Ops:\n    def abs(self, x): return -x\nnp = Ops()",
+        "import operator as np",
+        "if True:\n    import numpy as np",
+        "import numpy as np\nnp=object()",
+        "import numpy as np\nfrom pathlib import Path as np",
+    ],
+)
+def test_array_namespace_cannot_be_assumed(source):
+    raw = (source + "\ndef f(xs): return np.abs(xs)\n").encode()
+    _, targets, declined = generate({"regions": {"m:f": "array"}}, {"m.py": raw})
+    assert not targets and "numpy as np" in declined["m:f"]
+
+
+@pytest.mark.parametrize(
+    "annotation", ["list[int]", "'list[int]'", "typing.List[int]", '"List[int]"']
+)
+def test_quoted_integer_list_is_not_a_float_reduction(annotation):
+    raw = f"def f(xs: {annotation}): return sum(xs)\n".encode()
+    _, targets, declined = generate({}, {"m.py": raw})
+    assert not targets and "int-reduce" in declined["m:f"]
+
+
+def test_contradictory_integer_domain():
+    raw = b"def f(xs:'list[float]'):\n    total=0\n    for x in xs: total+=x\n    return total\n"
+    _, targets, declined = generate({"regions": {"m:f": "int-reduce"}}, {"m.py": raw})
+    assert not targets and "float" in declined["m:f"]

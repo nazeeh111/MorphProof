@@ -7,7 +7,7 @@ import inspect
 import io
 import json
 import math
-from pathlib import Path
+import os
 import sys
 import time
 
@@ -38,19 +38,23 @@ def emit(value):
 
 
 def main():
-    path = Path(sys.argv[1]).resolve()
+    # Stay inside the existing startup budget. The parent passes a resolved
+    # filename and all tracing must compare against that same absolute name.
+    path = os.path.realpath(sys.argv[1])
     capture = io.StringIO()
     try:
-        sys.path.insert(0, str(path.parent))
+        sys.path.insert(0, os.path.dirname(path))
         spec = importlib.util.spec_from_file_location("_morphproof_subject", path)
         if spec is None or spec.loader is None:
-            raise ImportError(f"cannot load {path.name}")
+            raise ImportError(f"cannot load {os.path.basename(path)}")
         module = importlib.util.module_from_spec(spec)
         sys.modules[spec.name] = module
         with contextlib.redirect_stdout(capture), contextlib.redirect_stderr(capture):
             # Compile these exact bytes. Timestamp/size-valid .pyc files can be
             # stale after rapid same-length repairs and would invalidate hashes.
-            exec(compile(path.read_bytes(), str(path), "exec"), module.__dict__)
+            with open(path, "rb") as source:
+                code = compile(source.read(), path, "exec")
+            exec(code, module.__dict__)
         emit({"ready": True})
     except BaseException as exc:
         emit({"ready": False, "error": {"kind": "load_error", "type": type(exc).__name__, "message": str(exc)}})
@@ -93,7 +97,7 @@ def main():
             previous = {}
 
             def trace(frame, event, arg):
-                if frame.f_code.co_filename == str(path):
+                if frame.f_code.co_filename == path:
                     if event == "line":
                         current = frame.f_lineno
                         covered.add(current)

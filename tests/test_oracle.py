@@ -73,9 +73,11 @@ class OracleTests(unittest.TestCase):
     def test_preserves_exception_semantics(self):
         self.ref.write_text("def energy(values):\n    if not values: raise ValueError('empty input')\n    return values[0]\n")
         self.cand.write_text("def energy(values):\n    if not values: raise ValueError('empty input')\n    return values[0]\n")
-        self.assertEqual(verify(self.ref, self.cand, CONTRACT, self.root / "evidence", budget=12)["status"], "compatible")
+        same = verify(self.ref, self.cand, CONTRACT, self.root / "evidence", budget=12)
+        self.assertEqual(same["status"], "compatible", same["functions"][0]["errors"])
         self.cand.write_text("def energy(values):\n    if not values: return 0.0\n    return values[0]\n")
-        self.assertEqual(verify(self.ref, self.cand, CONTRACT, self.root / "bad", budget=12)["status"], "incompatible")
+        different = verify(self.ref, self.cand, CONTRACT, self.root / "bad", budget=12)
+        self.assertEqual(different["status"], "incompatible", different["functions"][0]["errors"])
 
     def test_invalid_contracts_rejected(self):
         with self.assertRaises(ValueError):

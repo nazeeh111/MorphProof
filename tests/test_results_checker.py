@@ -53,6 +53,24 @@ def test_raw_selection_and_charges_are_recomputed():
         verify(record, choices, costs)
 
 
+def test_one_returning_request_or_a_return_on_a_host_route_is_insufficient():
+    checks = TOOLS["load"]("github-audit.json")["checks"]
+    notes = checks["regions (mixed)"]["notices"]
+    key = notes[-3]["joint"]
+    plan = notes[-1]["plans"][key]
+    data = next(r["fresh"] for r in notes if r.get("plan") == key)
+    check = TOOLS["check_sequence"]
+    check(data, plan)
+    rows = data["trace"]["successful"]
+    assert rows == [[0], [0], [1], [1], [2], [2], [2]]
+    rows[4:] = [[1], [1], [1]]
+    with pytest.raises(ValueError, match="Insufficient native returns"):
+        check(data, plan)
+    rows[0] = [1]
+    with pytest.raises(ValueError, match="Native return count"):
+        check(data, plan)
+
+
 def test_ci_records_fit_and_cannot_drop_a_trial():
     import json
 

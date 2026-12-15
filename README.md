@@ -12,11 +12,13 @@ can still lose to Python or NumPy.
 
 On the [first hosted development panel](experiments/results-v2/README.md),
 all four PyPNG filters together reached **17.03×** and a fused signal
-pipeline reached **5.73×** the original warm application speed. The
+pipeline reached **5.73×** the original in-process application speed. The
 original meter search kept Python. Neither prospective source selection
 deployed. In a separate [ten-image holdout](experiments/results-v2/external-darwin/README.md)
 none of the selected filters ran. MorphProof kept the original decoder.
 Short requests can regress even when total latency improves.
+[Direct comparisons](experiments/results-v2/direct.md) found that SciPy
+won on mixed telemetry and a simple indexed loop won on the Node sensor.
 
 Start your own [repository draft](docs/applications.md#starting-from-a-repository)
 with `morphproof init path/to/src --entry myapp.api:run -o runs/draft`.
@@ -65,7 +67,7 @@ python -I runs/delivery/recheck.py
 | [NumPy](examples/array) | Elementwise maps, separate or fused | NumPy reduction and report |
 | [Telemetry](examples/telemetry) | Float maps and bounded per-object updates | Channel registry and replies |
 | [Integer fold](examples/subarray) | Bounded list reductions in signed 64-bit arithmetic | Input validation and packing |
-| [Node](docs/node.md) | A declared Float64Array map through Node-API | Scalar export and rollback |
+| [Node](docs/node.md) | Up to eight fused Float64Array maps through Node-API | Scalar exports and rollback |
 
 The [application contract](docs/applications.md) tracks binary64 behavior,
 exceptions, mutation, ordered containers, aliases and declared effects.
