@@ -30,3 +30,18 @@ Installation resolves these projects independently. Refer to the installed distr
 Hypothesis remains a separately installed package; its MPL license does not replace the license of MORPHPROOF's original files. If modifying or vendoring a dependency, comply with that dependency's source and notice requirements.
 
 Research references and design context are documented in [research foundations](research.md).
+
+
+## Application migration fixtures
+
+- [PyPNG](../examples/png/README.md) retains the full MIT notice in png.py.
+- [python-qrcode](../examples/qr/README.md) includes unmodified upstream modules
+  for the tested encoder path and the original [copyright and redistribution terms](../examples/qr/LICENSE-qrcode).
+  scores.rs follows those penalties and travels with that notice.
+- [Rust Anything](../experiments/rust-anything/README.md) contributes the MIT
+  sweep driver and the basis of the paired selection rule. Preserve its
+  [license](../experiments/rust-anything/LICENSE-MIT).
+  The separately obtained colorsys port refers to CPython's PSF license.
+- [NumPy](https://numpy.org/doc/stable/license.html), [SciPy](https://scipy.org/),
+  and [Pillow](https://python-pillow.org/) are optional comparison dependencies.
+  They are installed independently and are not bundled in MorphProof.

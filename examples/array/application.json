@@ -1,0 +1,8 @@
+{
+  "schema": "morphproof/application@1",
+  "entry": "signal_app:report",
+  "sources": ["signal_app.py"],
+  "effects": "pure",
+  "dependencies": ["numpy"],
+  "regions": {"signal_app:offset":"array","signal_app:magnitude":"array","signal_app:squared":"array","signal_app:energy":"pipeline"}
+}

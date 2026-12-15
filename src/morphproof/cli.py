@@ -2,13 +2,14 @@
 import argparse
 import json
 import sys
+import subprocess
 from pathlib import Path
 from .contracts import discover, load_contract
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="morphproof", description="Change the implementation. Record compatibility evidence.")
-    parser.add_argument("--version", action="version", version="morphproof 0.1.0")
+    parser.add_argument("--version", action="version", version="morphproof 0.2.0")
     commands = parser.add_subparsers(dest="command", required=True)
     inventory = commands.add_parser("inspect", help="Inventory repository APIs, tests, docs and dependency manifests without execution")
     inventory.add_argument("repository", type=Path)
@@ -52,8 +53,14 @@ def main(argv=None):
     prep.add_argument("-o", "--output", type=Path, required=True)
     check = commands.add_parser("check-agent", help="Reject modified acceptance inputs")
     check.add_argument("task", type=Path)
-    from .app.survey import configure
+    from .app.commands import configure
     configure(commands)
+    from .node import configure as node_commands
+    node_commands(commands)
+    from .workbench import configure as workbench_commands
+    workbench_commands(commands)
+    from .mcp import configure as mcp_commands
+    mcp_commands(commands)
     args = parser.parse_args(argv)
     try:
         if hasattr(args, "execute"):
@@ -115,6 +122,6 @@ def main(argv=None):
             check(args.task)
             print("Acceptance snapshot unchanged")
         return 0
-    except (ValueError, OSError, RuntimeError, SyntaxError) as exc:
+    except (ValueError, OSError, RuntimeError, SyntaxError, subprocess.SubprocessError) as exc:
         print("morphproof: " + str(exc), file=sys.stderr)
         return 2

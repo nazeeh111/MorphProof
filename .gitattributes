@@ -13,3 +13,6 @@ docs/presentation/**/*.json -text
 docs/presentation/*.svg -text
 
 examples/png/png.py -text
+
+examples/qr/qrcode/** -text
+examples/qr/LICENSE-qrcode -text -whitespace

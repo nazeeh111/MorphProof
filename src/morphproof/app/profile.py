@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import inspect
 import sys
+import tracemalloc
 from collections import defaultdict
 from time import perf_counter_ns
 
@@ -19,6 +20,8 @@ def payload(x):
         return 8, 0
     if t is bool:
         return 1, 0
+    if t is list and x and type(x[0]) is list and x[0] and type(x[0][0]) is bool:
+        return len(x) * len(x[0]), 0
     if t is str:
         return len(x.encode("utf-8", errors="surrogatepass")), 0
     if t in (list, tuple) and (not x or type(x[0]) in (float, int)):
@@ -30,7 +33,8 @@ def payload(x):
 
 
 class Graph:
-    def __init__(self, root, names):
+    def __init__(self, root, names, *, memory=False):
+        self.memory = memory
         self.local = {str(root / path) for path in names}
         self.stack = []
         self.nodes = defaultdict(lambda: {"calls": 0, "inclusive_ns": 0, "self_ns": 0})
@@ -54,6 +58,8 @@ class Graph:
         if event == "call":
             if code not in self.cache:
                 symbol = getattr(code, "co_qualname", code.co_name)
+                if not hasattr(code, "co_qualname") and "self" in frame.f_locals:
+                    symbol = type(frame.f_locals["self"]).__qualname__ + "." + symbol
                 self.cache[code] = f"{frame.f_globals['__name__']}:{symbol}"
             name = self.cache[code]
             parent = self.stack[-1][0] if self.stack else "<workload>"
@@ -77,9 +83,24 @@ class Graph:
                 size, unknown = payload(x)
                 edge["argument_bytes"] += size
                 edge["unknown_objects"] += unknown
-            self.stack.append([name, edge, perf_counter_ns(), 0, now])
+            self.stack.append(
+                [
+                    name,
+                    edge,
+                    perf_counter_ns(),
+                    0,
+                    now,
+                    tracemalloc.get_traced_memory()[0] if self.memory else 0,
+                ]
+            )
         else:
-            name, edge, start, children, entered = self.stack.pop()
+            name, edge, start, children, entered, allocated = self.stack.pop()
+            if self.memory:
+                delta = tracemalloc.get_traced_memory()[0] - allocated
+                row = self.nodes[name]
+                row["positive_delta_bytes"] = row.get("positive_delta_bytes", 0) + max(
+                    delta, 0
+                )
             elapsed = now - start
             self.nodes[name]["inclusive_ns"] += elapsed
             self.nodes[name]["self_ns"] += max(0, elapsed - children)

@@ -47,7 +47,8 @@ types, exact binary64 values (signed zeros distinct, NaNs one class),
 byte content by SHA-256, argument mutation, and object aliases between
 arguments and results. Numeric arrays additionally record stride, length,
 writeability and overlapping memory. Identity is tracked for containers
-within a call. Scalar identity, traceback, finalizers, unreturned private
+within a call, including detached mutable children. Declared state registries
+add cross-call identity checks. Scalar identity, traceback, finalizers, unreturned private
 state, concurrency, dependencies outside the snapshot, and native I/O are
 outside this model. Python 3.10 may group methods with the same short name.
 No finite survey establishes equivalence.
@@ -71,10 +72,14 @@ side at a live account, queue or database. Results may contain the inputs.
 - Edge bytes estimate logical payload in each direction. A repeated buffer
   argument counts once per call. Numbers use eight bytes, UTF-8 strings
   their encoded length, arrays their buffer length and numeric sequences
-  eight bytes per item using the first item as a type proxy. Other objects
+  eight bytes per item using the first item as a type proxy. Boolean grids use the first row width as a proxy. Other objects
   count separately. These estimates are neither heap nor actual copy sizes.
 - `traced_peak_bytes` is the Python allocation peak during the separate
-  memory pass, including workload decoding and observation.
+  memory pass, including workload decoding and observation. The per-frame
+  `positive_delta_bytes` sums positive changes in traced live storage over
+  calls in this pass. It includes nested work, can count the same allocation
+  more than once and misses memory freed within a call. It is a ranking
+  signal, not an allocation total.
 - `regions` enumerates connected groups of up to four of the twelve hottest
   frames, ranked by combined self time, then crossing bytes. It describes
   possible cuts. Measure the end-to-end implementation before switching.

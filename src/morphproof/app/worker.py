@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import ctypes
 import importlib
+import importlib.util
 import inspect
 import io
 import os
@@ -10,7 +12,8 @@ import sys
 import tracemalloc
 from contextlib import nullcontext, redirect_stderr, redirect_stdout
 from pathlib import Path
-from time import perf_counter_ns
+from time import perf_counter_ns, process_time_ns
+from weakref import WeakKeyDictionary
 
 from .profile import Graph
 from .spec import arguments, canonical, digest, loads, module_path, observed
@@ -111,9 +114,12 @@ def load(root, manifest):
 
 def observe(function, row, effects, pure, profile):
     args, kwargs = arguments(row)
-    inspect.signature(function).bind(*args, **kwargs)
+    bound = inspect.signature(function).bind(*args, **kwargs)
+    bound.apply_defaults()
+    before = digest(canonical(observed(bound.arguments)))
     owners = []
-    before = digest(canonical(observed((args, kwargs), owners)))
+    observed((args, kwargs), owners)
+    cpu = process_time_ns()
     started = perf_counter_ns()
     with profile:
         try:
@@ -129,6 +135,7 @@ def observe(function, row, effects, pure, profile):
         else:
             outcome = {"returns": True}
     elapsed = perf_counter_ns() - started
+    cpu = process_time_ns() - cpu
     local = effects.state()
     if pure and any(local.values()):
         raise ValueError(f"{row['id']} produced undeclared local effects")
@@ -137,53 +144,205 @@ def observe(function, row, effects, pure, profile):
         id=row["id"],
         input_sha256=before,
         **outcome,
-        after=observed((args, kwargs, value), owners),
+        # Retain originally reachable objects, including a nested mutable
+        # child removed from a list that the caller could still hold.
+        after=observed((args, kwargs, value, tuple(owners)), owners),
         effects=local,
-    ), elapsed
+    ), (elapsed, cpu)
+
+
+class Registry:
+    """Independent observer for live state, with weak object identity across calls."""
+
+    def __init__(self, manifest):
+        self.roots = manifest.get("state", {})
+        self.ids = WeakKeyDictionary()
+        self.serial = 0
+
+    def snapshot(self):
+        result = {}
+        self.live = {}
+        for target, spec in self.roots.items():
+            module, name = target.split(":")
+            mod = importlib.import_module(module)
+            cls = getattr(mod, spec["class"])
+            registry = getattr(mod, name)
+            if type(registry) is not dict or len(registry) > spec["max_instances"]:
+                raise ValueError("State registry is not a bounded dict")
+            instances = {}
+            for key, obj in registry.items():
+                if type(key) not in (str, int) or type(obj) is not cls:
+                    raise ValueError("Invalid registered key or state instance")
+                if obj not in self.ids:
+                    self.serial += 1
+                    self.ids[obj] = self.serial
+                values = [getattr(obj, field) for field in spec["fields"]]
+                if not all(type(x) is float for x in values):
+                    raise ValueError("Invalid register type")
+                instances[key] = [self.ids[obj], values]
+                class_key = module + ":" + spec["class"]
+                self.live.setdefault(class_key, {})[str(self.ids[obj])] = digest(
+                    canonical(observed(values))
+                )
+            result[target] = instances
+        return observed(result)
+
+
+def counters(request):
+    if "candidate" not in request:
+        return {}
+    path = Path(request["candidate"])
+    targets = loads((path / "regions.json").read_bytes())["targets"]
+    lib = ctypes.PyDLL(str(path / loads((path / "build.json").read_bytes())["library"]))
+    functions = {}
+    for name, target in targets.items():
+        fn = getattr(lib, target["symbol"] + "_count")
+        fn.restype = ctypes.c_uint64
+        fn.argtypes = []
+        functions[name] = fn
+    return functions
+
+
+def install(request):
+    """Load the exact standalone binding in the experiment, including reviewed edits."""
+    if "candidate" not in request:
+        return None
+    directory = Path(request["candidate"])
+    spec = importlib.util.spec_from_file_location(
+        "_mp_binding", directory / "bindings.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    # Do not allow stale bytecode after same-size repairs.
+    exec(compile(Path(spec.origin).read_bytes(), spec.origin, "exec"), module.__dict__)
+    return module.Router(
+        directory, request["plan"], measure=request["mode"] == "profile"
+    ).enable()
+
+
+def peak_rss():
+    try:
+        import resource
+    except ImportError:
+        return None
+    size = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return size * (1 if sys.platform == "darwin" else 1024)
+
+
+def execute(request, root, effects):
+    manifest, rows = request["manifest"], request["rows"]
+    load_start = perf_counter_ns()
+    load(root, manifest)
+    load_ns = perf_counter_ns() - load_start
+    registry = Registry(manifest)
+    initial = registry.snapshot()
+    attach_start = perf_counter_ns()
+    counters_ = counters(request)
+    router = install(request)
+    attach_ns = perf_counter_ns() - attach_start
+    if registry.snapshot() != initial:
+        raise ValueError("Cutover changed initial state")
+    function = load(root, manifest)
+    if any(effects.state().values()):
+        raise ValueError("Entry module or binding produced effects at import")
+    graph = (
+        Graph(root, manifest["sources"], memory=request["mode"] == "memory")
+        if request["mode"] in ("profile", "memory")
+        else None
+    )
+    observations, times, cpu_times, route_history = [], [], [], []
+    result = {
+        "observations": observations,
+        "elapsed_ns": times,
+        "load_ns": load_ns,
+        "attach_ns": attach_ns,
+        "transitions": [],
+    }
+
+    def switch(action):
+        before = registry.snapshot()
+        start = perf_counter_ns()
+        action()
+        elapsed = perf_counter_ns() - start
+        after = registry.snapshot()
+        if canonical(before) != canonical(after):
+            raise ValueError(
+                f"State changed during {action.__name__} before any next call"
+            )
+        result["transitions"].append(
+            dict(
+                action=action.__name__,
+                elapsed_ns=elapsed,
+                state_sha256=digest(canonical(before)),
+                live=registry.live,
+            )
+        )
+
+    rollback = request.get("rollback")
+    if request["mode"] == "memory":
+        tracemalloc.start()
+    for i, row in enumerate(rows):
+        if router is not None and rollback is not None:
+            if i == rollback[0]:
+                switch(router.rollback)
+            if i == rollback[1]:
+                switch(router.enable)
+        observation, elapsed = observe(
+            function,
+            row,
+            effects,
+            manifest["effects"] == "pure",
+            graph or nullcontext(),
+        )
+        observation["state"] = registry.snapshot()
+        if rollback is not None:
+            result.setdefault("live_by_call", []).append(registry.live)
+        observations.append(observation)
+        times.append(elapsed[0])
+        cpu_times.append(elapsed[1])
+        if counters_:
+            route_history.append({k: n for k, fn in counters_.items() if (n := fn())})
+        if router is not None:
+            result.setdefault("success_by_call", []).append(
+                {k[8:]: n for k, n in router.counts.items() if k.startswith("success:")}
+            )
+    result["cpu_ns"] = cpu_times
+    if counters_:
+        result["native_by_call"] = route_history
+        result["abi"] = route_history[-1]
+    if router is not None:
+        switch(router.rollback)
+        result["routes"] = dict(router.counts)
+    if graph:
+        result["graph"] = graph.report()
+    if tracemalloc.is_tracing():
+        result["traced_peak_bytes"] = tracemalloc.get_traced_memory()[1]
+        tracemalloc.stop()
+    result["peak_rss_bytes"] = peak_rss()
+    if any(effects.state()["events"]):
+        raise ValueError("Effects after last observation")
+    return result
 
 
 def main():
     request = loads(sys.stdin.buffer.read())
     root = Path(request["root"])
-    manifest, rows = request["manifest"], request["rows"]
-    sys.path.insert(0, str(root))
     effects = Effects()
-    # NumPy's loader can start helper processes. Initialize the dependency before
-    # installing the application audit hook, only when the workload requires it.
-    if b'"$f64"' in canonical(rows):
+    # Load only explicitly admitted, installed libraries before the staged
+    # application is importable. Their startup is charged to worker time.
+    dependency_ns = perf_counter_ns()
+    for dependency in request["manifest"].get("dependencies", []):
+        importlib.import_module(dependency)
+    if b'"$f64"' in canonical(request["rows"]):
         import numpy  # noqa: F401
+    dependency_ns = perf_counter_ns() - dependency_ns
+    sys.path.insert(0, str(root))
     sys.addaudithook(effects)
     with (
         redirect_stdout(Stream(effects, "stdout")),
         redirect_stderr(Stream(effects, "stderr")),
     ):
-        function = load(root, manifest)
-        if any(effects.state().values()):
-            raise ValueError("Entry module produced effects at import")
-        graph = (
-            Graph(root, manifest["sources"]) if request["mode"] == "profile" else None
-        )
-        observations, times = [], []
-        if request["mode"] == "memory":
-            tracemalloc.start()
-        for row in rows:
-            observation, elapsed = observe(
-                function,
-                row,
-                effects,
-                manifest["effects"] == "pure",
-                graph or nullcontext(),
-            )
-            observations.append(observation)
-            times.append(elapsed)
-        result = {"observations": observations, "elapsed_ns": times}
-        if graph:
-            result["graph"] = graph.report()
-        if tracemalloc.is_tracing():
-            result["traced_peak_bytes"] = tracemalloc.get_traced_memory()[1]
-            tracemalloc.stop()
-        if effects.refused:
-            raise ValueError("Unsupported external effect")
+        result = execute(request, root, effects)
+    result["dependency_ns"] = dependency_ns
     sys.stdout.buffer.write(canonical(result))
 
 

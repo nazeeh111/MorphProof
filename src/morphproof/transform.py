@@ -89,6 +89,10 @@ class _Lower:
                 integer = -node.operand.value if isinstance(node.op, ast.USub) else node.operand.value
                 return self.expr(ast.Constant(value=integer), assigned)
             value, typ = self.expr(node.operand, assigned)
+            if typ == "int" and isinstance(node.op, ast.USub):
+                # Unary minus on an integer zero (including len([])) is still
+                # integer zero. Convert after negating so +0.0 keeps its sign.
+                return f"((-({value} as i64)) as f64)", typ
             return (f"(-{value})" if isinstance(node.op, ast.USub) else f"({value})"), typ
         if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Sub, ast.Mult, ast.Div)):
             lhs, lt = self.expr(node.left, assigned)

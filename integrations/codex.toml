@@ -1,0 +1,4 @@
+# Example project configuration. Replace the local study path.
+[mcp_servers.morphproof]
+command = "morphproof"
+args = ["mcp", "/absolute/path/to/runs/png"]

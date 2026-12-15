@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "morphproof": {
+      "type": "stdio",
+      "command": "morphproof",
+      "args": ["mcp", "/absolute/path/to/runs/png"]
+    }
+  }
+}

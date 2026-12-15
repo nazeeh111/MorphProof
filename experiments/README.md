@@ -1,0 +1,65 @@
+# Application experiments
+
+Run from a trusted checkout. Pin a Python 3.12 environment with the
+[comparison libraries](requirements-applications.txt), Rust 1.99.1 and a
+native linker. Keep one CPU thread per numerical backend. Record any
+version differences. The GitHub [application workflow](../.github/workflows/application-evidence.yml)
+performs separate runs on fresh workers.
+
+```sh
+python -m pip install . -r experiments/requirements-applications.txt
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python experiments/repair_study.py runs/repair
+python experiments/panel.py png runs/panel-png --budget 4
+python experiments/panel.py qr runs/panel-qr --budget 4
+python experiments/panel.py array runs/panel-array --budget 4
+python experiments/panel.py telemetry runs/panel-telemetry --budget 4
+```
+
+The PNG and QR fixtures use upstream projects. The meter and NumPy
+workloads are purpose-built development cases. All examples and their
+challenge files are public. Do not count these as unseen repositories.
+The [Rust Anything experiments](rust-anything/README.md) pin the upstream
+source, recording and reusable sweep component.
+
+## Interpret the panel
+
+Each application gets one frozen source snapshot and build. The panel
+interleaves policies and reuses the first measurement of each identical
+plan. A policy receives feedback only on its own attempts. It is charged
+the full preparation and measured execution cost of each trial it uses.
+The budget is a maximum trial count. Small feasible pools can exhaust
+earlier. These are counterfactual policy comparisons over shared measurements,
+not independent training runs or equal measured wall times.
+
+- `joint` adjusts scores using earlier residuals. `fixed` uses exactly the
+  same plan pool and initial score without feedback.
+- `hottest` and `outermost` choose one binding by exclusive or inclusive
+  time. `ranked-self` and `ranked-outer` try single bindings and their
+  representations under the same trial cap as joint search.
+- `split` excludes fused callers. `copy` excludes borrowed bindings.
+  `host` excludes persistent state. `no-batch` disables chunk-size search
+  and uses the whole input. These restrictions only differ where applicable.
+- A null selection keeps the original. A faster incompatible attempt never
+  qualifies. `freeze.json` records all selections before loading the challenge.
+  Each distinct selected plan faces a new comparison, timing and rollback.
+  Report all decisions, including failed and unprofitable migrations.
+- The [native alternatives](alternatives/README.md) are checked on the
+  same application observations. A faster implementation with different
+  results is a failed comparison.
+
+`profile.json` and `fresh.json` contain the reference observations and
+profiles. `development.json` contains raw pairs, ordered policy histories
+and charges. `evaluation.json` contains fresh trials, the library alternative
+and physical elapsed time. Analysis includes data conversion, transfers,
+allocation, output construction, and separately reported harness and build
+time. Wall time can be noisy on a shared runner. Consult CPU time, individual
+requests and trial dispersion. Peak RSS includes the interpreter and imported
+libraries. Traced allocation measurements include Python observation machinery
+and omit some native allocations. No source port is considered cost-free just
+because it was supplied in advance. The QR implementation was prepared by
+hand. Human elapsed repair effort is unknown unless explicitly timed.
+
+The original v1 selector experiments remain in this directory. See
+[the technical report](../docs/technical-report.md) for their distinct
+questions and budgets.

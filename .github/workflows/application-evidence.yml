@@ -1,0 +1,194 @@
+name: application evidence
+on:
+  push:
+    paths:
+      - '.github/workflows/application-evidence.yml'
+      - 'experiments/panel.py'
+      - 'experiments/alternatives/**'
+      - 'experiments/rust-anything/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: 1
+  OMP_NUM_THREADS: 1
+  MKL_NUM_THREADS: 1
+  RAYON_NUM_THREADS: 1
+
+jobs:
+  regions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [png, qr, array, telemetry]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.99.1
+      - run: python -m pip install . -r experiments/requirements-applications.txt
+      - run: python experiments/panel.py ${{ matrix.app }} runs/panel --budget 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: panel-${{ matrix.app }}
+          path: |
+            runs/panel/*.json
+            runs/panel/candidate/*.json
+            runs/panel/candidate/*.rs
+            runs/panel/candidate/*.py
+
+  portability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.99.1
+      - run: python -m pip install .
+      - name: Migrate and check both transfers
+        run: |
+          morphproof migrate examples/png/application.json --workload examples/png/probe.json -o runs/png --plans 2
+          morphproof migrate examples/png/application.json --workload examples/png/probe.json -o runs/png --resume
+          morphproof accept runs/png --workload examples/png/challenge.json -o runs/evaluation
+          morphproof workbench runs/png --evaluation runs/evaluation
+          morphproof package runs/png --evaluation runs/evaluation -o runs/package
+          python -m venv runs/consumer
+          runs/consumer/bin/python -I runs/package/recheck.py | tee runs/replay.json
+          (cd runs/package && ../consumer/bin/python - <<'PY'
+          import mp_release, png
+          first = png.undo_filter_sub
+          r = mp_release.enable()
+          assert r is mp_release.enable()
+          r.rollback()
+          assert png.undo_filter_sub is first
+          PY
+          )
+      - run: python experiments/repair_study.py runs/repair
+      - name: TypeScript and JavaScript
+        run: |
+          for ext in mts mjs
+          do
+            morphproof node examples/node/sensor.$ext --workload examples/node/probe.json --challenge examples/node/challenge.json -o runs/node-$ext
+            node runs/node-$ext/check.mjs
+          done
+          node experiments/rust-anything/sweep.mjs runs/node-mts > runs/sweep.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portable
+          path: |
+            runs/*.json
+            runs/png/*.json
+            runs/png/workbench.html
+            runs/repair/result.json
+            runs/repair/study/study.json
+            runs/evaluation/*.json
+            runs/node-*/*.json
+
+  prior-tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: erkamyaman/rust-anything
+          ref: 364522b84fa73233fee1b0fea95ea789bc3ee588
+          path: runs/upstream
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 680509fdac5756570812fac6f86f41438d710457
+          path: runs/original
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.99.1
+      - name: Reproduce the original native campaign
+        run: |
+          mkdir -p runs/baselines
+          PYTHONPATH=runs/original/src python -m morphproof transform runs/original/examples/kernels.py --contract runs/original/examples/contract.json -o runs/v1 --budget 128
+          cp runs/v1/evidence/report.json runs/baselines/v1.json
+          PYTHONPATH=runs/original/src python -m morphproof replay runs/original/examples/kernels.py runs/original/examples/alternate.py --evidence runs/original/examples/demo/failed > runs/baselines/replay.json
+      - name: Rebuild the pinned colorsys port and replay without its comparator
+        run: |
+          crate=runs/upstream/demo/real-world/python-colorsys-rs
+          python experiments/rust-anything/replay.py "$crate" > runs/baselines/python.json
+          cargo build --manifest-path "$crate/Cargo.toml" --release --locked --target-dir runs/native
+          cp runs/native/release/libcolorsys_pkg_rs.so "$crate/python/colorsys_pkg_rs/_native.abi3.so"
+          python experiments/rust-anything/replay.py --native "$crate" > runs/baselines/port.json
+          python - <<'PY'
+          import json
+          for side in ["python","port"]:
+              data = json.load(open(f"runs/baselines/{side}.json"))
+              print(side, data["calls"], data["mismatches"], data["counts"])
+              assert data["calls"] == 2400
+          PY
+      - name: Profile with Rust Anything 6.1.0
+        if: always()
+        run: |
+          file=rust-anything-v6.1.0-x86_64-unknown-linux-gnu
+          curl -fLsS "https://github.com/erkamyaman/rust-anything/releases/download/v6.1.0/$file.tar.gz" -o runs/ra.tgz
+          echo 'c4977e905bc798a7cb33a76b256a806df1af1aa6632e75b84fc00cd600dad28c  runs/ra.tgz' | sha256sum -c -
+          tar xzf runs/ra.tgz -C runs
+          exe="$PWD/runs/$file/rust-anything"
+          "$exe" --version
+          (cd examples/png && "$exe" profile --json --lang python . -- python run.py) > runs/baselines/rust-anything-png.json
+          "$exe" analyze --json examples/qr > runs/baselines/rust-anything-qr.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: comparisons
+          path: runs/baselines/*.json
+
+  translator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: py2many/py2many
+          ref: 937d999ad29161b4e0a0f6d88ace16cfd42b05e2
+          path: runs/py2many
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.99.1
+          components: rustfmt
+      - run: python -m pip install ./runs/py2many
+      - run: python experiments/translate_baseline.py runs/translations examples/kernels.py examples/png/png.py examples/array/signal_app.py examples/telemetry/meter.py examples/qr/qrcode/util.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: py2many
+          path: runs/translations/py2many.json

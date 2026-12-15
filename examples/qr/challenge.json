@@ -1,0 +1,6 @@
+[
+  {"id":"empty","args":[""]},
+  {"id":"long","args":["The decoded QR text should preserve newlines.\nIndex 0, checksum 8917, flags zero. Data and error correction blocks are constructed by the original implementation."]},
+  {"id":"mixed","args":["MorphProof + 20261215 + الاختبار"]},
+  {"id":"binary-text","args":[],"kwargs":{"text":"A\u0000B\u0001C\u001fD"}}
+]

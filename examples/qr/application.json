@@ -1,0 +1,34 @@
+{
+  "schema": "morphproof/application@1",
+  "entry": "encode:encode",
+  "sources": [
+    "encode.py",
+    "qrcode/__init__.py",
+    "qrcode/main.py",
+    "qrcode/util.py",
+    "qrcode/LUT.py",
+    "qrcode/base.py",
+    "qrcode/constants.py",
+    "qrcode/exceptions.py",
+    "qrcode/compat/__init__.py",
+    "qrcode/compat/png.py",
+    "qrcode/image/__init__.py",
+    "qrcode/image/base.py",
+    "qrcode/image/pure.py",
+    "qrcode/image/styles/__init__.py",
+    "qrcode/image/styles/moduledrawers/__init__.py",
+    "qrcode/image/styles/moduledrawers/base.py"
+  ],
+  "effects": "pure",
+  "regions": {
+    "qrcode.util:lost_point": "grid",
+    "qrcode.util:_lost_point_level1": "grid",
+    "qrcode.util:_lost_point_level2": "grid",
+    "qrcode.util:_lost_point_level3": "grid",
+    "qrcode.util:_lost_point_level4": "grid"
+  },
+  "rust": "scores.rs",
+  "notices": [
+    "LICENSE-qrcode"
+  ]
+}

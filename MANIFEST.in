@@ -7,3 +7,8 @@ recursive-include experiments/upstream LICENSE
 prune examples/demo/native/target
 exclude experiments/*.partial.json
 include docs/presentation/worked-example.zip
+
+recursive-include examples *.mjs *.mts
+recursive-include experiments *.mjs LICENSE-MIT
+recursive-include examples LICENSE*
+recursive-include integrations *.toml *.json

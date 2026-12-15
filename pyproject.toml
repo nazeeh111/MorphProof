@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "morphproof"
-version = "0.1.0"
+version = "0.2.0"
 description = "Change the implementation. Preserve the contract. Record the evidence."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -31,3 +31,6 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+morphproof = ["workbench.html", "node_runtime/*.mjs", "node_runtime/*.rs"]

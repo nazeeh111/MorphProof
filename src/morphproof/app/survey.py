@@ -59,6 +59,20 @@ def run(manifest, files, rows, mode="observe", **options):
         result = loads(child.stdout)
         if not isinstance(result, dict):
             raise ValueError("Invalid worker response")
+        final_tree = []
+        for path in sorted(work.rglob("*")):
+            if path.is_symlink() or not (path.is_file() or path.is_dir()):
+                raise ValueError("Unsupported effect after the final call")
+            final_tree.append(
+                [
+                    path.relative_to(work).as_posix(),
+                    digest(path.read_bytes()) if path.is_file() else None,
+                ]
+            )
+        if final_tree != result["observations"][-1]["effects"]["files"]:
+            raise ValueError(
+                "Output changed after the final call. Flush or close local files before returning."
+            )
         result["wire_bytes"] = len(canonical(request)) + len(child.stdout)
     result["wall_ns"] = perf_counter_ns() - start
     return result
@@ -90,6 +104,10 @@ def collect(manifest, files, rows):
             raise ValueError(
                 "Reference drift across fresh workers. Check nondeterminism and effects."
             )
+    for name, node in graph["graph"]["nodes"].items():
+        node["positive_delta_bytes"] = (
+            memory["graph"]["nodes"].get(name, {}).get("positive_delta_bytes", 0)
+        )
     return {
         "observations": reference["observations"],
         "distinct_returns": n,

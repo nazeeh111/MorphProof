@@ -1,5 +1,61 @@
 # MorphProof
 
+**Move a measured part of a Python application to Rust while keeping its public API.**
+
+Give MorphProof a source manifest and representative calls. It records the
+original behavior, profiles connected functions, generates Rust for supported
+regions and times alternative boundaries through the application entry point.
+The original stays active until you explicitly switch. A working Rust port
+can still lose to Python or NumPy.
+
+[Run a migration](docs/quickstart.md) · [Language and state contract](docs/regions.md) · [Benchmarks](experiments/README.md) · [Agent integrations](docs/integrations.md) · [Review findings](docs/verification/application-review.md)
+
+## Decode a PNG through both implementations
+
+Use Python 3.10+, a native linker and Rust. Run trusted code only.
+The workers execute staged application files with disposable local effects.
+They are not a sandbox.
+
+```sh
+python -m pip install -e .
+morphproof migrate examples/png/application.json --workload examples/png/probe.json --plans 2 -o runs/png
+morphproof workbench runs/png
+```
+
+Open `runs/png/workbench.html` to compare partitions, inspect calls still
+running in Python or edit a candidate. If the decision is `candidate`, try
+the second workload and test state transfer. If the decision is `original`,
+keep the current implementation.
+
+```sh
+morphproof accept runs/png --workload examples/png/challenge.json -o runs/png-check
+morphproof workbench runs/png --evaluation runs/png-check
+```
+
+Only after a fresh `candidate` decision can you export the checked build.
+The package includes source, its platform-specific library, an opt-in
+binding, the application and an offline replay. It needs no coding agent.
+
+```sh
+morphproof package runs/png --evaluation runs/png-check -o runs/delivery
+python -I runs/delivery/recheck.py
+```
+
+| Application | What moves | What stays |
+| --- | --- | --- |
+| [PyPNG](examples/png) | Generated ordered byte filters with copy or borrow | Chunk parsing, zlib and row assembly |
+| [QR encoding](examples/qr) | Handwritten scoring kernels with generated grid bindings | Data selection, error correction and mask search |
+| [NumPy](examples/array) | Elementwise maps, separate or fused | NumPy reduction and report |
+| [Telemetry](examples/telemetry) | Float maps and bounded per-object updates | Channel registry and replies |
+| [Node](docs/node.md) | A declared Float64Array map through Node-API | Scalar export and rollback |
+
+The [application contract](docs/applications.md) tracks binary64 behavior,
+exceptions, mutation, ordered containers, aliases and declared effects.
+Finite comparisons and [specific bounded enumerations](docs/verification/application-review.md)
+leave other inputs unverified. These workflows do not translate arbitrary repositories.
+
+## The original numerical workflow
+
 A deliberately seeded Rust loop skips its first item. On the recorded input `[1.0]`, Python returns **1.0** and the Rust candidate returns **0.0**. Restoring the generated loop passes 64 fresh positional comparisons and 3 keyword checks. Those finite checks leave other inputs untested.
 
 [Replay a repair](#replay-a-repair) · [Inspect the recorded case](docs/presentation/README.md) · [Download the complete worked-example ZIP](https://raw.githubusercontent.com/nazeeh111/MorphProof/131f4aee72c32653d849a8f6c2462a522fa86537/docs/presentation/worked-example.zip) · [Run the workflow](#a-small-complete-workflow)
@@ -10,17 +66,6 @@ MorphProof compiles supported numerical Python to Rust and compares the referenc
   <source media="(max-width: 600px)" srcset="docs/current-studio/witness-390.png">
   <img src="docs/current-studio/witness-1280.png" alt="The current MorphProof Studio opens the seeded omission with input [1.0], Python reference 1.0, candidate 0.0, and buttons for the failure and restored attempts.">
 </picture>
-
-## Profile an application
-
-Run a [complete PyPNG decoder workload](examples/png/README.md) to see
-calls, data volume, allocations and connected migration candidates. The
-[application contract](docs/applications.md) explains the observations
-and limits. Use trusted code and disposable local effects only.
-
-```sh
-morphproof survey examples/png/application.json --workload examples/png/probe.json -o runs/png
-```
 
 ## Replay a repair
 
@@ -69,13 +114,13 @@ Native builds resolve the Cargo lockfile before locked compilation, use an owned
 
 For a recorded example without compilation, extract the worked artifact and open `repaired/studio.html`. Its native replay requires macOS ARM64 and Python 3.12. The archived browser viewer is portable. To render the same reports with the current Studio, run `morphproof studio repaired` from the extracted directory. The original native case used Rust 1.100.0, distinct from the repository's unchanged 1.99.1 pin.
 
-## What is supported
+## What the original compiler supports
 
 - Pure, deterministic functions with one `list[float]` parameter and a float result.
 - Ordered loops, float accumulators, constant slices/indexes, arithmetic, comparisons, `if`, `len`, `abs` and supported literal exceptions. Unsupported syntax is rejected.
 - Declared import and keyword names, binary64 operation order, exception type/message, signed zero, infinity and NaN class. Exact comparison is the default.
 
-[The contract specification](docs/contracts.md) defines the domain and budgets. NumPy objects, stateful code, arbitrary repositories and universal equivalence are outside the compiler's claims. Execute trusted source only: worker separation is **not a security sandbox**.
+[The contract specification](docs/contracts.md) defines the domain and budgets. NumPy objects, stateful code, arbitrary repositories and universal equivalence are outside the original compiler's claims. Execute trusted source only: worker separation is **not a security sandbox**.
 
 ## Inspect, challenge, repair, deliver
 

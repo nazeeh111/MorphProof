@@ -50,7 +50,7 @@ class CampaignTests(unittest.TestCase):
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             rc = main(["replay", str(self.reference), str(self.candidate), "--evidence", str(run)])
-        self.assertEqual(rc, code, err.getvalue())
+        self.assertEqual(rc, code, err.getvalue() or out.getvalue())
         if code == 2:
             self.assertEqual(out.getvalue(), "")
             self.assertIn("morphproof:", err.getvalue())

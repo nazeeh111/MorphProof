@@ -83,12 +83,22 @@ def module_path(target, files):
 def application(path):
     path = Path(path).resolve()
     manifest = loads(path.read_bytes())
-    fields(manifest, {"schema", "entry", "sources", "effects"}, {"regions"})
+    fields(
+        manifest,
+        {"schema", "entry", "sources", "effects"},
+        {"regions", "state", "rust", "notices", "dependencies"},
+    )
     if manifest["schema"] != "morphproof/application@1" or manifest["effects"] not in (
         "pure",
         "local",
     ):
         raise ValueError("Expected morphproof/application@1 with pure or local effects")
+    dependencies = manifest.get("dependencies", [])
+    if not isinstance(dependencies, list) or any(
+        n not in ("numpy", "scipy.signal", "PIL.Image", "PIL.PngImagePlugin")
+        for n in dependencies
+    ):
+        raise ValueError("Unknown preloaded numerical dependency")
     names = manifest["sources"]
     if not isinstance(names, list) or not 1 <= len(names) <= 256:
         raise ValueError("Declare 1–256 sources")
@@ -106,6 +116,49 @@ def application(path):
         module_path(target, files)
         if not isinstance(kind, str) or not kind:
             raise ValueError("Expected a region kind")
+    notices = manifest.get("notices", [])
+    if not isinstance(notices, list) or not all(
+        type(n) is str and re.fullmatch(r"(?:LICENSE|NOTICE)[A-Za-z0-9._-]*", n)
+        for n in notices
+    ):
+        raise ValueError("Expected a list of license or notice filenames")
+    extra = notices[:]
+    if "rust" in manifest:
+        rust = manifest["rust"]
+        if (
+            type(rust) is not str
+            or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*\.rs", rust)
+            or rust == "port.rs"
+        ):
+            raise ValueError("Expected one Rust source filename")
+        extra.append(rust)
+    for name in extra:
+        item = path.parent / name
+        if (
+            item.is_symlink()
+            or not item.is_file()
+            or item.stat().st_size > 2**22
+            or name in files
+        ):
+            raise ValueError(f"Missing or conflicting input {name}")
+        files[name] = item.read_bytes()
+    roots = manifest.get("state", {})
+    if type(roots) is not dict:
+        raise ValueError("State roots must be declared by module:registry")
+    for root, decl in roots.items():
+        module_path(root, files)
+        fields(decl, {"class", "fields", "max_instances"})
+        if (
+            not isinstance(decl["class"], str)
+            or not decl["class"].isidentifier()
+            or type(decl["max_instances"]) is not int
+            or not 1 <= decl["max_instances"] <= 1024
+            or type(decl["fields"]) is not list
+            or not 1 <= len(decl["fields"]) <= 32
+            or not all(type(k) is str and k.isidentifier() for k in decl["fields"])
+            or len(set(decl["fields"])) != len(decl["fields"])
+        ):
+            raise ValueError("Declare a bounded class and distinct fields")
     hashes = {key: digest(value) for key, value in files.items()}
     return manifest, files, digest(canonical([manifest, hashes]))
 

@@ -1,0 +1,5 @@
+[
+  {"id":"empty","values":[]},
+  {"id":"single","values":[-0.0]},
+  {"id":"normal","values":[0.5,0.125,-0.5,-2.0,0.0],"repeat":8192}
+]

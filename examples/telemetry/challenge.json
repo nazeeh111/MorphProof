@@ -1,0 +1,8 @@
+[
+  {"id":"start","args":["left",[0.25,2.0,4.0]]},
+  {"id":"mid","args":["left",[-0.25,0.25]]},
+  {"id":"new","args":["right",[-2.5,{"$float":"nan"}]]},
+  {"id":"error","args":["right",[]],"raises":{"type":"builtins.ValueError","message":"no readings"}},
+  {"id":"resume","args":["left",{"$list":[0.25,-0.5,1.125,-1.125,0.0,0.0625,2.0],"repeat":2701}]},
+  {"id":"finish","args":["left",[0.125]]}
+]
