@@ -4,6 +4,7 @@ on:
     paths:
       - '.github/workflows/application-evidence.yml'
       - 'experiments/panel.py'
+      - 'experiments/ci_summary.py'
       - 'experiments/alternatives/**'
       - 'experiments/rust-anything/**'
   workflow_dispatch:

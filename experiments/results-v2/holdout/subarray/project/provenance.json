@@ -1,0 +1,8 @@
+{
+  "repo": "keon/algorithms",
+  "commit": "bd1d152f9ec7331c69be662831610b003b10fc7a",
+  "path": "algorithms/dynamic_programming/max_subarray.py",
+  "function": "max_subarray",
+  "param": "array",
+  "sha256": "1af087367fc7c335685b70576cae70551f04da30e1c6e93ff30d804df9513a71"
+}

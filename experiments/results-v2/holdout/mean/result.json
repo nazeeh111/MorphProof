@@ -1,0 +1,2062 @@
+{
+  "task": "mean",
+  "repo": "TheAlgorithms/Python",
+  "revision": "9059f70e80e3be3c987b9e7c20d63f5053b0d440",
+  "method": "e8c67b48d27eb24eaef240c2b92431dae09e14eecde3d539ad928d7407dbb11d",
+  "status": "compatible",
+  "decision": "original",
+  "commit": "9059f70e80e3be3c987b9e7c20d63f5053b0d440",
+  "path": "maths/average_mean.py",
+  "function": "mean",
+  "param": "nums",
+  "sha256": "4631a33faeeff0531b61a9ea900be47920b06b760f5a082abadaa002d8f45440",
+  "declined": {},
+  "prepare_ns": 19069950583,
+  "selection": null,
+  "attempts": [
+    {
+      "index": 1,
+      "inputs": {
+        "port.rs": "cdb14df949c059b452fcb93cd10939d6fc206697e8909b09ca823bef34af0dd6",
+        "bindings.py": "5de408711b183b8bdc0bca55a79b5c0fbd1f7460c37fd2f5aa760a09bdb37a92",
+        "regions.json": "d8090d4b7592c8ad4d56b11494e96994d03764a37a91a5497829c220fc19ef07"
+      },
+      "attempts": [
+        {
+          "plan": {
+            "members": [
+              "subject:mean"
+            ],
+            "transfer": "pack",
+            "state": "none",
+            "batch": 0
+          },
+          "prior": 0.6868624,
+          "adjustment": 0.0,
+          "score": 0.6868624,
+          "features": {
+            "fraction": 1.0,
+            "retained": 0.0,
+            "frequency": 1.0,
+            "transfer": 0.065688,
+            "fusion": 0.0,
+            "resident": 0.0,
+            "chunked": 0.0,
+            "width": 1.0
+          },
+          "id": "9cc969ed9f92",
+          "status": "compatible",
+          "executions": [
+            {
+              "side": "candidate",
+              "mode": "profile",
+              "planned_calls": 6,
+              "wall_ns": 3819025750,
+              "elapsed_ns": [
+                197834,
+                123125,
+                66834,
+                63166,
+                96000,
+                909839625
+              ],
+              "cpu_ns": [
+                202000,
+                126000,
+                69000,
+                65000,
+                98000,
+                13578000
+              ],
+              "abi": {
+                "subject:mean": 6
+              },
+              "load_ns": 1073625,
+              "attach_ns": 817344417,
+              "dependency_ns": 942083,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 37583,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "subject:mean": 1
+                },
+                {
+                  "subject:mean": 2
+                },
+                {
+                  "subject:mean": 3
+                },
+                {
+                  "subject:mean": 4
+                },
+                {
+                  "subject:mean": 5
+                },
+                {
+                  "subject:mean": 6
+                }
+              ],
+              "success_by_call": [
+                {
+                  "subject:mean": 1
+                },
+                {
+                  "subject:mean": 2
+                },
+                {
+                  "subject:mean": 3
+                },
+                {
+                  "subject:mean": 4
+                },
+                {
+                  "subject:mean": 5
+                },
+                {
+                  "subject:mean": 6
+                }
+              ],
+              "wire_bytes": 309082,
+              "routes": {
+                "crossings": 6,
+                "native:subject:mean": 6,
+                "copied_bytes": 65688,
+                "marshal_ns": 909330253,
+                "ffi_and_rust_ns": 123041,
+                "success:subject:mean": 6
+              },
+              "peak_rss_bytes": 27492352,
+              "observation_sha256": "8a024f187333967db4260b9a5a14cdb154e19d249f80ffb947b5151a9439e13f"
+            },
+            {
+              "side": "candidate",
+              "mode": "memory",
+              "planned_calls": 6,
+              "wall_ns": 11018607834,
+              "elapsed_ns": [
+                346792,
+                360333,
+                210583,
+                308667,
+                430542,
+                2186399500
+              ],
+              "cpu_ns": [
+                356000,
+                367000,
+                216000,
+                259000,
+                439000,
+                34600000
+              ],
+              "abi": {
+                "subject:mean": 6
+              },
+              "load_ns": 1358125,
+              "attach_ns": 348928667,
+              "dependency_ns": 952417,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 35625,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "subject:mean": 1
+                },
+                {
+                  "subject:mean": 2
+                },
+                {
+                  "subject:mean": 3
+                },
+                {
+                  "subject:mean": 4
+                },
+                {
+                  "subject:mean": 5
+                },
+                {
+                  "subject:mean": 6
+                }
+              ],
+              "success_by_call": [
+                {
+                  "subject:mean": 1
+                },
+                {
+                  "subject:mean": 2
+                },
+                {
+                  "subject:mean": 3
+                },
+                {
+                  "subject:mean": 4
+                },
+                {
+                  "subject:mean": 5
+                },
+                {
+                  "subject:mean": 6
+                }
+              ],
+              "wire_bytes": 309047,
+              "routes": {
+                "crossings": 6,
+                "native:subject:mean": 6,
+                "success:subject:mean": 6
+              },
+              "peak_rss_bytes": 28721152,
+              "traced_peak_bytes": 1781529,
+              "observation_sha256": "8a024f187333967db4260b9a5a14cdb154e19d249f80ffb947b5151a9439e13f"
+            },
+            {
+              "side": "original",
+              "mode": "time",
+              "planned_calls": 6,
+              "wall_ns": 7166111709,
+              "elapsed_ns": [
+                15708,
+                20084,
+                6625,
+                2833,
+                5292,
+                60875
+              ],
+              "cpu_ns": [
+                21000,
+                28000,
+                13000,
+                5000,
+                9000,
+                68000
+              ],
+              "load_ns": 266961500,
+              "attach_ns": 2584,
+              "dependency_ns": 266972833,
+              "transitions": [],
+              "wire_bytes": 308282,
+              "peak_rss_bytes": 27426816,
+              "observation_sha256": "8a024f187333967db4260b9a5a14cdb154e19d249f80ffb947b5151a9439e13f"
+            },
+            {
+              "side": "candidate",
+              "mode": "time",
+              "planned_calls": 6,
+              "wall_ns": 5108229625,
+              "elapsed_ns": [
+                71458,
+                32333,
+                47583,
+                17083,
+                23083,
+                744958
+              ],
+              "cpu_ns": [
+                76000,
+                34000,
+                53000,
+                18000,
+                24000,
+                752000
+              ],
+              "abi": {
+                "subject:mean": 6
+              },
+              "load_ns": 1167375,
+              "attach_ns": 47224208,
+              "dependency_ns": 3102875,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 18666,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "subject:mean": 1
+                },
+                {
+                  "subject:mean": 2
+                },
+                {
+                  "subject:mean": 3
+                },
+                {
+                  "subject:mean": 4
+                },
+                {
+                  "subject:mean": 5
+                },
+                {
+                  "subject:mean": 6
+                }
+              ],
+              "success_by_call": [
+                {
+                  "subject:mean": 1
+                },
+                {
+                  "subject:mean": 2
+                },
+                {
+                  "subject:mean": 3
+                },
+                {
+                  "subject:mean": 4
+                },
+                {
+                  "subject:mean": 5
+                },
+                {
+                  "subject:mean": 6
+                }
+              ],
+              "wire_bytes": 308969,
+              "routes": {
+                "crossings": 6,
+                "native:subject:mean": 6,
+                "success:subject:mean": 6
+              },
+              "peak_rss_bytes": 27934720,
+              "observation_sha256": "8a024f187333967db4260b9a5a14cdb154e19d249f80ffb947b5151a9439e13f"
+            },
+            {
+              "side": "candidate",
+              "mode": "time",
+              "planned_calls": 6,
+              "wall_ns": 5462314709,
+              "elapsed_ns": [
+                61333,
+                27125,
+                12875,
+                11542,
+                19750,
+                1478292
+              ],
+              "cpu_ns": [
+                66000,
+                29000,
+                14000,
+                13000,
+                21000,
+                864000
+              ],
+              "abi": {
+                "subject:mean": 6
+              },
+              "load_ns": 1204667,
+              "attach_ns": 32285916,
+              "dependency_ns": 1441875,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 20000,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "subject:mean": 1
+                },
+                {
+                  "subject:mean": 2
+                },
+                {
+                  "subject:mean": 3
+                },
+                {
+                  "subject:mean": 4
+                },
+                {
+                  "subject:mean": 5
+                },
+                {
+                  "subject:mean": 6
+                }
+              ],
+              "success_by_call": [
+                {
+                  "subject:mean": 1
+                },
+                {
+                  "subject:mean": 2
+                },
+                {
+                  "subject:mean": 3
+                },
+                {
+                  "subject:mean": 4
+                },
+                {
+                  "subject:mean": 5
+                },
+                {
+                  "subject:mean": 6
+                }
+              ],
+              "wire_bytes": 308970,
+              "routes": {
+                "crossings": 6,
+                "native:subject:mean": 6,
+                "success:subject:mean": 6
+              },
+              "peak_rss_bytes": 27869184,
+              "observation_sha256": "8a024f187333967db4260b9a5a14cdb154e19d249f80ffb947b5151a9439e13f"
+            },
+            {
+              "side": "original",
+              "mode": "time",
+              "planned_calls": 6,
+              "wall_ns": 2587269875,
+              "elapsed_ns": [
+                5333,
+                4792,
+                3000,
+                1833,
+                4625,
+                64667
+              ],
+              "cpu_ns": [
+                9000,
+                8000,
+                6000,
+                5000,
+                8000,
+                71000
+              ],
+              "load_ns": 1282208,
+              "attach_ns": 2041,
+              "dependency_ns": 1321500,
+              "transitions": [],
+              "wire_bytes": 308273,
+              "peak_rss_bytes": 28819456,
+              "observation_sha256": "8a024f187333967db4260b9a5a14cdb154e19d249f80ffb947b5151a9439e13f"
+            },
+            {
+              "side": "original",
+              "mode": "time",
+              "planned_calls": 6,
+              "wall_ns": 2447972125,
+              "elapsed_ns": [
+                5416,
+                11625,
+                4167,
+                3625,
+                9042,
+                55500
+              ],
+              "cpu_ns": [
+                9000,
+                16000,
+                8000,
+                7000,
+                14000,
+                64000
+              ],
+              "load_ns": 1138750,
+              "attach_ns": 1375,
+              "dependency_ns": 1046375,
+              "transitions": [],
+              "wire_bytes": 308276,
+              "peak_rss_bytes": 28540928,
+              "observation_sha256": "8a024f187333967db4260b9a5a14cdb154e19d249f80ffb947b5151a9439e13f"
+            },
+            {
+              "side": "candidate",
+              "mode": "time",
+              "planned_calls": 6,
+              "wall_ns": 4586959833,
+              "elapsed_ns": [
+                3152250,
+                385375,
+                29375,
+                17334,
+                37917,
+                464334
+              ],
+              "cpu_ns": [
+                318000,
+                118000,
+                31000,
+                20000,
+                42000,
+                469000
+              ],
+              "abi": {
+                "subject:mean": 6
+              },
+              "load_ns": 1173375,
+              "attach_ns": 551086000,
+              "dependency_ns": 2603125,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 22792,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "subject:mean": 1
+                },
+                {
+                  "subject:mean": 2
+                },
+                {
+                  "subject:mean": 3
+                },
+                {
+                  "subject:mean": 4
+                },
+                {
+                  "subject:mean": 5
+                },
+                {
+                  "subject:mean": 6
+                }
+              ],
+              "success_by_call": [
+                {
+                  "subject:mean": 1
+                },
+                {
+                  "subject:mean": 2
+                },
+                {
+                  "subject:mean": 3
+                },
+                {
+                  "subject:mean": 4
+                },
+                {
+                  "subject:mean": 5
+                },
+                {
+                  "subject:mean": 6
+                }
+              ],
+              "wire_bytes": 308975,
+              "routes": {
+                "crossings": 6,
+                "native:subject:mean": 6,
+                "success:subject:mean": 6
+              },
+              "peak_rss_bytes": 27705344,
+              "observation_sha256": "8a024f187333967db4260b9a5a14cdb154e19d249f80ffb947b5151a9439e13f"
+            },
+            {
+              "side": "candidate",
+              "mode": "time",
+              "planned_calls": 6,
+              "wall_ns": 3901252792,
+              "elapsed_ns": [
+                68417,
+                43833,
+                14334,
+                10667,
+                16166,
+                842625
+              ],
+              "cpu_ns": [
+                74000,
+                47000,
+                16000,
+                11000,
+                17000,
+                740000
+              ],
+              "abi": {
+                "subject:mean": 6
+              },
+              "load_ns": 1565375,
+              "attach_ns": 8103167,
+              "dependency_ns": 735375,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 14666,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "subject:mean": 1
+                },
+                {
+                  "subject:mean": 2
+                },
+                {
+                  "subject:mean": 3
+                },
+                {
+                  "subject:mean": 4
+                },
+                {
+                  "subject:mean": 5
+                },
+                {
+                  "subject:mean": 6
+                }
+              ],
+              "success_by_call": [
+                {
+                  "subject:mean": 1
+                },
+                {
+                  "subject:mean": 2
+                },
+                {
+                  "subject:mean": 3
+                },
+                {
+                  "subject:mean": 4
+                },
+                {
+                  "subject:mean": 5
+                },
+                {
+                  "subject:mean": 6
+                }
+              ],
+              "wire_bytes": 308967,
+              "routes": {
+                "crossings": 6,
+                "native:subject:mean": 6,
+                "success:subject:mean": 6
+              },
+              "peak_rss_bytes": 27967488,
+              "observation_sha256": "8a024f187333967db4260b9a5a14cdb154e19d249f80ffb947b5151a9439e13f"
+            },
+            {
+              "side": "original",
+              "mode": "time",
+              "planned_calls": 6,
+              "wall_ns": 9298032625,
+              "elapsed_ns": [
+                6375,
+                3000,
+                1583,
+                1333,
+                5000,
+                47709
+              ],
+              "cpu_ns": [
+                11000,
+                5000,
+                3000,
+                3000,
+                6000,
+                55000
+              ],
+              "load_ns": 21071625,
+              "attach_ns": 1375,
+              "dependency_ns": 221276083,
+              "transitions": [],
+              "wire_bytes": 308277,
+              "peak_rss_bytes": 27131904,
+              "observation_sha256": "8a024f187333967db4260b9a5a14cdb154e19d249f80ffb947b5151a9439e13f"
+            },
+            {
+              "side": "original",
+              "mode": "time",
+              "planned_calls": 6,
+              "wall_ns": 18378497417,
+              "elapsed_ns": [
+                36250,
+                6209,
+                2750,
+                3625,
+                18083,
+                65416
+              ],
+              "cpu_ns": [
+                44000,
+                11000,
+                5000,
+                7000,
+                28000,
+                74000
+              ],
+              "load_ns": 94099500,
+              "attach_ns": 2250,
+              "dependency_ns": 786854458,
+              "transitions": [],
+              "wire_bytes": 308281,
+              "peak_rss_bytes": 27066368,
+              "observation_sha256": "8a024f187333967db4260b9a5a14cdb154e19d249f80ffb947b5151a9439e13f"
+            },
+            {
+              "side": "candidate",
+              "mode": "time",
+              "planned_calls": 6,
+              "wall_ns": 23290096125,
+              "elapsed_ns": [
+                336685167,
+                204916,
+                39125,
+                29833,
+                603042,
+                390901958
+              ],
+              "cpu_ns": [
+                322000,
+                217000,
+                43000,
+                33000,
+                121000,
+                1245000
+              ],
+              "abi": {
+                "subject:mean": 6
+              },
+              "load_ns": 21741125,
+              "attach_ns": 136454333,
+              "dependency_ns": 16559458,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 18625,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "subject:mean": 1
+                },
+                {
+                  "subject:mean": 2
+                },
+                {
+                  "subject:mean": 3
+                },
+                {
+                  "subject:mean": 4
+                },
+                {
+                  "subject:mean": 5
+                },
+                {
+                  "subject:mean": 6
+                }
+              ],
+              "success_by_call": [
+                {
+                  "subject:mean": 1
+                },
+                {
+                  "subject:mean": 2
+                },
+                {
+                  "subject:mean": 3
+                },
+                {
+                  "subject:mean": 4
+                },
+                {
+                  "subject:mean": 5
+                },
+                {
+                  "subject:mean": 6
+                }
+              ],
+              "wire_bytes": 308985,
+              "routes": {
+                "crossings": 6,
+                "native:subject:mean": 6,
+                "success:subject:mean": 6
+              },
+              "peak_rss_bytes": 27721728,
+              "observation_sha256": "8a024f187333967db4260b9a5a14cdb154e19d249f80ffb947b5151a9439e13f"
+            }
+          ],
+          "still_python": {},
+          "routes": {
+            "crossings": 6,
+            "native:subject:mean": 6,
+            "copied_bytes": 65688,
+            "marshal_ns": 909330253,
+            "ffi_and_rust_ns": 123041,
+            "success:subject:mean": 6
+          },
+          "pairs": [
+            {
+              "original_cpu_ns": 144000,
+              "original_ns": 111417,
+              "candidate_cpu_ns": 957000,
+              "candidate_ns": 936498
+            },
+            {
+              "candidate_cpu_ns": 1007000,
+              "candidate_ns": 1610917,
+              "original_cpu_ns": 107000,
+              "original_ns": 84250
+            },
+            {
+              "original_cpu_ns": 118000,
+              "original_ns": 89375,
+              "candidate_cpu_ns": 998000,
+              "candidate_ns": 4086585
+            },
+            {
+              "candidate_cpu_ns": 905000,
+              "candidate_ns": 996042,
+              "original_cpu_ns": 83000,
+              "original_ns": 65000
+            },
+            {
+              "original_cpu_ns": 169000,
+              "original_ns": 132333,
+              "candidate_cpu_ns": 1981000,
+              "candidate_ns": 728464041
+            }
+          ],
+          "summary": {
+            "original_ns": 89375,
+            "candidate_ns": 1610917,
+            "speedup": 0.05229940462481928,
+            "cpu_speedup": 0.10625620655412116,
+            "paired_wins": 0,
+            "trials": 5,
+            "useful": false
+          },
+          "metrics": {
+            "original": {
+              "calls_per_second": 67132.86713286713,
+              "peak_rss_bytes": 28819456,
+              "median_worker_ns": 7166111709,
+              "median_load_ns": 21071625,
+              "median_attach_ns": 2041
+            },
+            "candidate": {
+              "calls_per_second": 3724.5866795123525,
+              "peak_rss_bytes": 27967488,
+              "median_worker_ns": 5108229625,
+              "median_load_ns": 1204667,
+              "median_attach_ns": 47224208
+            },
+            "calls": [
+              {
+                "id": "mean-0-0",
+                "original_ns": 6375,
+                "candidate_ns": 71458,
+                "speedup": 0.08695155951934522
+              },
+              {
+                "id": "mean-0-1",
+                "original_ns": 6209,
+                "candidate_ns": 43833,
+                "speedup": 0.06844158510711108
+              },
+              {
+                "id": "mean-0-2",
+                "original_ns": 3000,
+                "candidate_ns": 29375,
+                "speedup": 0.13923039741084
+              },
+              {
+                "id": "mean-0-3",
+                "original_ns": 2833,
+                "candidate_ns": 17083,
+                "speedup": 0.1588112978686536
+              },
+              {
+                "id": "mean-0-4",
+                "original_ns": 5292,
+                "candidate_ns": 23083,
+                "speedup": 0.23417721518987342
+              },
+              {
+                "id": "mean-0-5",
+                "original_ns": 60875,
+                "candidate_ns": 842625,
+                "speedup": 0.05661949265687583
+              }
+            ]
+          },
+          "wall_ns": 100977865292
+        }
+      ],
+      "status": "complete",
+      "artifacts": {
+        "port.rs": "cdb14df949c059b452fcb93cd10939d6fc206697e8909b09ca823bef34af0dd6",
+        "bindings.py": "5de408711b183b8bdc0bca55a79b5c0fbd1f7460c37fd2f5aa760a09bdb37a92",
+        "regions.json": "d8090d4b7592c8ad4d56b11494e96994d03764a37a91a5497829c220fc19ef07",
+        "build.json": "cc607367ec2f4ea3eb3511304ad5288cc4f744809eb7d894ebb872f9dce634d6",
+        "regions.dylib": "1c7588f064fbe0c94d0ba8ab47090d7335c6120fa7c1482562d0a5fc664b4eb6"
+      },
+      "build_ns": 15348918417,
+      "diagnostics": []
+    }
+  ],
+  "fresh_sha256": "ae263afc6a35801ebc54fbee1e2f86845b55aff7ffda99ac7346cad07b7a3f8c",
+  "reference": "39a30b49a9ffde609c1b15c6a90c5a7e2ad69cb50ae29518997f8dae0a037a0f",
+  "original_ns": [
+    9500,
+    8291,
+    8250,
+    4333,
+    11458,
+    4167,
+    6750,
+    11750,
+    14750,
+    72129958
+  ],
+  "fresh": {
+    "executions": [
+      {
+        "side": "candidate",
+        "mode": "profile",
+        "planned_calls": 10,
+        "wall_ns": 12062158958,
+        "elapsed_ns": [
+          34493417,
+          180042,
+          105833,
+          77000,
+          115584,
+          68750,
+          75791,
+          424333,
+          420333,
+          2889399959
+        ],
+        "cpu_ns": [
+          352000,
+          187000,
+          111000,
+          80000,
+          117000,
+          70000,
+          77000,
+          338000,
+          359000,
+          28778000
+        ],
+        "abi": {
+          "subject:mean": 10
+        },
+        "load_ns": 1658459,
+        "attach_ns": 366756375,
+        "dependency_ns": 1144248084,
+        "transitions": [
+          {
+            "action": "rollback",
+            "elapsed_ns": 47458,
+            "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+            "live": {}
+          }
+        ],
+        "native_by_call": [
+          {
+            "subject:mean": 1
+          },
+          {
+            "subject:mean": 2
+          },
+          {
+            "subject:mean": 3
+          },
+          {
+            "subject:mean": 4
+          },
+          {
+            "subject:mean": 5
+          },
+          {
+            "subject:mean": 6
+          },
+          {
+            "subject:mean": 7
+          },
+          {
+            "subject:mean": 8
+          },
+          {
+            "subject:mean": 9
+          },
+          {
+            "subject:mean": 10
+          }
+        ],
+        "success_by_call": [
+          {
+            "subject:mean": 1
+          },
+          {
+            "subject:mean": 2
+          },
+          {
+            "subject:mean": 3
+          },
+          {
+            "subject:mean": 4
+          },
+          {
+            "subject:mean": 5
+          },
+          {
+            "subject:mean": 6
+          },
+          {
+            "subject:mean": 7
+          },
+          {
+            "subject:mean": 8
+          },
+          {
+            "subject:mean": 9
+          },
+          {
+            "subject:mean": 10
+          }
+        ],
+        "wire_bytes": 868676,
+        "routes": {
+          "crossings": 10,
+          "native:subject:mean": 10,
+          "copied_bytes": 132480,
+          "marshal_ns": 2889726045,
+          "ffi_and_rust_ns": 34547499,
+          "success:subject:mean": 10
+        },
+        "peak_rss_bytes": 30294016,
+        "observation_sha256": "39a30b49a9ffde609c1b15c6a90c5a7e2ad69cb50ae29518997f8dae0a037a0f"
+      },
+      {
+        "side": "candidate",
+        "mode": "memory",
+        "planned_calls": 10,
+        "wall_ns": 21623577917,
+        "elapsed_ns": [
+          270042,
+          246291,
+          166000,
+          444625,
+          250792,
+          169000,
+          266875,
+          818875,
+          666875,
+          4001754083
+        ],
+        "cpu_ns": [
+          277000,
+          250000,
+          158000,
+          217000,
+          250000,
+          169000,
+          200000,
+          348000,
+          534000,
+          65749000
+        ],
+        "abi": {
+          "subject:mean": 10
+        },
+        "load_ns": 23132875,
+        "attach_ns": 26761541,
+        "dependency_ns": 614620792,
+        "transitions": [
+          {
+            "action": "rollback",
+            "elapsed_ns": 889125,
+            "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+            "live": {}
+          }
+        ],
+        "native_by_call": [
+          {
+            "subject:mean": 1
+          },
+          {
+            "subject:mean": 2
+          },
+          {
+            "subject:mean": 3
+          },
+          {
+            "subject:mean": 4
+          },
+          {
+            "subject:mean": 5
+          },
+          {
+            "subject:mean": 6
+          },
+          {
+            "subject:mean": 7
+          },
+          {
+            "subject:mean": 8
+          },
+          {
+            "subject:mean": 9
+          },
+          {
+            "subject:mean": 10
+          }
+        ],
+        "success_by_call": [
+          {
+            "subject:mean": 1
+          },
+          {
+            "subject:mean": 2
+          },
+          {
+            "subject:mean": 3
+          },
+          {
+            "subject:mean": 4
+          },
+          {
+            "subject:mean": 5
+          },
+          {
+            "subject:mean": 6
+          },
+          {
+            "subject:mean": 7
+          },
+          {
+            "subject:mean": 8
+          },
+          {
+            "subject:mean": 9
+          },
+          {
+            "subject:mean": 10
+          }
+        ],
+        "wire_bytes": 868634,
+        "routes": {
+          "crossings": 10,
+          "native:subject:mean": 10,
+          "success:subject:mean": 10
+        },
+        "peak_rss_bytes": 29982720,
+        "traced_peak_bytes": 3617295,
+        "observation_sha256": "39a30b49a9ffde609c1b15c6a90c5a7e2ad69cb50ae29518997f8dae0a037a0f"
+      },
+      {
+        "side": "original",
+        "mode": "time",
+        "planned_calls": 10,
+        "wall_ns": 7693403083,
+        "elapsed_ns": [
+          5500,
+          4125,
+          1667,
+          1292,
+          3833,
+          1584,
+          1375,
+          9042,
+          4333,
+          85458
+        ],
+        "cpu_ns": [
+          14000,
+          7000,
+          4000,
+          3000,
+          7000,
+          3000,
+          3000,
+          13000,
+          7000,
+          93000
+        ],
+        "load_ns": 1245750,
+        "attach_ns": 1542,
+        "dependency_ns": 287795209,
+        "transitions": [],
+        "wire_bytes": 867686,
+        "peak_rss_bytes": 29229056,
+        "observation_sha256": "39a30b49a9ffde609c1b15c6a90c5a7e2ad69cb50ae29518997f8dae0a037a0f"
+      },
+      {
+        "side": "candidate",
+        "mode": "time",
+        "planned_calls": 10,
+        "wall_ns": 5212225208,
+        "elapsed_ns": [
+          53584,
+          28083,
+          13417,
+          9458,
+          14667,
+          9125,
+          22375,
+          15167,
+          15917,
+          1368834
+        ],
+        "cpu_ns": [
+          57000,
+          29000,
+          15000,
+          11000,
+          16000,
+          11000,
+          25000,
+          16000,
+          17000,
+          1376000
+        ],
+        "abi": {
+          "subject:mean": 10
+        },
+        "load_ns": 14724500,
+        "attach_ns": 55044416,
+        "dependency_ns": 385423041,
+        "transitions": [
+          {
+            "action": "rollback",
+            "elapsed_ns": 14958,
+            "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+            "live": {}
+          }
+        ],
+        "native_by_call": [
+          {
+            "subject:mean": 1
+          },
+          {
+            "subject:mean": 2
+          },
+          {
+            "subject:mean": 3
+          },
+          {
+            "subject:mean": 4
+          },
+          {
+            "subject:mean": 5
+          },
+          {
+            "subject:mean": 6
+          },
+          {
+            "subject:mean": 7
+          },
+          {
+            "subject:mean": 8
+          },
+          {
+            "subject:mean": 9
+          },
+          {
+            "subject:mean": 10
+          }
+        ],
+        "success_by_call": [
+          {
+            "subject:mean": 1
+          },
+          {
+            "subject:mean": 2
+          },
+          {
+            "subject:mean": 3
+          },
+          {
+            "subject:mean": 4
+          },
+          {
+            "subject:mean": 5
+          },
+          {
+            "subject:mean": 6
+          },
+          {
+            "subject:mean": 7
+          },
+          {
+            "subject:mean": 8
+          },
+          {
+            "subject:mean": 9
+          },
+          {
+            "subject:mean": 10
+          }
+        ],
+        "wire_bytes": 868547,
+        "routes": {
+          "crossings": 10,
+          "native:subject:mean": 10,
+          "success:subject:mean": 10
+        },
+        "peak_rss_bytes": 30736384,
+        "observation_sha256": "39a30b49a9ffde609c1b15c6a90c5a7e2ad69cb50ae29518997f8dae0a037a0f"
+      },
+      {
+        "side": "candidate",
+        "mode": "time",
+        "planned_calls": 10,
+        "wall_ns": 6426655208,
+        "elapsed_ns": [
+          89791,
+          42500,
+          18709,
+          13375,
+          21667,
+          12667,
+          12375,
+          20292,
+          25875,
+          3314542
+        ],
+        "cpu_ns": [
+          94000,
+          46000,
+          22000,
+          16000,
+          23000,
+          16000,
+          14000,
+          22000,
+          28000,
+          1449000
+        ],
+        "abi": {
+          "subject:mean": 10
+        },
+        "load_ns": 1883584,
+        "attach_ns": 17084333,
+        "dependency_ns": 13230250,
+        "transitions": [
+          {
+            "action": "rollback",
+            "elapsed_ns": 14953916,
+            "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+            "live": {}
+          }
+        ],
+        "native_by_call": [
+          {
+            "subject:mean": 1
+          },
+          {
+            "subject:mean": 2
+          },
+          {
+            "subject:mean": 3
+          },
+          {
+            "subject:mean": 4
+          },
+          {
+            "subject:mean": 5
+          },
+          {
+            "subject:mean": 6
+          },
+          {
+            "subject:mean": 7
+          },
+          {
+            "subject:mean": 8
+          },
+          {
+            "subject:mean": 9
+          },
+          {
+            "subject:mean": 10
+          }
+        ],
+        "success_by_call": [
+          {
+            "subject:mean": 1
+          },
+          {
+            "subject:mean": 2
+          },
+          {
+            "subject:mean": 3
+          },
+          {
+            "subject:mean": 4
+          },
+          {
+            "subject:mean": 5
+          },
+          {
+            "subject:mean": 6
+          },
+          {
+            "subject:mean": 7
+          },
+          {
+            "subject:mean": 8
+          },
+          {
+            "subject:mean": 9
+          },
+          {
+            "subject:mean": 10
+          }
+        ],
+        "wire_bytes": 868550,
+        "routes": {
+          "crossings": 10,
+          "native:subject:mean": 10,
+          "success:subject:mean": 10
+        },
+        "peak_rss_bytes": 30638080,
+        "observation_sha256": "39a30b49a9ffde609c1b15c6a90c5a7e2ad69cb50ae29518997f8dae0a037a0f"
+      },
+      {
+        "side": "original",
+        "mode": "time",
+        "planned_calls": 10,
+        "wall_ns": 7373614166,
+        "elapsed_ns": [
+          7250,
+          4375,
+          3167,
+          1833,
+          10708,
+          3167,
+          3000,
+          3000,
+          10083,
+          96334
+        ],
+        "cpu_ns": [
+          14000,
+          7000,
+          6000,
+          4000,
+          17000,
+          7000,
+          6000,
+          6000,
+          17000,
+          108000
+        ],
+        "load_ns": 1485083,
+        "attach_ns": 2458,
+        "dependency_ns": 48153750,
+        "transitions": [],
+        "wire_bytes": 867689,
+        "peak_rss_bytes": 29884416,
+        "observation_sha256": "39a30b49a9ffde609c1b15c6a90c5a7e2ad69cb50ae29518997f8dae0a037a0f"
+      },
+      {
+        "side": "original",
+        "mode": "time",
+        "planned_calls": 10,
+        "wall_ns": 6498565959,
+        "elapsed_ns": [
+          11042,
+          3833,
+          1833,
+          1500,
+          3416,
+          4000,
+          1959,
+          2167,
+          1917,
+          97458
+        ],
+        "cpu_ns": [
+          18000,
+          7000,
+          4000,
+          3000,
+          6000,
+          7000,
+          2000,
+          4000,
+          2000,
+          108000
+        ],
+        "load_ns": 24082708,
+        "attach_ns": 1833,
+        "dependency_ns": 499067666,
+        "transitions": [],
+        "wire_bytes": 867688,
+        "peak_rss_bytes": 28655616,
+        "observation_sha256": "39a30b49a9ffde609c1b15c6a90c5a7e2ad69cb50ae29518997f8dae0a037a0f"
+      },
+      {
+        "side": "candidate",
+        "mode": "time",
+        "planned_calls": 10,
+        "wall_ns": 8181190750,
+        "elapsed_ns": [
+          222125,
+          63292,
+          46792,
+          18875,
+          23625,
+          67750,
+          17708,
+          18250,
+          64375,
+          7118541
+        ],
+        "cpu_ns": [
+          138000,
+          57000,
+          56000,
+          21000,
+          26000,
+          34000,
+          18000,
+          19000,
+          69000,
+          1172000
+        ],
+        "abi": {
+          "subject:mean": 10
+        },
+        "load_ns": 1301917,
+        "attach_ns": 58226250,
+        "dependency_ns": 287325625,
+        "transitions": [
+          {
+            "action": "rollback",
+            "elapsed_ns": 29041,
+            "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+            "live": {}
+          }
+        ],
+        "native_by_call": [
+          {
+            "subject:mean": 1
+          },
+          {
+            "subject:mean": 2
+          },
+          {
+            "subject:mean": 3
+          },
+          {
+            "subject:mean": 4
+          },
+          {
+            "subject:mean": 5
+          },
+          {
+            "subject:mean": 6
+          },
+          {
+            "subject:mean": 7
+          },
+          {
+            "subject:mean": 8
+          },
+          {
+            "subject:mean": 9
+          },
+          {
+            "subject:mean": 10
+          }
+        ],
+        "success_by_call": [
+          {
+            "subject:mean": 1
+          },
+          {
+            "subject:mean": 2
+          },
+          {
+            "subject:mean": 3
+          },
+          {
+            "subject:mean": 4
+          },
+          {
+            "subject:mean": 5
+          },
+          {
+            "subject:mean": 6
+          },
+          {
+            "subject:mean": 7
+          },
+          {
+            "subject:mean": 8
+          },
+          {
+            "subject:mean": 9
+          },
+          {
+            "subject:mean": 10
+          }
+        ],
+        "wire_bytes": 868550,
+        "routes": {
+          "crossings": 10,
+          "native:subject:mean": 10,
+          "success:subject:mean": 10
+        },
+        "peak_rss_bytes": 30998528,
+        "observation_sha256": "39a30b49a9ffde609c1b15c6a90c5a7e2ad69cb50ae29518997f8dae0a037a0f"
+      },
+      {
+        "side": "candidate",
+        "mode": "time",
+        "planned_calls": 10,
+        "wall_ns": 7751490375,
+        "elapsed_ns": [
+          2591666,
+          53208,
+          17709,
+          86667,
+          51250,
+          33750,
+          18167,
+          26417,
+          28083,
+          1678541
+        ],
+        "cpu_ns": [
+          250000,
+          59000,
+          19000,
+          97000,
+          55000,
+          38000,
+          21000,
+          28000,
+          31000,
+          1085000
+        ],
+        "abi": {
+          "subject:mean": 10
+        },
+        "load_ns": 2149959,
+        "attach_ns": 342408542,
+        "dependency_ns": 716192333,
+        "transitions": [
+          {
+            "action": "rollback",
+            "elapsed_ns": 29167,
+            "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+            "live": {}
+          }
+        ],
+        "native_by_call": [
+          {
+            "subject:mean": 1
+          },
+          {
+            "subject:mean": 2
+          },
+          {
+            "subject:mean": 3
+          },
+          {
+            "subject:mean": 4
+          },
+          {
+            "subject:mean": 5
+          },
+          {
+            "subject:mean": 6
+          },
+          {
+            "subject:mean": 7
+          },
+          {
+            "subject:mean": 8
+          },
+          {
+            "subject:mean": 9
+          },
+          {
+            "subject:mean": 10
+          }
+        ],
+        "success_by_call": [
+          {
+            "subject:mean": 1
+          },
+          {
+            "subject:mean": 2
+          },
+          {
+            "subject:mean": 3
+          },
+          {
+            "subject:mean": 4
+          },
+          {
+            "subject:mean": 5
+          },
+          {
+            "subject:mean": 6
+          },
+          {
+            "subject:mean": 7
+          },
+          {
+            "subject:mean": 8
+          },
+          {
+            "subject:mean": 9
+          },
+          {
+            "subject:mean": 10
+          }
+        ],
+        "wire_bytes": 868552,
+        "routes": {
+          "crossings": 10,
+          "native:subject:mean": 10,
+          "success:subject:mean": 10
+        },
+        "peak_rss_bytes": 30687232,
+        "observation_sha256": "39a30b49a9ffde609c1b15c6a90c5a7e2ad69cb50ae29518997f8dae0a037a0f"
+      },
+      {
+        "side": "original",
+        "mode": "time",
+        "planned_calls": 10,
+        "wall_ns": 6331284375,
+        "elapsed_ns": [
+          12625,
+          4333,
+          1708,
+          1292,
+          4042,
+          7875,
+          4375,
+          4167,
+          4208,
+          712916
+        ],
+        "cpu_ns": [
+          20000,
+          8000,
+          4000,
+          3000,
+          7000,
+          16000,
+          7000,
+          7000,
+          8000,
+          164000
+        ],
+        "load_ns": 33883083,
+        "attach_ns": 1917,
+        "dependency_ns": 396187125,
+        "transitions": [],
+        "wire_bytes": 867690,
+        "peak_rss_bytes": 29753344,
+        "observation_sha256": "39a30b49a9ffde609c1b15c6a90c5a7e2ad69cb50ae29518997f8dae0a037a0f"
+      },
+      {
+        "side": "original",
+        "mode": "time",
+        "planned_calls": 10,
+        "wall_ns": 8946478125,
+        "elapsed_ns": [
+          14708,
+          4084,
+          1917,
+          3000,
+          6000,
+          2000,
+          2917,
+          3125,
+          10792,
+          117500
+        ],
+        "cpu_ns": [
+          16000,
+          7000,
+          4000,
+          6000,
+          9000,
+          3000,
+          6000,
+          6000,
+          14000,
+          134000
+        ],
+        "load_ns": 2986292,
+        "attach_ns": 25625,
+        "dependency_ns": 821238084,
+        "transitions": [],
+        "wire_bytes": 867691,
+        "peak_rss_bytes": 29245440,
+        "observation_sha256": "39a30b49a9ffde609c1b15c6a90c5a7e2ad69cb50ae29518997f8dae0a037a0f"
+      },
+      {
+        "side": "candidate",
+        "mode": "time",
+        "planned_calls": 10,
+        "wall_ns": 8399029833,
+        "elapsed_ns": [
+          61750,
+          32167,
+          14709,
+          12958,
+          18959,
+          11125,
+          11083,
+          74625,
+          28083,
+          45673125
+        ],
+        "cpu_ns": [
+          67000,
+          33000,
+          16000,
+          14000,
+          20000,
+          13000,
+          13000,
+          54000,
+          30000,
+          1479000
+        ],
+        "abi": {
+          "subject:mean": 10
+        },
+        "load_ns": 1414333,
+        "attach_ns": 9599292,
+        "dependency_ns": 479381750,
+        "transitions": [
+          {
+            "action": "rollback",
+            "elapsed_ns": 34875,
+            "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+            "live": {}
+          }
+        ],
+        "native_by_call": [
+          {
+            "subject:mean": 1
+          },
+          {
+            "subject:mean": 2
+          },
+          {
+            "subject:mean": 3
+          },
+          {
+            "subject:mean": 4
+          },
+          {
+            "subject:mean": 5
+          },
+          {
+            "subject:mean": 6
+          },
+          {
+            "subject:mean": 7
+          },
+          {
+            "subject:mean": 8
+          },
+          {
+            "subject:mean": 9
+          },
+          {
+            "subject:mean": 10
+          }
+        ],
+        "success_by_call": [
+          {
+            "subject:mean": 1
+          },
+          {
+            "subject:mean": 2
+          },
+          {
+            "subject:mean": 3
+          },
+          {
+            "subject:mean": 4
+          },
+          {
+            "subject:mean": 5
+          },
+          {
+            "subject:mean": 6
+          },
+          {
+            "subject:mean": 7
+          },
+          {
+            "subject:mean": 8
+          },
+          {
+            "subject:mean": 9
+          },
+          {
+            "subject:mean": 10
+          }
+        ],
+        "wire_bytes": 868548,
+        "routes": {
+          "crossings": 10,
+          "native:subject:mean": 10,
+          "success:subject:mean": 10
+        },
+        "peak_rss_bytes": 30687232,
+        "observation_sha256": "39a30b49a9ffde609c1b15c6a90c5a7e2ad69cb50ae29518997f8dae0a037a0f"
+      }
+    ],
+    "status": "compatible",
+    "still_python": {},
+    "routes": {
+      "crossings": 10,
+      "native:subject:mean": 10,
+      "copied_bytes": 132480,
+      "marshal_ns": 2889726045,
+      "ffi_and_rust_ns": 34547499,
+      "success:subject:mean": 10
+    },
+    "pairs": [
+      {
+        "original_cpu_ns": 154000,
+        "original_ns": 118209,
+        "candidate_cpu_ns": 1573000,
+        "candidate_ns": 1550627
+      },
+      {
+        "candidate_cpu_ns": 1730000,
+        "candidate_ns": 3571793,
+        "original_cpu_ns": 192000,
+        "original_ns": 142917
+      },
+      {
+        "original_cpu_ns": 161000,
+        "original_ns": 129125,
+        "candidate_cpu_ns": 1610000,
+        "candidate_ns": 7661333
+      },
+      {
+        "candidate_cpu_ns": 1683000,
+        "candidate_ns": 4585458,
+        "original_cpu_ns": 244000,
+        "original_ns": 757541
+      },
+      {
+        "original_cpu_ns": 205000,
+        "original_ns": 166043,
+        "candidate_cpu_ns": 1739000,
+        "candidate_ns": 45938584
+      }
+    ],
+    "summary": {
+      "original_ns": 142917,
+      "candidate_ns": 4585458,
+      "speedup": 0.04001267710642806,
+      "cpu_speedup": 0.11098265895953757,
+      "paired_wins": 0,
+      "trials": 5,
+      "useful": false
+    },
+    "metrics": {
+      "original": {
+        "calls_per_second": 69970.68228412296,
+        "peak_rss_bytes": 29884416,
+        "median_worker_ns": 7373614166,
+        "median_load_ns": 2986292,
+        "median_attach_ns": 1917
+      },
+      "candidate": {
+        "calls_per_second": 2180.8072388843166,
+        "peak_rss_bytes": 30998528,
+        "median_worker_ns": 7751490375,
+        "median_load_ns": 1883584,
+        "median_attach_ns": 55044416
+      },
+      "calls": [
+        {
+          "id": "mean-1-0",
+          "original_ns": 11042,
+          "candidate_ns": 89791,
+          "speedup": 0.08074305888117962
+        },
+        {
+          "id": "mean-1-1",
+          "original_ns": 4125,
+          "candidate_ns": 42500,
+          "speedup": 0.10294117647058823
+        },
+        {
+          "id": "mean-1-2",
+          "original_ns": 1833,
+          "candidate_ns": 17709,
+          "speedup": 0.12424536036371767
+        },
+        {
+          "id": "mean-1-3",
+          "original_ns": 1500,
+          "candidate_ns": 13375,
+          "speedup": 0.13660393317826178
+        },
+        {
+          "id": "mean-1-4",
+          "original_ns": 4042,
+          "candidate_ns": 21667,
+          "speedup": 0.2613349696597805
+        },
+        {
+          "id": "mean-1-5",
+          "original_ns": 3167,
+          "candidate_ns": 12667,
+          "speedup": 0.1797752808988764
+        },
+        {
+          "id": "mean-1-6",
+          "original_ns": 2917,
+          "candidate_ns": 17708,
+          "speedup": 0.24082126933450762
+        },
+        {
+          "id": "mean-1-7",
+          "original_ns": 3125,
+          "candidate_ns": 20292,
+          "speedup": 0.14784151389710232
+        },
+        {
+          "id": "mean-1-8",
+          "original_ns": 4333,
+          "candidate_ns": 28083,
+          "speedup": 0.27222466545203244
+        },
+        {
+          "id": "mean-1-9",
+          "original_ns": 97458,
+          "candidate_ns": 3314542,
+          "speedup": 0.02906404565095268
+        }
+      ]
+    },
+    "wall_ns": 112566009000
+  },
+  "v1": {
+    "exit_code": 2,
+    "wall_ns": 5427072833,
+    "error": "morphproof: module:1: only function definitions and a module docstring are supported\n"
+  },
+  "elapsed_ns": 339569368375
+}

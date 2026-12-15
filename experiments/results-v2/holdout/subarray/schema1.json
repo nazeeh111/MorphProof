@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "functions": [
+    {
+      "name": "max_subarray",
+      "parameter": "array",
+      "input": "list[float]",
+      "output": "float",
+      "max_length": 256,
+      "rtol": 0.0,
+      "atol": 0.0
+    }
+  ]
+}

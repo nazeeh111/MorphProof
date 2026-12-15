@@ -1,0 +1,24 @@
+{
+  "dispatch": "Fresh, separate contexts, same inherited native coding model and default effort",
+  "caps": {"minutes":30, "shell_invocations":16, "development_builds":2},
+  "model_identifier": null,
+  "token_costs": null,
+  "energy": null,
+  "provenance": "Agent self-reports, except attempts and per-build timings in submissions.json",
+  "direct": {
+    "elapsed_seconds_approx":680, "shell_invocations":7, "assisted_commands":0,
+    "builds":1, "human_interventions":0,
+    "checks":"Python model, 195841 difference pairs and 2932 filter cases. Paeth tie handling."
+  },
+  "rust-anything":{
+    "elapsed_seconds_approx":690, "shell_invocations":7, "assisted_commands":4,
+    "builds":1, "human_interventions":0,
+    "checks":"Two help calls plus analysis and profiling. Widened integer arithmetic and specialized strides. Python comparisons on 1668 rows and Paeth differences."
+  },
+  "morphproof":{
+    "elapsed_seconds_approx":660, "shell_invocations":8, "assisted_commands":2,
+    "builds":1, "human_interventions":0,
+    "checks":"Help and migrate --prepare-only. Used generated functions and original source to write safe Rust. Python model over 1632 row cases and 16777216 Paeth triples."
+  },
+  "native_development": "All three arms ran the same two RGB application probes, stride 3 only. Additional reported Python exercises did not test compiled Rust."
+}

@@ -1,0 +1,10 @@
+{
+  "status": "incomplete",
+  "phase": "collect(m, f, rows) before scoring agents",
+  "worker": "memory",
+  "limit_seconds": 90,
+  "error": "RuntimeError: memory worker timeout",
+  "scored_arms": 0,
+  "cause": "Reference worker exceeded its fixed deadline on a shared Darwin arm64 host. A local panel was also running.",
+  "total_elapsed_ns": null
+}

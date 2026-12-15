@@ -1,0 +1,19 @@
+{
+  "environment": {
+    "python": "3.12.13",
+    "system": "Darwin",
+    "machine": "arm64",
+    "cores": 10,
+    "dependencies": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "Pillow": "13.0.0"
+    },
+    "method": "e8c67b48d27eb24eaef240c2b92431dae09e14eecde3d539ad928d7407dbb11d",
+    "commit": null
+  },
+  "freeze": "5ee7abe76fcfd535175f46464035cea171e61cf7",
+  "application": "ce6bef978c2ebb3a748589b4e91e8c69c8df7d792b2f83b09b7830f49b8dec5e",
+  "method": "e8c67b48d27eb24eaef240c2b92431dae09e14eecde3d539ad928d7407dbb11d",
+  "arms": {}
+}

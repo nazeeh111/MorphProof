@@ -9,22 +9,101 @@ def load(path):
     return json.loads(path.read_bytes())
 
 
+def measurements(trial):
+    """Only public benchmark metrics. Never print worker messages in CI notices."""
+    keys = ["original", "candidate"]
+    metrics = trial.get("metrics", {})
+    return dict(
+        summary=trial.get("summary"),
+        pairs=trial.get("pairs", []),
+        metrics={k: metrics[k] for k in keys if k in metrics},
+        regressions=[
+            row["id"] for row in metrics.get("calls", []) if row["speedup"] < 1
+        ],
+        rollback=trial.get("rollback"),
+        abi=next((r["abi"] for r in trial.get("executions", []) if r.get("abi")), {}),
+        wall_ns=trial.get("wall_ns"),
+    )
+
+
+def compact(obj):
+    return json.dumps(obj, separators=(",", ":"), allow_nan=False)
+
+
 def render(root, title):
+    if title == "agents":
+        data = load(root / "evaluation.json")
+        if (
+            data["method"]
+            != "e8c67b48d27eb24eaef240c2b92431dae09e14eecde3d539ad928d7407dbb11d"
+        ):
+            raise ValueError("Unexpected engine revision")
+        if set(data["arms"]) != {"direct", "morphproof", "rust-anything"}:
+            raise ValueError("Incomplete replay")
+        rows = [compact(data["environment"])]
+        for key, trial in data["arms"].items():
+            rows.append(
+                compact(
+                    dict(
+                        arm=key,
+                        status=trial["status"],
+                        deploy=trial["deploy"],
+                        checked=trial.get("components", {}).get("checked"),
+                        failed=len(trial.get("components", {}).get("failures", [])),
+                        build_ns=trial.get("build", {}).get("elapsed_ns"),
+                        elapsed_ns=trial.get("elapsed_ns"),
+                        development=trial.get("development", {}).get("summary"),
+                        fresh=measurements(trial.get("fresh", {})),
+                    )
+                )
+            )
+        alt = data["alternative"]
+        rows.append(
+            compact(dict(arm="Pillow", status=alt["status"], fresh=measurements(alt)))
+        )
+        return rows
+
     if title.startswith("panel-"):
         data = load(root / "evaluation.json")
         strategies = load(root / "freeze.json")["selections"]
         dev = load(root / "development.json")
         rows = [f"{len(dev['trials'])} physical trials / {dev['plans']} proposed"]
         for key, value in data["fresh"].items():
-            score = value.get("summary", {})
             rows.append(
-                f"{key} {value['status']}, deploy={value['deploy']}, "
-                f"wall={score.get('speedup')}, CPU={score.get('cpu_speedup')}"
+                compact(
+                    dict(
+                        plan=key,
+                        status=value["status"],
+                        deploy=value["deploy"],
+                        fresh=measurements(value),
+                    )
+                )
             )
         alt = data["alternative"]
-        rows.append(f"native alternative {alt['status']} {alt.get('summary', {})}")
-        rows.extend(
-            f"{strategy} {key or 'keep'}" for strategy, key in strategies.items()
+        rows.append(compact(dict(alternative=alt["status"], fresh=measurements(alt))))
+        rows.append(compact(strategies))
+        rows.append(
+            compact(
+                {
+                    strategy: dict(
+                        ids=[step["attempt"] for step in curve],
+                        charge_ns=curve[-1]["cost_ns"]
+                        if curve
+                        else dev["preparation_ns"],
+                    )
+                    for strategy, curve in dev["strategies"].items()
+                }
+            )
+        )
+        rows.append(
+            compact(
+                dict(
+                    plans={key: dev["trials"][key]["plan"] for key in data["fresh"]},
+                    elapsed_ns=data["total_physical_ns"],
+                    compile_ns=dev["build"]["elapsed_ns"] if dev.get("build") else None,
+                    environment=dev["environment"],
+                )
+            )
         )
         return rows
     if title == "comparisons":
@@ -55,4 +134,5 @@ def render(root, title):
 if __name__ == "__main__":
     base, name = sys.argv[1:]
     for line in render(Path(base), name):
-        print(f"::notice title={name}::{line}")
+        escaped = line.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+        print(f"::notice title={name}::{escaped}")

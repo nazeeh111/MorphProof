@@ -1,0 +1,39 @@
+{
+  "task": "subarray",
+  "repo": "keon/algorithms",
+  "revision": "bd1d152f9ec7331c69be662831610b003b10fc7a",
+  "method": "e8c67b48d27eb24eaef240c2b92431dae09e14eecde3d539ad928d7407dbb11d",
+  "status": "unsupported",
+  "decision": "original",
+  "commit": "bd1d152f9ec7331c69be662831610b003b10fc7a",
+  "path": "algorithms/dynamic_programming/max_subarray.py",
+  "function": "max_subarray",
+  "param": "array",
+  "sha256": "1af087367fc7c335685b70576cae70551f04da30e1c6e93ff30d804df9513a71",
+  "declined": {
+    "subject:max_subarray": "max_subarray:29: unsupported statement Assign"
+  },
+  "prepare_ns": 11627355000,
+  "selection": null,
+  "attempts": [],
+  "fresh_sha256": "b0f59fe71502721fa9327c68ef23c23a54d1cbf07a087d099b3c4edf6b9c592f",
+  "reference": "c2601510bd6426bb9e0406d61459c7b5bfe0b90a05dee44db643c097b5018a3e",
+  "original_ns": [
+    6083,
+    2916,
+    3000,
+    2708,
+    5458,
+    2542,
+    6167,
+    14375,
+    189250,
+    58792
+  ],
+  "v1": {
+    "exit_code": 2,
+    "wall_ns": 3318199000,
+    "error": "morphproof: module:13: only function definitions and a module docstring are supported\n"
+  },
+  "elapsed_ns": 28217286667
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "morphproof/application@1",
+  "sources": [
+    "subject.py"
+  ],
+  "effects": "pure",
+  "entry": "subject:mean",
+  "regions": {
+    "subject:mean": "auto"
+  }
+}

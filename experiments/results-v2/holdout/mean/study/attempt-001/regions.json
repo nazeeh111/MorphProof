@@ -1,0 +1,23 @@
+{
+  "targets": {
+    "subject:mean": {
+      "kind": "reduce",
+      "params": [
+        "nums"
+      ],
+      "scalar": true,
+      "empty_int": false,
+      "compensated": true,
+      "errors": {
+        "1": [
+          "ValueError",
+          "List is empty"
+        ]
+      },
+      "symbol": "mp_0_mean",
+      "source": "subject.py",
+      "source_sha256": "4631a33faeeff0531b61a9ea900be47920b06b760f5a082abadaa002d8f45440"
+    }
+  },
+  "declined": {}
+}

@@ -1,0 +1,54 @@
+name: frozen agent replay
+on:
+  push:
+    paths:
+      - '.github/workflows/agent-replay.yml'
+      - 'experiments/results-v2/agents/*.rs'
+      - 'experiments/results-v2/agents/submissions.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+      FREEZE: 5ee7abe76fcfd535175f46464035cea171e61cf7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 5ee7abe76fcfd535175f46464035cea171e61cf7
+          path: runs/protocol
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.99.1
+      - run: python -m pip install -r runs/protocol/experiments/requirements-applications.txt
+      - name: Independently replay all three sealed submissions in order
+        run: |
+          test "$(git -C runs/protocol rev-parse HEAD)" = "$FREEZE"
+          saved=experiments/results-v2/agents
+          mkdir -p runs/evaluation
+          cp "$saved"/*.rs "$saved"/submissions.json runs/evaluation/
+          PYTHONPATH=runs/protocol/src python runs/protocol/experiments/agent_trial.py evaluate runs/evaluation --revision "$FREEZE"
+          cmp "$saved"/workload.json runs/evaluation/workload.json
+          python experiments/ci_summary.py runs/evaluation agents
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frozen-agent-evaluation
+          path: |
+            runs/evaluation/*.json
+            runs/evaluation/*-build/*.json
+            runs/evaluation/*-build/*.rs

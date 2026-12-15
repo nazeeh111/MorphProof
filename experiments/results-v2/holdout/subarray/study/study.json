@@ -1,0 +1,27 @@
+{
+  "schema": "morphproof/study@1",
+  "strategy": "joint",
+  "budget": 4,
+  "python": "3.12.13",
+  "system": "Darwin",
+  "arch": "arm64",
+  "method_sha256": "e8c67b48d27eb24eaef240c2b92431dae09e14eecde3d539ad928d7407dbb11d",
+  "application_sha256": "887ea4536ae2e18a227f1aa4dec9d447cf3f2f9985ad418ac58e3cd21224468a",
+  "probe_sha256": "f981d09dcaabd98a17fb357cb160ce71681b7e23bb072ab42860d68184197953",
+  "frozen": {
+    "application.json": "a335d9933851aa0edf0308ffd7118fbf821fcea8223826d0a88141206fa2fa02",
+    "probe.json": "3b0fb04bb125332c5569b14ec66a6b18ecc502a34fbb320de1eda4463c70b4b8",
+    "plans.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "survey.json": "7de87cc987f7c8aa34b70b70b4380a631e0cd5cc8df8cc8664d7eb638c6202f2",
+    "edit/regions.json": "697297264bfdd5d7e00cbbbd53680f076008cfb56f79eb1b9a3ace5410289153",
+    "subject.py": "1af087367fc7c335685b70576cae70551f04da30e1c6e93ff30d804df9513a71"
+  },
+  "declined": {
+    "subject:max_subarray": "max_subarray:29: unsupported statement Assign"
+  },
+  "generations": [],
+  "prepare_ns": 11627355000,
+  "decision": "original",
+  "reason": "No observed, supported region in the selected search",
+  "selected": null
+}

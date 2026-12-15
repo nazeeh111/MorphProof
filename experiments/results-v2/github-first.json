@@ -1,0 +1,224 @@
+{
+  "commit": "5ee7abe76fcfd535175f46464035cea171e61cf7",
+  "workflow_run": "https://github.com/nazeeh111/MorphProof/actions/runs/49445261740",
+  "notices": {
+    "regions (qr)": [
+      [
+        "panel-qr",
+        "ranked-self ae19d3969994"
+      ],
+      [
+        "panel-qr",
+        "outermost 86bc41a7037c"
+      ],
+      [
+        "panel-qr",
+        "hottest keep"
+      ],
+      [
+        "panel-qr",
+        "fixed 86bc41a7037c"
+      ],
+      [
+        "panel-qr",
+        "joint 86bc41a7037c"
+      ],
+      [
+        "panel-qr",
+        "native alternative inapplicable {}"
+      ],
+      [
+        "panel-qr",
+        "c9ec891c535c compatible, deploy=True, wall=1.1229157024256922, CPU=1.1227986860445196"
+      ],
+      [
+        "panel-qr",
+        "ae19d3969994 compatible, deploy=True, wall=1.0604141022292528, CPU=1.0603895963818266"
+      ],
+      [
+        "panel-qr",
+        "86bc41a7037c compatible, deploy=True, wall=1.4636518088383632, CPU=1.4632659824670442"
+      ],
+      [
+        "panel-qr",
+        "8 physical trials / 12 proposed"
+      ]
+    ],
+    "portability": [
+      [
+        "portable",
+        "mts candidate"
+      ],
+      [
+        "portable",
+        "mjs candidate"
+      ],
+      [
+        "portable",
+        "PNG candidate {'original_ns': 32606012, 'candidate_ns': 1660779, 'speedup': 19.56433463840511, 'cpu_speedup': 19.441075201361397, 'paired_wins': 5, 'trials': 5, 'useful': True}"
+      ],
+      [
+        "portable",
+        "Replay compatible (3 cases, 9 switch calls)"
+      ]
+    ],
+    "regions (telemetry)": [
+      [
+        "panel-telemetry",
+        "no-batch keep"
+      ],
+      [
+        "panel-telemetry",
+        "split keep"
+      ],
+      [
+        "panel-telemetry",
+        "ranked-outer keep"
+      ],
+      [
+        "panel-telemetry",
+        "ranked-self keep"
+      ],
+      [
+        "panel-telemetry",
+        "outermost keep"
+      ],
+      [
+        "panel-telemetry",
+        "hottest keep"
+      ],
+      [
+        "panel-telemetry",
+        "fixed keep"
+      ],
+      [
+        "panel-telemetry",
+        "joint keep"
+      ],
+      [
+        "panel-telemetry",
+        "native alternative compatible {'original_ns': 1516900, 'candidate_ns': 660412, 'speedup': 2.2920101391252734, 'cpu_speedup': 2.277256826935172, 'paired_wins': 5, 'trials': 5, 'useful': True}"
+      ],
+      [
+        "panel-telemetry",
+        "16 physical trials / 26 proposed"
+      ]
+    ],
+    "translator": [
+      [
+        "py2many",
+        "examples/qr/qrcode/util.py translation exit 1, standalone rustc exit 0"
+      ],
+      [
+        "py2many",
+        "examples/telemetry/meter.py translation exit 0, standalone rustc exit 1"
+      ],
+      [
+        "py2many",
+        "examples/array/signal_app.py translation exit 0, standalone rustc exit 1"
+      ],
+      [
+        "py2many",
+        "examples/png/png.py translation exit 1, standalone rustc exit 0"
+      ],
+      [
+        "py2many",
+        "examples/kernels.py translation exit 0, standalone rustc exit 1"
+      ]
+    ],
+    "regions (array)": [
+      [
+        "panel-array",
+        "outermost 061880f494b0"
+      ],
+      [
+        "panel-array",
+        "hottest 130700f90add"
+      ],
+      [
+        "panel-array",
+        "fixed 061880f494b0"
+      ],
+      [
+        "panel-array",
+        "joint 061880f494b0"
+      ],
+      [
+        "panel-array",
+        "native alternative compatible {'original_ns': 1949433, 'candidate_ns': 721939, 'speedup': 2.741213592838176, 'cpu_speedup': 2.7270483488774175, 'paired_wins': 5, 'trials': 5, 'useful': True}"
+      ],
+      [
+        "panel-array",
+        "94a50420dc3a compatible, deploy=True, wall=4.874286315283371, CPU=4.786496855207331"
+      ],
+      [
+        "panel-array",
+        "3905873ceab1 compatible, deploy=True, wall=4.547984271303883, CPU=4.4766222860316125"
+      ],
+      [
+        "panel-array",
+        "130700f90add compatible, deploy=True, wall=4.309456701965139, CPU=4.249251786007599"
+      ],
+      [
+        "panel-array",
+        "061880f494b0 compatible, deploy=True, wall=5.726205944097801, CPU=5.6065212131562845"
+      ],
+      [
+        "panel-array",
+        "15 physical trials / 48 proposed"
+      ]
+    ],
+    "regions (png)": [
+      [
+        "panel-png",
+        "ranked-self fc9326c8367a"
+      ],
+      [
+        "panel-png",
+        "outermost 676731490dc9"
+      ],
+      [
+        "panel-png",
+        "hottest 676731490dc9"
+      ],
+      [
+        "panel-png",
+        "fixed 74566245ebc3"
+      ],
+      [
+        "panel-png",
+        "joint 74566245ebc3"
+      ],
+      [
+        "panel-png",
+        "native alternative compatible {'original_ns': 34974240, 'candidate_ns': 4020554, 'speedup': 8.718488711388266, 'cpu_speedup': 8.70359395512887, 'paired_wins': 5, 'trials': 5, 'useful': True}"
+      ],
+      [
+        "panel-png",
+        "fc9326c8367a compatible, deploy=True, wall=1.7167830103035935, CPU=1.7163296777093398"
+      ],
+      [
+        "panel-png",
+        "74566245ebc3 compatible, deploy=True, wall=17.027682165851722, CPU=16.965367512171245"
+      ],
+      [
+        "panel-png",
+        "676731490dc9 compatible, deploy=True, wall=1.7286263607617751, CPU=1.7281217189065126"
+      ],
+      [
+        "panel-png",
+        "11 physical trials / 22 proposed"
+      ]
+    ],
+    "prior-tools": [
+      [
+        "comparisons",
+        "port 2400 calls, 0 mismatches, 94 exceptions"
+      ],
+      [
+        "comparisons",
+        "python 2400 calls, 0 mismatches, 94 exceptions"
+      ]
+    ]
+  }
+}

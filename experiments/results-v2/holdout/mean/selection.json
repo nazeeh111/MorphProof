@@ -1,0 +1,12 @@
+{
+  "plan": {
+    "members": [
+      "subject:mean"
+    ],
+    "transfer": "pack",
+    "state": "none",
+    "batch": 0
+  },
+  "selected": null,
+  "study_sha256": "4badacf57548ac4799ab4158a18a79f3dc277431255f60d872f5b262f825ac80"
+}
