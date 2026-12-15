@@ -1,8 +1,9 @@
 """Post-evaluation check of PNG scanline types without using the application.
 
 Run against the original working directory of image_holdout.py. This
-diagnostic is intentionally limited to the observed noninterlaced,
-eight-bit indexed PNGs. Do not use it to select or replace files.
+diagnostic defaults to noninterlaced eight-bit indexed PNGs. The separate
+scientific benchmark also accepts gray and truecolor files. Never use the
+counts to select or replace inputs.
 """
 
 import argparse
@@ -15,14 +16,21 @@ import struct
 import zlib
 
 
-def histogram(png):
+def histogram(png, *, photographic=False):
     if not png.startswith(b"\x89PNG\r\n\x1a\n"):
         raise ValueError("Invalid PNG signature")
     w, h, bits, kind, compression, filtering, interlace = struct.unpack(
         ">IIBBBBB", png[16:29]
     )
-    if (bits, kind, compression, filtering, interlace) != (8, 3, 0, 0, 0):
-        raise ValueError("This diagnostic expects straight, eight-bit palette data")
+    channels = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4} if photographic else {3: 1}
+    if kind not in channels or (bits, compression, filtering, interlace) != (
+        8,
+        0,
+        0,
+        0,
+    ):
+        raise ValueError("Unexpected PNG sample type or scanline layout")
+    stride = w * channels[kind] + 1
     offset = 8
     payload = bytearray()
     while offset < len(png):
@@ -35,9 +43,12 @@ def histogram(png):
             payload.extend(chunk)
         offset += 12 + size
     raw = zlib.decompress(payload)
-    if len(raw) != h * (w + 1):
+    if len(raw) != h * stride:
         raise ValueError("Unexpected scanline length")
-    return Counter(raw[:: w + 1])
+    counts = Counter(raw[::stride])
+    if any(f > 4 for f in counts):
+        raise ValueError("Invalid PNG filter")
+    return counts
 
 
 def inspect(root):

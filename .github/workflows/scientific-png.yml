@@ -1,0 +1,67 @@
+name: scientific PNG evaluation
+on:
+  push:
+    paths:
+      - '.github/workflows/scientific-png.yml'
+      - 'experiments/scientific_png.py'
+      - 'experiments/scientific-png.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: 1
+  OMP_NUM_THREADS: 1
+  MKL_NUM_THREADS: 1
+  RAYON_NUM_THREADS: 1
+jobs:
+  photographic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.99.1
+      - run: python -m pip install . -r experiments/requirements-applications.txt
+      - name: Commit the choice before fetching any external image
+        run: python experiments/scientific_png.py runs/science
+      - name: Obtain only the four predeclared inputs
+        uses: actions/checkout@v4
+        with:
+          repository: scikit-image/scikit-image
+          ref: a160f384523ac70173d069954b7084bee79fb68e
+          path: runs/science-source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /skimage/data/astronaut.png
+            /skimage/data/camera.png
+            /skimage/data/coffee.png
+            /skimage/data/coins.png
+      - run: python experiments/scientific_png.py runs/science --evaluate runs/science-source
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scientific-records
+          path: |
+            runs/science/selection.json
+            runs/science/sources.json
+            runs/science/reference.json
+            runs/science/original.json
+            runs/science/entry.json
+            runs/science/routing.json
+            runs/science/pillow.json
+            runs/science/pillow-workers.json
+            runs/science/direct.json
+            runs/science/direct-workers.json
+            runs/science/finish.json
+            runs/science/study/study.json
+            runs/science/study/exposures.json
+            runs/science/accept/freeze.json
+            runs/science/accept/acceptance.json
+            runs/science/accept/survey.json
