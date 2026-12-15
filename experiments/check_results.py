@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from hashlib import sha256
+import gzip
 import json
 from pathlib import Path
 from statistics import median
@@ -136,12 +137,12 @@ def describe(name, data):
     print("   slower", ", ".join(data["regressions"]) or "none")
 
 
-def panel(jobs):
-    for app in ("png", "qr", "array", "telemetry"):
+def panel(jobs, method=METHOD, apps=("png", "qr", "array", "telemetry")):
+    for app in apps:
         notes = jobs[f"regions ({app})"]["notices"]
         trials = {r["plan"]: r for r in notes if isinstance(r, dict) and "plan" in r}
         choices, costs, meta = notes[-3:]
-        check(meta["environment"]["method"] == METHOD, app)
+        check(meta["environment"]["method"] == method, app)
         check(set(trials) == set(meta["plans"]) == set(choices.values()) - {None}, app)
         for policy, pid in choices.items():
             charged = costs[policy]
@@ -186,6 +187,28 @@ def panel(jobs):
         )
 
 
+def local():
+    root = BASE / "local-panel"
+    files = load("local-panel/index.json")
+    for filename, item in files.items():
+        raw = (root / filename).read_bytes()
+        if filename.endswith(".gz"):
+            raw = gzip.decompress(raw)
+        check(
+            len(raw) == item["bytes"] and sha256(raw).hexdigest() == item["sha256"],
+            filename,
+        )
+    for app in ("png", "array", "telemetry"):
+        frozen = load(f"local-panel/{app}/freeze.json")
+        check(frozen["dev"] == files[f"{app}/development.json.gz"]["sha256"], app)
+        dev = json.loads(
+            gzip.decompress((root / app / "development.json.gz").read_bytes())
+        )
+        for trial in dev["trials"].values():
+            if trial["status"] == "compatible":
+                paired(trial)
+
+
 def main():
     check(load("github-first.json")["commit"] == FROZEN, "Wrong first run")
     jobs = load("github-replication.json")["checks"]
@@ -195,6 +218,26 @@ def main():
     holdouts()
     panel(jobs)
     replay(jobs)
+    local()
+    ablation = json.loads(gzip.decompress((BASE / "sensitivity.json.gz").read_bytes()))
+    check(ablation["subjects"]["control"]["first_detected"] is None, "Control mismatch")
+    hits = [
+        s["first_detected"] for k, s in ablation["subjects"].items() if k != "control"
+    ]
+    check(len(hits) == ablation["mutants"] == 11, "Missing seeded fault")
+    for i, stage in enumerate(ablation["stages"]):
+        check(
+            ablation["cumulative"][stage]
+            == sum(x in ablation["stages"][: i + 1] for x in hits),
+            stage,
+        )
+    print("Post-freeze extension runs")
+    extra = load("github-extensions.json")["checks"]
+    panel(
+        extra,
+        "e022c973bb608fd29e816922397a1890b21a14188116d73d7348b8ffd24b5849",
+        ("png", "qr", "array", "telemetry", "stream", "subarray"),
+    )
     print(
         "Verified recorded arithmetic and selected source hashes. This does not rerun the applications."
     )

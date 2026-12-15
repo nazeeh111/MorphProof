@@ -8,7 +8,13 @@ regions and times alternative boundaries through the application entry point.
 The original stays active until you explicitly switch. A working Rust port
 can still lose to Python or NumPy.
 
-[Run a migration](docs/quickstart.md) · [Language and state contract](docs/regions.md) · [Benchmarks](experiments/README.md) · [Agent integrations](docs/integrations.md) · [Review findings](docs/verification/application-review.md)
+[Run a migration](docs/quickstart.md) · [Language and state contract](docs/regions.md) · [Measured results](experiments/results-v2/README.md) · [Reproduce](experiments/README.md) · [Agent integrations](docs/integrations.md) · [Review findings](docs/verification/application-review.md)
+
+On the [first hosted development panel](experiments/results-v2/README.md),
+all four PyPNG filters together reached **17.03×** and a fused signal
+pipeline reached **5.73×** the original warm application speed. The
+original meter search kept Python. Neither prospective source selection
+deployed. Short requests can regress even when total latency improves.
 
 ## Decode a PNG through both implementations
 
@@ -47,6 +53,7 @@ python -I runs/delivery/recheck.py
 | [QR encoding](examples/qr) | Handwritten scoring kernels with generated grid bindings | Data selection, error correction and mask search |
 | [NumPy](examples/array) | Elementwise maps, separate or fused | NumPy reduction and report |
 | [Telemetry](examples/telemetry) | Float maps and bounded per-object updates | Channel registry and replies |
+| [Integer fold](examples/subarray) | Bounded list reductions in signed 64-bit arithmetic | Input validation and packing |
 | [Node](docs/node.md) | A declared Float64Array map through Node-API | Scalar export and rollback |
 
 The [application contract](docs/applications.md) tracks binary64 behavior,

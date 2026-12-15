@@ -1,0 +1,16 @@
+{
+  "selections": {
+    "joint": "88bd1752cecf",
+    "fixed": "88bd1752cecf",
+    "hottest": "676731490dc9",
+    "outermost": "676731490dc9",
+    "ranked-self": "fc9326c8367a",
+    "ranked-outer": "fc9326c8367a",
+    "split": "88bd1752cecf",
+    "no-batch": "88bd1752cecf",
+    "copy": "74566245ebc3",
+    "host": "88bd1752cecf"
+  },
+  "method": "27f69fd53fa884a1a638d3ae3d317d04f3a56802ce353733f1e6256d11d104a8",
+  "dev": "ae37d3dc279001fce48f00b1238d51e906f4e89559a9b2b15580e8f8e8363829"
+}

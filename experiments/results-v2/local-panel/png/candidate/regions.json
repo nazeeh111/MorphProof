@@ -1,0 +1,53 @@
+{
+  "targets": {
+    "png:undo_filter_sub": {
+      "kind": "byte-loop",
+      "params": [
+        "filter_unit",
+        "scanline",
+        "previous",
+        "result"
+      ],
+      "symbol": "mp_0_undo_filter_sub",
+      "source": "png.py",
+      "source_sha256": "557d77647d4d726b6413dc92ae3019ddb7a0d5687493e5645ae8222f94c39a2d"
+    },
+    "png:undo_filter_up": {
+      "kind": "byte-loop",
+      "params": [
+        "filter_unit",
+        "scanline",
+        "previous",
+        "result"
+      ],
+      "symbol": "mp_1_undo_filter_up",
+      "source": "png.py",
+      "source_sha256": "557d77647d4d726b6413dc92ae3019ddb7a0d5687493e5645ae8222f94c39a2d"
+    },
+    "png:undo_filter_average": {
+      "kind": "byte-loop",
+      "params": [
+        "filter_unit",
+        "scanline",
+        "previous",
+        "result"
+      ],
+      "symbol": "mp_2_undo_filter_average",
+      "source": "png.py",
+      "source_sha256": "557d77647d4d726b6413dc92ae3019ddb7a0d5687493e5645ae8222f94c39a2d"
+    },
+    "png:undo_filter_paeth": {
+      "kind": "byte-loop",
+      "params": [
+        "filter_unit",
+        "scanline",
+        "previous",
+        "result"
+      ],
+      "symbol": "mp_3_undo_filter_paeth",
+      "source": "png.py",
+      "source_sha256": "557d77647d4d726b6413dc92ae3019ddb7a0d5687493e5645ae8222f94c39a2d"
+    }
+  },
+  "declined": {}
+}

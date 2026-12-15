@@ -1,0 +1,38 @@
+{
+  "challenge_sha256": "44ae0ffcd4247c5b37f5e59748bd4ca21f13a577e32845ac3c1b500ffbb6f37e",
+  "fresh": {},
+  "alternative": {
+    "status": "error",
+    "error": "time worker timeout",
+    "executions": [
+      {
+        "side": "original",
+        "mode": "time",
+        "elapsed_ns": [
+          14917,
+          6041,
+          8708,
+          11375,
+          8156916,
+          8750
+        ],
+        "load_ns": 2809084,
+        "attach_ns": 2000,
+        "transitions": [],
+        "cpu_ns": [
+          21000,
+          10000,
+          15000,
+          17000,
+          3482000,
+          17000
+        ],
+        "peak_rss_bytes": 29605888,
+        "dependency_ns": 62458,
+        "wire_bytes": 602275,
+        "wall_ns": 5355777875
+      }
+    ]
+  },
+  "total_physical_ns": 2601619165458
+}

@@ -1,0 +1,10 @@
+{
+  "application": "qr",
+  "phase": "development reference collection",
+  "status": "incomplete",
+  "error": "RuntimeError: memory worker timeout",
+  "worker_timeout_seconds": 90,
+  "selected": null,
+  "plan_evaluations": 0,
+  "elapsed_ns": null
+}

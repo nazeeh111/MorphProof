@@ -1,0 +1,72 @@
+{
+  "targets": {
+    "meter:calibrate": {
+      "kind": "map",
+      "params": [
+        "values"
+      ],
+      "chunkable": true,
+      "scalar": false,
+      "symbol": "mp_0_calibrate",
+      "source": "meter.py",
+      "source_sha256": "ac0276e0dd0903da0d1469a798c6a28a77f3ee76815dd595437d01963c6f1d40"
+    },
+    "meter:rectify": {
+      "kind": "map",
+      "params": [
+        "values"
+      ],
+      "chunkable": true,
+      "scalar": false,
+      "symbol": "mp_1_rectify",
+      "source": "meter.py",
+      "source_sha256": "ac0276e0dd0903da0d1469a798c6a28a77f3ee76815dd595437d01963c6f1d40"
+    },
+    "meter:Meter": {
+      "kind": "state",
+      "fields": [
+        "peak",
+        "level"
+      ],
+      "params": [
+        "self",
+        "values"
+      ],
+      "scalar": true,
+      "errors": {
+        "1": [
+          "ZeroDivisionError",
+          "float division by zero"
+        ],
+        "2": [
+          "IndexError",
+          "list index out of range"
+        ],
+        "3": [
+          "ValueError",
+          "no readings"
+        ]
+      },
+      "symbol": "mp_2_meter",
+      "source": "meter.py",
+      "source_sha256": "ac0276e0dd0903da0d1469a798c6a28a77f3ee76815dd595437d01963c6f1d40"
+    },
+    "meter:envelope": {
+      "kind": "pipeline",
+      "params": [
+        "values"
+      ],
+      "covers": [
+        "meter:calibrate",
+        "meter:rectify"
+      ],
+      "scalar": false,
+      "chunkable": true,
+      "errors": {},
+      "symbol": "mp_3_envelope",
+      "source": "meter.py",
+      "source_sha256": "ac0276e0dd0903da0d1469a798c6a28a77f3ee76815dd595437d01963c6f1d40"
+    }
+  },
+  "declined": {}
+}

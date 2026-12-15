@@ -1,0 +1,8 @@
+{
+  "schema": "morphproof/application@1",
+  "sources": ["monitor.py"],
+  "entry": "monitor:serve",
+  "effects": "local",
+  "state": {"monitor:sensors":{"class":"Sensor","fields":["last","peak"],"max_instances":1}},
+  "regions": {"monitor:twice":"map","monitor:Sensor":"state"}
+}

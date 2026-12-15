@@ -1,0 +1,5 @@
+[
+  {"id":"zero","args":[[-0.0,0.0]]},
+  {"id":"normal","args":[[0.5,-2.0]]},
+  {"id":"missing","args":[[]],"raises":{"type":"builtins.ValueError","message":"empty"}}
+]

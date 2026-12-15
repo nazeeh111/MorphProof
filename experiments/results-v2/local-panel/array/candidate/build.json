@@ -1,0 +1,22 @@
+{
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: aarch64-apple-darwin\nrelease: 1.100.0\nLLVM version: 23.1.6\n",
+  "flags": [
+    "--crate-type",
+    "cdylib",
+    "--edition",
+    "2021",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "overflow-checks=on",
+    "-C",
+    "panic=unwind",
+    "--error-format=json"
+  ],
+  "source_sha256": "4913164d9dc16068864e1fe476fe697f2b6d08afcb1abd2badf18cfe04983f35",
+  "diagnostics": [],
+  "exit_code": 0,
+  "elapsed_ns": 23143745625,
+  "library": "regions.dylib",
+  "library_sha256": "6ae78d89fe9b3f7d2d8b73d912697e6273484f85d6a1c62c33b923be33581eb6"
+}

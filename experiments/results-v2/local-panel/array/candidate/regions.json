@@ -1,0 +1,55 @@
+{
+  "targets": {
+    "signal_app:offset": {
+      "kind": "array",
+      "params": [
+        "values"
+      ],
+      "chunkable": true,
+      "scalar": false,
+      "symbol": "mp_0_offset",
+      "source": "signal_app.py",
+      "source_sha256": "eb93d502860106f25824b9b4e86a65f289f1743525209bb9e515257f27252504"
+    },
+    "signal_app:magnitude": {
+      "kind": "array",
+      "params": [
+        "values"
+      ],
+      "chunkable": true,
+      "scalar": false,
+      "symbol": "mp_1_magnitude",
+      "source": "signal_app.py",
+      "source_sha256": "eb93d502860106f25824b9b4e86a65f289f1743525209bb9e515257f27252504"
+    },
+    "signal_app:squared": {
+      "kind": "array",
+      "params": [
+        "values"
+      ],
+      "chunkable": true,
+      "scalar": false,
+      "symbol": "mp_2_squared",
+      "source": "signal_app.py",
+      "source_sha256": "eb93d502860106f25824b9b4e86a65f289f1743525209bb9e515257f27252504"
+    },
+    "signal_app:energy": {
+      "kind": "array",
+      "params": [
+        "values"
+      ],
+      "covers": [
+        "signal_app:offset",
+        "signal_app:magnitude",
+        "signal_app:squared"
+      ],
+      "scalar": false,
+      "chunkable": true,
+      "errors": {},
+      "symbol": "mp_3_energy",
+      "source": "signal_app.py",
+      "source_sha256": "eb93d502860106f25824b9b4e86a65f289f1743525209bb9e515257f27252504"
+    }
+  },
+  "declined": {}
+}

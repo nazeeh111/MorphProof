@@ -1,0 +1,2755 @@
+{
+  "commit": "3841c745d3fe38f57753939c494d8f05f953e734",
+  "checks": {
+    "regions (stream)": {
+      "url": "https://github.com/nazeeh111/MorphProof/actions/runs/49460658275/job/152256603951",
+      "conclusion": "success",
+      "notices": [
+        "16 physical trials / 28 proposed",
+        {
+          "plan": "0d6b7460a149",
+          "status": "compatible",
+          "deploy": true,
+          "fresh": {
+            "summary": {
+              "original_ns": 1648623,
+              "candidate_ns": 994386,
+              "speedup": 1.6738777287499886,
+              "cpu_speedup": 1.667749414325823,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "pairs": [
+              {
+                "original_cpu_ns": 1712316,
+                "original_ns": 1703428,
+                "candidate_cpu_ns": 1008110,
+                "candidate_ns": 999687
+              },
+              {
+                "candidate_cpu_ns": 1002282,
+                "candidate_ns": 994386,
+                "original_cpu_ns": 1656705,
+                "original_ns": 1648623
+              },
+              {
+                "original_cpu_ns": 1650168,
+                "original_ns": 1641443,
+                "candidate_cpu_ns": 989458,
+                "candidate_ns": 980623
+              },
+              {
+                "candidate_cpu_ns": 979715,
+                "candidate_ns": 970905,
+                "original_cpu_ns": 1662355,
+                "original_ns": 1654038
+              },
+              {
+                "original_cpu_ns": 1632668,
+                "original_ns": 1624843,
+                "candidate_cpu_ns": 1007668,
+                "candidate_ns": 998722
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 3639.4008818268335,
+                "peak_rss_bytes": 52822016,
+                "median_worker_ns": 94117735,
+                "median_load_ns": 625196,
+                "median_attach_ns": 807
+              },
+              "candidate": {
+                "calls_per_second": 6033.874169588067,
+                "peak_rss_bytes": 52822016,
+                "median_worker_ns": 101273241,
+                "median_load_ns": 619367,
+                "median_attach_ns": 9009853
+              }
+            },
+            "regressions": [
+              "start",
+              "mid",
+              "new",
+              "error",
+              "finish"
+            ],
+            "rollback": {
+              "same": true,
+              "active": true,
+              "live_state": true
+            },
+            "abi": {
+              "meter:submit": 6
+            },
+            "routes": {
+              "crossings": 6,
+              "native:meter:submit": 6,
+              "copied_bytes": 151552,
+              "marshal_ns": 21858216,
+              "ffi_and_rust_ns": 78132,
+              "success:meter:submit": 5
+            },
+            "remaining": {
+              "meter:Meter.__init__": 2
+            },
+            "wall_ns": 1538968956
+          }
+        },
+        {
+          "plan": "46ca92aae96e",
+          "status": "compatible",
+          "deploy": true,
+          "fresh": {
+            "summary": {
+              "original_ns": 1662813,
+              "candidate_ns": 897802,
+              "speedup": 1.8601361992956131,
+              "cpu_speedup": 1.852434731447129,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "pairs": [
+              {
+                "original_cpu_ns": 1672395,
+                "original_ns": 1662813,
+                "candidate_cpu_ns": 920493,
+                "candidate_ns": 912459
+              },
+              {
+                "candidate_cpu_ns": 895508,
+                "candidate_ns": 887781,
+                "original_cpu_ns": 1691613,
+                "original_ns": 1683427
+              },
+              {
+                "original_cpu_ns": 1678141,
+                "original_ns": 1670034,
+                "candidate_cpu_ns": 905911,
+                "candidate_ns": 897802
+              },
+              {
+                "candidate_cpu_ns": 888951,
+                "candidate_ns": 881540,
+                "original_cpu_ns": 1655388,
+                "original_ns": 1646279
+              },
+              {
+                "original_cpu_ns": 1620442,
+                "original_ns": 1611841,
+                "candidate_cpu_ns": 928097,
+                "candidate_ns": 920398
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 3608.343211172874,
+                "peak_rss_bytes": 64606208,
+                "median_worker_ns": 91634726,
+                "median_load_ns": 629331,
+                "median_attach_ns": 648
+              },
+              "candidate": {
+                "calls_per_second": 6682.98800849185,
+                "peak_rss_bytes": 64606208,
+                "median_worker_ns": 98905472,
+                "median_load_ns": 625054,
+                "median_attach_ns": 8879228
+              }
+            },
+            "regressions": [
+              "start",
+              "mid",
+              "new",
+              "error",
+              "finish"
+            ],
+            "rollback": {
+              "same": true,
+              "active": true,
+              "live_state": true
+            },
+            "abi": {
+              "meter:submit": 6
+            },
+            "routes": {
+              "crossings": 6,
+              "native:meter:submit": 6,
+              "copied_bytes": 151392,
+              "marshal_ns": 21732060,
+              "ffi_and_rust_ns": 96897,
+              "success:meter:submit": 5
+            },
+            "remaining": {
+              "meter:Meter.__init__": 2
+            },
+            "wall_ns": 1516278124
+          }
+        },
+        {
+          "alternative": "compatible",
+          "fresh": {
+            "summary": {
+              "original_ns": 1652647,
+              "candidate_ns": 691731,
+              "speedup": 2.3674822114399743,
+              "cpu_speedup": 2.34835489572287,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "pairs": [
+              {
+                "original_ns": 1658115,
+                "original_cpu_ns": 1666275,
+                "candidate_ns": 691731,
+                "candidate_cpu_ns": 700245
+              },
+              {
+                "candidate_ns": 698061,
+                "candidate_cpu_ns": 707250,
+                "original_ns": 1652647,
+                "original_cpu_ns": 1660874
+              },
+              {
+                "original_ns": 1632201,
+                "original_cpu_ns": 1640270,
+                "candidate_ns": 695026,
+                "candidate_cpu_ns": 704039
+              },
+              {
+                "candidate_ns": 665279,
+                "candidate_cpu_ns": 673828,
+                "original_ns": 1654091,
+                "original_cpu_ns": 1666019
+              },
+              {
+                "original_ns": 1615563,
+                "original_cpu_ns": 1623091,
+                "candidate_ns": 691477,
+                "candidate_cpu_ns": 700827
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 3630.5393710816647,
+                "peak_rss_bytes": 64700416,
+                "median_worker_ns": 91838624,
+                "median_load_ns": 616095,
+                "median_attach_ns": 657
+              },
+              "candidate": {
+                "calls_per_second": 8673.89201871826,
+                "peak_rss_bytes": 119218176,
+                "median_worker_ns": 504648357,
+                "median_load_ns": 613485,
+                "median_attach_ns": 1455
+              }
+            },
+            "regressions": [
+              "start",
+              "mid",
+              "new",
+              "error",
+              "finish"
+            ],
+            "rollback": null,
+            "abi": {},
+            "routes": null,
+            "remaining": {},
+            "wall_ns": null
+          }
+        },
+        {
+          "joint": "46ca92aae96e",
+          "fixed": "46ca92aae96e",
+          "hottest": null,
+          "outermost": "46ca92aae96e",
+          "ranked-self": null,
+          "ranked-outer": "46ca92aae96e",
+          "split": null,
+          "no-batch": "46ca92aae96e",
+          "copy": "46ca92aae96e",
+          "host": "0d6b7460a149"
+        },
+        {
+          "joint": {
+            "ids": [
+              "46ca92aae96e",
+              "0d6b7460a149",
+              "0fb18b25c5cc",
+              "441a6a822f2c"
+            ],
+            "charge_ns": 5304625023
+          },
+          "fixed": {
+            "ids": [
+              "46ca92aae96e",
+              "0d6b7460a149",
+              "8fde29467fd8",
+              "bec69cc2e018"
+            ],
+            "charge_ns": 5257939779
+          },
+          "hottest": {
+            "ids": [
+              "b596d830c1ea"
+            ],
+            "charge_ns": 1774847848
+          },
+          "outermost": {
+            "ids": [
+              "46ca92aae96e"
+            ],
+            "charge_ns": 1762697644
+          },
+          "ranked-self": {
+            "ids": [
+              "11320d30c3d6",
+              "7ec43dd1d27b",
+              "b596d830c1ea",
+              "69d3293a71fc"
+            ],
+            "charge_ns": 5170857941
+          },
+          "ranked-outer": {
+            "ids": [
+              "0d6b7460a149",
+              "46ca92aae96e",
+              "2c9e2bdf1d1a",
+              "51f4ce540d61"
+            ],
+            "charge_ns": 5163806709
+          },
+          "split": {
+            "ids": [
+              "5f73802d89f8",
+              "51088eba4c7c",
+              "b596d830c1ea",
+              "102c398bbe65"
+            ],
+            "charge_ns": 5534770939
+          },
+          "no-batch": {
+            "ids": [
+              "46ca92aae96e",
+              "0d6b7460a149",
+              "5f73802d89f8",
+              "bec69cc2e018"
+            ],
+            "charge_ns": 5312602384
+          },
+          "copy": {
+            "ids": [
+              "46ca92aae96e",
+              "0d6b7460a149",
+              "0fb18b25c5cc",
+              "441a6a822f2c"
+            ],
+            "charge_ns": 5304625023
+          },
+          "host": {
+            "ids": [
+              "0d6b7460a149",
+              "3d79f3ab54e8",
+              "441a6a822f2c",
+              "bec69cc2e018"
+            ],
+            "charge_ns": 5370605513
+          }
+        },
+        {
+          "plans": {
+            "0d6b7460a149": {
+              "members": [
+                "meter:submit"
+              ],
+              "transfer": "pack",
+              "state": "host",
+              "batch": 0
+            },
+            "46ca92aae96e": {
+              "members": [
+                "meter:submit"
+              ],
+              "transfer": "pack",
+              "state": "resident",
+              "batch": 0
+            }
+          },
+          "elapsed_ns": 27349802412,
+          "compile_ns": 207641642,
+          "environment": {
+            "python": "3.12.16",
+            "system": "Linux",
+            "machine": "x86_64",
+            "cores": 4,
+            "dependencies": {
+              "numpy": "2.3.5",
+              "scipy": "1.16.3",
+              "Pillow": "12.0.0"
+            },
+            "method": "e022c973bb608fd29e816922397a1890b21a14188116d73d7348b8ffd24b5849",
+            "commit": "3841c745d3fe38f57753939c494d8f05f953e734"
+          }
+        }
+      ]
+    },
+    "prior-tools": {
+      "url": "https://github.com/nazeeh111/MorphProof/actions/runs/49460658275/job/152256600498",
+      "conclusion": "success",
+      "notices": [
+        "python 2400 calls, 0 mismatches, 94 exceptions",
+        "port 2400 calls, 0 mismatches, 94 exceptions"
+      ]
+    },
+    "regions (array)": {
+      "url": "https://github.com/nazeeh111/MorphProof/actions/runs/49460658275/job/152256600022",
+      "conclusion": "success",
+      "notices": [
+        "15 physical trials / 48 proposed",
+        {
+          "plan": "061880f494b0",
+          "status": "compatible",
+          "deploy": true,
+          "fresh": {
+            "summary": {
+              "original_ns": 1641024,
+              "candidate_ns": 351367,
+              "speedup": 4.670398756855367,
+              "cpu_speedup": 4.605005632314672,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "pairs": [
+              {
+                "original_cpu_ns": 1699824,
+                "original_ns": 1693129,
+                "candidate_cpu_ns": 386941,
+                "candidate_ns": 378590
+              },
+              {
+                "candidate_cpu_ns": 346343,
+                "candidate_ns": 339957,
+                "original_cpu_ns": 1630999,
+                "original_ns": 1624717
+              },
+              {
+                "original_cpu_ns": 1647473,
+                "original_ns": 1641024,
+                "candidate_cpu_ns": 357757,
+                "candidate_ns": 351367
+              },
+              {
+                "candidate_cpu_ns": 415215,
+                "candidate_ns": 407393,
+                "original_cpu_ns": 1713774,
+                "original_ns": 1705457
+              },
+              {
+                "original_cpu_ns": 1607498,
+                "original_ns": 1601335,
+                "candidate_cpu_ns": 348627,
+                "candidate_ns": 342439
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 1828.126828126828,
+                "peak_rss_bytes": 49717248,
+                "median_worker_ns": 127039033,
+                "median_load_ns": 619568,
+                "median_attach_ns": 1108
+              },
+              "candidate": {
+                "calls_per_second": 8538.081265457484,
+                "peak_rss_bytes": 51318784,
+                "median_worker_ns": 134156110,
+                "median_load_ns": 611659,
+                "median_attach_ns": 10902292
+              }
+            },
+            "regressions": [
+              "singleton",
+              "infinity"
+            ],
+            "rollback": {
+              "same": true,
+              "active": true,
+              "live_state": null
+            },
+            "abi": {
+              "signal_app:energy": 3
+            },
+            "routes": {
+              "crossings": 3,
+              "native:signal_app:energy": 3,
+              "copied_bytes": 0,
+              "marshal_ns": 188568,
+              "ffi_and_rust_ns": 146722,
+              "success:signal_app:energy": 3
+            },
+            "remaining": {
+              "signal_app:report": 3
+            },
+            "wall_ns": 1577582660
+          }
+        },
+        {
+          "plan": "130700f90add",
+          "status": "compatible",
+          "deploy": true,
+          "fresh": {
+            "summary": {
+              "original_ns": 1671737,
+              "candidate_ns": 566933,
+              "speedup": 3.0302054552631033,
+              "cpu_speedup": 3.0053423352708704,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "pairs": [
+              {
+                "original_cpu_ns": 1910378,
+                "original_ns": 1903105,
+                "candidate_cpu_ns": 564362,
+                "candidate_ns": 557747
+              },
+              {
+                "candidate_cpu_ns": 573565,
+                "candidate_ns": 566933,
+                "original_cpu_ns": 1615083,
+                "original_ns": 1608669
+              },
+              {
+                "original_cpu_ns": 1661335,
+                "original_ns": 1654724,
+                "candidate_cpu_ns": 588236,
+                "candidate_ns": 581446
+              },
+              {
+                "candidate_cpu_ns": 584763,
+                "candidate_ns": 577644,
+                "original_cpu_ns": 1757413,
+                "original_ns": 1750380
+              },
+              {
+                "original_cpu_ns": 1677891,
+                "original_ns": 1671737,
+                "candidate_cpu_ns": 532321,
+                "candidate_ns": 525652
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 1794.540648439318,
+                "peak_rss_bytes": 49655808,
+                "median_worker_ns": 129081552,
+                "median_load_ns": 639006,
+                "median_attach_ns": 1021
+              },
+              "candidate": {
+                "calls_per_second": 5291.630580685901,
+                "peak_rss_bytes": 51281920,
+                "median_worker_ns": 135305134,
+                "median_load_ns": 636669,
+                "median_attach_ns": 11014064
+              }
+            },
+            "regressions": [
+              "singleton",
+              "infinity"
+            ],
+            "rollback": {
+              "same": true,
+              "active": true,
+              "live_state": null
+            },
+            "abi": {
+              "signal_app:magnitude": 3
+            },
+            "routes": {
+              "crossings": 3,
+              "native:signal_app:magnitude": 3,
+              "copied_bytes": 0,
+              "marshal_ns": 179089,
+              "ffi_and_rust_ns": 136715,
+              "success:signal_app:magnitude": 3
+            },
+            "remaining": {
+              "signal_app:report": 3,
+              "signal_app:energy": 3,
+              "signal_app:offset": 3,
+              "signal_app:squared": 3
+            },
+            "wall_ns": 1593805989
+          }
+        },
+        {
+          "plan": "3905873ceab1",
+          "status": "compatible",
+          "deploy": true,
+          "fresh": {
+            "summary": {
+              "original_ns": 1698383,
+              "candidate_ns": 592740,
+              "speedup": 2.9575260597153195,
+              "cpu_speedup": 2.934880870825487,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "pairs": [
+              {
+                "original_cpu_ns": 1772656,
+                "original_ns": 1766243,
+                "candidate_cpu_ns": 599769,
+                "candidate_ns": 592740
+              },
+              {
+                "candidate_cpu_ns": 615490,
+                "candidate_ns": 608655,
+                "original_cpu_ns": 1691554,
+                "original_ns": 1684884
+              },
+              {
+                "original_cpu_ns": 1645463,
+                "original_ns": 1638873,
+                "candidate_cpu_ns": 567891,
+                "candidate_ns": 561398
+              },
+              {
+                "candidate_cpu_ns": 580966,
+                "candidate_ns": 574258,
+                "original_cpu_ns": 1705066,
+                "original_ns": 1698383
+              },
+              {
+                "original_cpu_ns": 1830540,
+                "original_ns": 1823840,
+                "candidate_cpu_ns": 613104,
+                "candidate_ns": 605614
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 1766.3860271799706,
+                "peak_rss_bytes": 49627136,
+                "median_worker_ns": 128136569,
+                "median_load_ns": 629294,
+                "median_attach_ns": 949
+              },
+              "candidate": {
+                "calls_per_second": 5061.241016297196,
+                "peak_rss_bytes": 51281920,
+                "median_worker_ns": 134386642,
+                "median_load_ns": 636961,
+                "median_attach_ns": 10947527
+              }
+            },
+            "regressions": [
+              "singleton",
+              "infinity"
+            ],
+            "rollback": {
+              "same": true,
+              "active": true,
+              "live_state": null
+            },
+            "abi": {
+              "signal_app:offset": 3,
+              "signal_app:magnitude": 3
+            },
+            "routes": {
+              "crossings": 6,
+              "native:signal_app:offset": 3,
+              "copied_bytes": 0,
+              "marshal_ns": 344659,
+              "ffi_and_rust_ns": 237784,
+              "success:signal_app:offset": 3,
+              "native:signal_app:magnitude": 3,
+              "success:signal_app:magnitude": 3
+            },
+            "remaining": {
+              "signal_app:report": 3,
+              "signal_app:energy": 3,
+              "signal_app:squared": 3
+            },
+            "wall_ns": 1591123913
+          }
+        },
+        {
+          "plan": "94a50420dc3a",
+          "status": "compatible",
+          "deploy": true,
+          "fresh": {
+            "summary": {
+              "original_ns": 1663121,
+              "candidate_ns": 444441,
+              "speedup": 3.6833482959492936,
+              "cpu_speedup": 3.6412613379061596,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "pairs": [
+              {
+                "original_cpu_ns": 1696213,
+                "original_ns": 1689463,
+                "candidate_cpu_ns": 441435,
+                "candidate_ns": 434947
+              },
+              {
+                "candidate_cpu_ns": 451362,
+                "candidate_ns": 444441,
+                "original_cpu_ns": 1643527,
+                "original_ns": 1637031
+              },
+              {
+                "original_cpu_ns": 1660718,
+                "original_ns": 1653631,
+                "candidate_cpu_ns": 448067,
+                "candidate_ns": 441402
+              },
+              {
+                "candidate_cpu_ns": 470799,
+                "candidate_ns": 463880,
+                "original_cpu_ns": 1698407,
+                "original_ns": 1691998
+              },
+              {
+                "original_cpu_ns": 1669198,
+                "original_ns": 1663121,
+                "candidate_cpu_ns": 488042,
+                "candidate_ns": 480590
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 1803.8374838631705,
+                "peak_rss_bytes": 49655808,
+                "median_worker_ns": 127004019,
+                "median_load_ns": 626992,
+                "median_attach_ns": 1030
+              },
+              "candidate": {
+                "calls_per_second": 6750.052312905425,
+                "peak_rss_bytes": 51306496,
+                "median_worker_ns": 133816578,
+                "median_load_ns": 637831,
+                "median_attach_ns": 10906880
+              }
+            },
+            "regressions": [
+              "singleton",
+              "infinity"
+            ],
+            "rollback": {
+              "same": true,
+              "active": true,
+              "live_state": null
+            },
+            "abi": {
+              "signal_app:energy": 3
+            },
+            "routes": {
+              "crossings": 3,
+              "native:signal_app:energy": 3,
+              "copied_bytes": 1310936,
+              "marshal_ns": 286170,
+              "ffi_and_rust_ns": 137559,
+              "success:signal_app:energy": 3
+            },
+            "remaining": {
+              "signal_app:report": 3
+            },
+            "wall_ns": 1595994550
+          }
+        },
+        {
+          "alternative": "compatible",
+          "fresh": {
+            "summary": {
+              "original_ns": 1677979,
+              "candidate_ns": 611202,
+              "speedup": 2.7734533124072613,
+              "cpu_speedup": 2.755967841077138,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "pairs": [
+              {
+                "original_ns": 1677916,
+                "original_cpu_ns": 1684395,
+                "candidate_ns": 611202,
+                "candidate_cpu_ns": 617851
+              },
+              {
+                "candidate_ns": 607217,
+                "candidate_cpu_ns": 613329,
+                "original_ns": 1684088,
+                "original_cpu_ns": 1690315
+              },
+              {
+                "original_ns": 1666274,
+                "original_cpu_ns": 1672212,
+                "candidate_ns": 596557,
+                "candidate_cpu_ns": 602712
+              },
+              {
+                "candidate_ns": 616953,
+                "candidate_cpu_ns": 623867,
+                "original_ns": 1677979,
+                "original_cpu_ns": 1684708
+              },
+              {
+                "original_ns": 1961546,
+                "original_cpu_ns": 1968660,
+                "candidate_ns": 614103,
+                "candidate_cpu_ns": 620837
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 1787.8650447949587,
+                "peak_rss_bytes": 49737728,
+                "median_worker_ns": 127302558,
+                "median_load_ns": 616394,
+                "median_attach_ns": 906
+              },
+              "candidate": {
+                "calls_per_second": 4908.360901960399,
+                "peak_rss_bytes": 49721344,
+                "median_worker_ns": 125347204,
+                "median_load_ns": 579592,
+                "median_attach_ns": 926
+              }
+            },
+            "regressions": [
+              "singleton",
+              "infinity"
+            ],
+            "rollback": null,
+            "abi": {},
+            "routes": null,
+            "remaining": {},
+            "wall_ns": null
+          }
+        },
+        {
+          "joint": "061880f494b0",
+          "fixed": "061880f494b0",
+          "hottest": "130700f90add",
+          "outermost": "061880f494b0",
+          "ranked-self": "130700f90add",
+          "ranked-outer": "061880f494b0",
+          "split": "3905873ceab1",
+          "no-batch": "061880f494b0",
+          "copy": "94a50420dc3a",
+          "host": "061880f494b0"
+        },
+        {
+          "joint": {
+            "ids": [
+              "061880f494b0",
+              "5dcfdd70c209",
+              "7c64225735d8",
+              "3905873ceab1"
+            ],
+            "charge_ns": 7045874221
+          },
+          "fixed": {
+            "ids": [
+              "061880f494b0",
+              "5dcfdd70c209",
+              "78f5e87e017d",
+              "7c64225735d8"
+            ],
+            "charge_ns": 7032269462
+          },
+          "hottest": {
+            "ids": [
+              "130700f90add"
+            ],
+            "charge_ns": 2206192904
+          },
+          "outermost": {
+            "ids": [
+              "061880f494b0"
+            ],
+            "charge_ns": 2201589515
+          },
+          "ranked-self": {
+            "ids": [
+              "130700f90add",
+              "1445f76f2fc4",
+              "1dd737e301ee",
+              "37b716c07e97"
+            ],
+            "charge_ns": 6951626214
+          },
+          "ranked-outer": {
+            "ids": [
+              "061880f494b0",
+              "342bc113fc6a",
+              "4bee89ea3705",
+              "5dcfdd70c209"
+            ],
+            "charge_ns": 7149641350
+          },
+          "split": {
+            "ids": [
+              "7c64225735d8",
+              "48ac61513329",
+              "3905873ceab1",
+              "4b25aa9ee09a"
+            ],
+            "charge_ns": 6986717529
+          },
+          "no-batch": {
+            "ids": [
+              "061880f494b0",
+              "7c64225735d8",
+              "3905873ceab1",
+              "94a50420dc3a"
+            ],
+            "charge_ns": 6938346640
+          },
+          "copy": {
+            "ids": [
+              "94a50420dc3a",
+              "342bc113fc6a",
+              "eb8fd203e5e4",
+              "4bee89ea3705"
+            ],
+            "charge_ns": 7041752532
+          },
+          "host": {
+            "ids": [
+              "061880f494b0",
+              "5dcfdd70c209",
+              "7c64225735d8",
+              "3905873ceab1"
+            ],
+            "charge_ns": 7045874221
+          }
+        },
+        {
+          "plans": {
+            "061880f494b0": {
+              "members": [
+                "signal_app:energy"
+              ],
+              "transfer": "borrow",
+              "state": "none",
+              "batch": 0
+            },
+            "130700f90add": {
+              "members": [
+                "signal_app:magnitude"
+              ],
+              "transfer": "borrow",
+              "state": "none",
+              "batch": 0
+            },
+            "3905873ceab1": {
+              "members": [
+                "signal_app:magnitude",
+                "signal_app:offset"
+              ],
+              "transfer": "borrow",
+              "state": "none",
+              "batch": 0
+            },
+            "94a50420dc3a": {
+              "members": [
+                "signal_app:energy"
+              ],
+              "transfer": "copy",
+              "state": "none",
+              "batch": 0
+            }
+          },
+          "elapsed_ns": 33986993664,
+          "compile_ns": 118428519,
+          "environment": {
+            "python": "3.12.16",
+            "system": "Linux",
+            "machine": "x86_64",
+            "cores": 4,
+            "dependencies": {
+              "numpy": "2.3.5",
+              "scipy": "1.16.3",
+              "Pillow": "12.0.0"
+            },
+            "method": "e022c973bb608fd29e816922397a1890b21a14188116d73d7348b8ffd24b5849",
+            "commit": "3841c745d3fe38f57753939c494d8f05f953e734"
+          }
+        }
+      ]
+    },
+    "regions (png)": {
+      "url": "https://github.com/nazeeh111/MorphProof/actions/runs/49460658275/job/152256599944",
+      "conclusion": "success",
+      "notices": [
+        "11 physical trials / 22 proposed",
+        {
+          "plan": "676731490dc9",
+          "status": "compatible",
+          "deploy": true,
+          "fresh": {
+            "summary": {
+              "original_ns": 33180229,
+              "candidate_ns": 18727353,
+              "speedup": 1.7422954452802786,
+              "cpu_speedup": 1.741802604800369,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "pairs": [
+              {
+                "original_cpu_ns": 33190295,
+                "original_ns": 33180229,
+                "candidate_cpu_ns": 19520302,
+                "candidate_ns": 19508735
+              },
+              {
+                "candidate_cpu_ns": 18709056,
+                "candidate_ns": 18698380,
+                "original_cpu_ns": 31554853,
+                "original_ns": 31579517
+              },
+              {
+                "original_cpu_ns": 33841622,
+                "original_ns": 33830819,
+                "candidate_cpu_ns": 18591321,
+                "candidate_ns": 18580236
+              },
+              {
+                "candidate_cpu_ns": 18738229,
+                "candidate_ns": 18727353,
+                "original_cpu_ns": 33421988,
+                "original_ns": 33411552
+              },
+              {
+                "original_cpu_ns": 32658393,
+                "original_ns": 32647653,
+                "candidate_cpu_ns": 18749767,
+                "candidate_ns": 18738299
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 90.41528917717838,
+                "peak_rss_bytes": 35483648,
+                "median_worker_ns": 109759106,
+                "median_load_ns": 11333774,
+                "median_attach_ns": 1322
+              },
+              "candidate": {
+                "calls_per_second": 160.19348810266993,
+                "peak_rss_bytes": 35483648,
+                "median_worker_ns": 104286931,
+                "median_load_ns": 11334575,
+                "median_attach_ns": 9313513
+              }
+            },
+            "regressions": [
+              "rgb-1x8-91"
+            ],
+            "rollback": {
+              "same": true,
+              "active": true,
+              "live_state": null
+            },
+            "abi": {
+              "png:undo_filter_paeth": 41
+            },
+            "routes": {
+              "crossings": 41,
+              "native:png:undo_filter_paeth": 41,
+              "copied_bytes": 0,
+              "marshal_ns": 511355,
+              "ffi_and_rust_ns": 222162,
+              "success:png:undo_filter_paeth": 41
+            },
+            "remaining": {
+              "decode:read": 3,
+              "png:Reader.__init__": 3,
+              "png:Reader.read": 3,
+              "png:Reader.preamble": 3,
+              "png:Reader.validate_signature": 12,
+              "png:Reader._chunk_len_type": 9,
+              "png:Reader.process_chunk": 3,
+              "png:Reader.chunk": 9,
+              "png:Reader._process_IHDR": 3,
+              "png:check_bitdepth_colortype": 3,
+              "decode:read.<locals>.<genexpr>": 171,
+              "png:Reader._iter_bytes_to_values": 171,
+              "png:Reader._iter_straight_packed": 171,
+              "png:decompress": 9,
+              "png:Reader.read.<locals>.iteridat": 6,
+              "png:Reader.undo_filter": 168,
+              "png:undo_filter_sub": 40,
+              "png:Reader._bytes_to_values": 168,
+              "png:undo_filter_up": 41,
+              "png:undo_filter_average": 42
+            },
+            "wall_ns": 1513549581
+          }
+        },
+        {
+          "plan": "74566245ebc3",
+          "status": "compatible",
+          "deploy": true,
+          "fresh": {
+            "summary": {
+              "original_ns": 32751565,
+              "candidate_ns": 1745596,
+              "speedup": 18.89202010360985,
+              "cpu_speedup": 18.808006706707857,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "pairs": [
+              {
+                "original_cpu_ns": 32211548,
+                "original_ns": 32213421,
+                "candidate_cpu_ns": 1753928,
+                "candidate_ns": 1745596
+              },
+              {
+                "candidate_cpu_ns": 1692226,
+                "candidate_ns": 1684185,
+                "original_cpu_ns": 32827785,
+                "original_ns": 32818165
+              },
+              {
+                "original_cpu_ns": 32754896,
+                "original_ns": 32751565,
+                "candidate_cpu_ns": 1741540,
+                "candidate_ns": 1733619
+              },
+              {
+                "candidate_cpu_ns": 1757314,
+                "candidate_ns": 1749151,
+                "original_cpu_ns": 33931045,
+                "original_ns": 33920511
+              },
+              {
+                "original_cpu_ns": 32630352,
+                "original_ns": 32619302,
+                "candidate_cpu_ns": 1768090,
+                "candidate_ns": 1759516
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 91.59867627699623,
+                "peak_rss_bytes": 35483648,
+                "median_worker_ns": 109849580,
+                "median_load_ns": 11324019,
+                "median_attach_ns": 1222
+              },
+              "candidate": {
+                "calls_per_second": 1718.6107209228253,
+                "peak_rss_bytes": 35483648,
+                "median_worker_ns": 89121013,
+                "median_load_ns": 11485017,
+                "median_attach_ns": 9687104
+              }
+            },
+            "regressions": [
+              "rgb-1x8-91"
+            ],
+            "rollback": {
+              "same": true,
+              "active": true,
+              "live_state": null
+            },
+            "abi": {
+              "png:undo_filter_sub": 40,
+              "png:undo_filter_up": 41,
+              "png:undo_filter_average": 42,
+              "png:undo_filter_paeth": 41
+            },
+            "routes": {
+              "crossings": 164,
+              "native:png:undo_filter_sub": 40,
+              "copied_bytes": 661005,
+              "marshal_ns": 1539543,
+              "ffi_and_rust_ns": 490443,
+              "success:png:undo_filter_sub": 40,
+              "native:png:undo_filter_up": 41,
+              "success:png:undo_filter_up": 41,
+              "native:png:undo_filter_average": 42,
+              "success:png:undo_filter_average": 42,
+              "native:png:undo_filter_paeth": 41,
+              "success:png:undo_filter_paeth": 41
+            },
+            "remaining": {
+              "decode:read": 3,
+              "png:Reader.__init__": 3,
+              "png:Reader.read": 3,
+              "png:Reader.preamble": 3,
+              "png:Reader.validate_signature": 12,
+              "png:Reader._chunk_len_type": 9,
+              "png:Reader.process_chunk": 3,
+              "png:Reader.chunk": 9,
+              "png:Reader._process_IHDR": 3,
+              "png:check_bitdepth_colortype": 3,
+              "decode:read.<locals>.<genexpr>": 171,
+              "png:Reader._iter_bytes_to_values": 171,
+              "png:Reader._iter_straight_packed": 171,
+              "png:decompress": 9,
+              "png:Reader.read.<locals>.iteridat": 6,
+              "png:Reader.undo_filter": 168,
+              "png:Reader._bytes_to_values": 168
+            },
+            "wall_ns": 1284715936
+          }
+        },
+        {
+          "plan": "fc9326c8367a",
+          "status": "compatible",
+          "deploy": true,
+          "fresh": {
+            "summary": {
+              "original_ns": 33815840,
+              "candidate_ns": 18932479,
+              "speedup": 1.7761663671096302,
+              "cpu_speedup": 1.775756041213551,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "pairs": [
+              {
+                "original_cpu_ns": 34079507,
+                "original_ns": 34068945,
+                "candidate_cpu_ns": 18663948,
+                "candidate_ns": 18653387
+              },
+              {
+                "candidate_cpu_ns": 19350461,
+                "candidate_ns": 19339924,
+                "original_cpu_ns": 33211294,
+                "original_ns": 33240107
+              },
+              {
+                "original_cpu_ns": 32255083,
+                "original_ns": 32253255,
+                "candidate_cpu_ns": 18528098,
+                "candidate_ns": 18518777
+              },
+              {
+                "candidate_cpu_ns": 18941712,
+                "candidate_ns": 18932479,
+                "original_cpu_ns": 34242960,
+                "original_ns": 34233578
+              },
+              {
+                "original_cpu_ns": 33824958,
+                "original_ns": 33815840,
+                "candidate_cpu_ns": 19048201,
+                "candidate_ns": 19038667
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 88.7158207514585,
+                "peak_rss_bytes": 35483648,
+                "median_worker_ns": 108761879,
+                "median_load_ns": 11231229,
+                "median_attach_ns": 1402
+              },
+              "candidate": {
+                "calls_per_second": 158.45785435705488,
+                "peak_rss_bytes": 35483648,
+                "median_worker_ns": 103027251,
+                "median_load_ns": 11072204,
+                "median_attach_ns": 9059192
+              }
+            },
+            "regressions": [
+              "rgb-1x8-91"
+            ],
+            "rollback": {
+              "same": true,
+              "active": true,
+              "live_state": null
+            },
+            "abi": {
+              "png:undo_filter_paeth": 41
+            },
+            "routes": {
+              "crossings": 41,
+              "native:png:undo_filter_paeth": 41,
+              "copied_bytes": 164286,
+              "marshal_ns": 509778,
+              "ffi_and_rust_ns": 215946,
+              "success:png:undo_filter_paeth": 41
+            },
+            "remaining": {
+              "decode:read": 3,
+              "png:Reader.__init__": 3,
+              "png:Reader.read": 3,
+              "png:Reader.preamble": 3,
+              "png:Reader.validate_signature": 12,
+              "png:Reader._chunk_len_type": 9,
+              "png:Reader.process_chunk": 3,
+              "png:Reader.chunk": 9,
+              "png:Reader._process_IHDR": 3,
+              "png:check_bitdepth_colortype": 3,
+              "decode:read.<locals>.<genexpr>": 171,
+              "png:Reader._iter_bytes_to_values": 171,
+              "png:Reader._iter_straight_packed": 171,
+              "png:decompress": 9,
+              "png:Reader.read.<locals>.iteridat": 6,
+              "png:Reader.undo_filter": 168,
+              "png:undo_filter_sub": 40,
+              "png:Reader._bytes_to_values": 168,
+              "png:undo_filter_up": 41,
+              "png:undo_filter_average": 42
+            },
+            "wall_ns": 1503603228
+          }
+        },
+        {
+          "alternative": "compatible",
+          "fresh": {
+            "summary": {
+              "original_ns": 33449558,
+              "candidate_ns": 3362372,
+              "speedup": 9.799861052530135,
+              "cpu_speedup": 9.783085226211261,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "pairs": [
+              {
+                "original_ns": 32424348,
+                "original_cpu_ns": 32434290,
+                "candidate_ns": 3409612,
+                "candidate_cpu_ns": 3418313
+              },
+              {
+                "candidate_ns": 3456621,
+                "candidate_cpu_ns": 3464734,
+                "original_ns": 33449558,
+                "original_cpu_ns": 33458824
+              },
+              {
+                "original_ns": 32133127,
+                "original_cpu_ns": 32153264,
+                "candidate_ns": 3278937,
+                "candidate_cpu_ns": 3286618
+              },
+              {
+                "candidate_ns": 3324385,
+                "candidate_cpu_ns": 3332657,
+                "original_ns": 34077316,
+                "original_cpu_ns": 34077853
+              },
+              {
+                "original_ns": 33880897,
+                "original_cpu_ns": 33890176,
+                "candidate_ns": 3362372,
+                "candidate_cpu_ns": 3370474
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 89.68728376022189,
+                "peak_rss_bytes": 35483648,
+                "median_worker_ns": 107591304,
+                "median_load_ns": 11063531,
+                "median_attach_ns": 991
+              },
+              "candidate": {
+                "calls_per_second": 892.2272728894959,
+                "peak_rss_bytes": 35483648,
+                "median_worker_ns": 80173742,
+                "median_load_ns": 515343,
+                "median_attach_ns": 711
+              }
+            },
+            "regressions": [
+              "rgb-1x8-91"
+            ],
+            "rollback": null,
+            "abi": {},
+            "routes": null,
+            "remaining": {},
+            "wall_ns": null
+          }
+        },
+        {
+          "joint": "74566245ebc3",
+          "fixed": "74566245ebc3",
+          "hottest": "676731490dc9",
+          "outermost": "676731490dc9",
+          "ranked-self": "fc9326c8367a",
+          "ranked-outer": "fc9326c8367a",
+          "split": "74566245ebc3",
+          "no-batch": "74566245ebc3",
+          "copy": "74566245ebc3",
+          "host": "74566245ebc3"
+        },
+        {
+          "joint": {
+            "ids": [
+              "88bd1752cecf",
+              "74566245ebc3",
+              "931680d409fc",
+              "9d95e3ac1b47"
+            ],
+            "charge_ns": 6306918203
+          },
+          "fixed": {
+            "ids": [
+              "88bd1752cecf",
+              "74566245ebc3",
+              "931680d409fc",
+              "aa7da52852ca"
+            ],
+            "charge_ns": 6338460567
+          },
+          "hottest": {
+            "ids": [
+              "676731490dc9"
+            ],
+            "charge_ns": 2553008938
+          },
+          "outermost": {
+            "ids": [
+              "676731490dc9"
+            ],
+            "charge_ns": 2553008938
+          },
+          "ranked-self": {
+            "ids": [
+              "676731490dc9",
+              "fc9326c8367a",
+              "54f4cf5f95e7",
+              "98f225452413"
+            ],
+            "charge_ns": 7238286896
+          },
+          "ranked-outer": {
+            "ids": [
+              "676731490dc9",
+              "fc9326c8367a",
+              "54f4cf5f95e7",
+              "98f225452413"
+            ],
+            "charge_ns": 7238286896
+          },
+          "split": {
+            "ids": [
+              "88bd1752cecf",
+              "74566245ebc3",
+              "931680d409fc",
+              "9d95e3ac1b47"
+            ],
+            "charge_ns": 6306918203
+          },
+          "no-batch": {
+            "ids": [
+              "88bd1752cecf",
+              "74566245ebc3",
+              "931680d409fc",
+              "9d95e3ac1b47"
+            ],
+            "charge_ns": 6306918203
+          },
+          "copy": {
+            "ids": [
+              "74566245ebc3",
+              "9d95e3ac1b47",
+              "b6aae0a281d8",
+              "b040c21e717c"
+            ],
+            "charge_ns": 6506528014
+          },
+          "host": {
+            "ids": [
+              "88bd1752cecf",
+              "74566245ebc3",
+              "931680d409fc",
+              "9d95e3ac1b47"
+            ],
+            "charge_ns": 6306918203
+          }
+        },
+        {
+          "plans": {
+            "676731490dc9": {
+              "members": [
+                "png:undo_filter_paeth"
+              ],
+              "transfer": "borrow",
+              "state": "none",
+              "batch": 0
+            },
+            "74566245ebc3": {
+              "members": [
+                "png:undo_filter_average",
+                "png:undo_filter_paeth",
+                "png:undo_filter_sub",
+                "png:undo_filter_up"
+              ],
+              "transfer": "copy",
+              "state": "none",
+              "batch": 0
+            },
+            "fc9326c8367a": {
+              "members": [
+                "png:undo_filter_paeth"
+              ],
+              "transfer": "copy",
+              "state": "none",
+              "batch": 0
+            }
+          },
+          "elapsed_ns": 24511224416,
+          "compile_ns": 220471981,
+          "environment": {
+            "python": "3.12.16",
+            "system": "Linux",
+            "machine": "x86_64",
+            "cores": 4,
+            "dependencies": {
+              "numpy": "2.3.5",
+              "scipy": "1.16.3",
+              "Pillow": "12.0.0"
+            },
+            "method": "e022c973bb608fd29e816922397a1890b21a14188116d73d7348b8ffd24b5849",
+            "commit": "3841c745d3fe38f57753939c494d8f05f953e734"
+          }
+        }
+      ]
+    },
+    "regions (qr)": {
+      "url": "https://github.com/nazeeh111/MorphProof/actions/runs/49460658275/job/152256599908",
+      "conclusion": "success",
+      "notices": [
+        "8 physical trials / 12 proposed",
+        {
+          "plan": "86bc41a7037c",
+          "status": "compatible",
+          "deploy": true,
+          "fresh": {
+            "summary": {
+              "original_ns": 12324143,
+              "candidate_ns": 8205709,
+              "speedup": 1.4956650241742093,
+              "cpu_speedup": 1.4951488127713304,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "pairs": [
+              {
+                "original_cpu_ns": 12338114,
+                "original_ns": 12331384,
+                "candidate_cpu_ns": 8267396,
+                "candidate_ns": 8259720
+              },
+              {
+                "candidate_cpu_ns": 8750005,
+                "candidate_ns": 8742137,
+                "original_cpu_ns": 12331293,
+                "original_ns": 12324143
+              },
+              {
+                "original_cpu_ns": 12242180,
+                "original_ns": 12235441,
+                "candidate_cpu_ns": 8156470,
+                "candidate_ns": 8149567
+              },
+              {
+                "candidate_cpu_ns": 8211392,
+                "candidate_ns": 8204198,
+                "original_cpu_ns": 12277253,
+                "original_ns": 12270732
+              },
+              {
+                "original_cpu_ns": 12358304,
+                "original_ns": 12351274,
+                "candidate_cpu_ns": 8212703,
+                "candidate_ns": 8205709
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 324.56617875985376,
+                "peak_rss_bytes": 33636352,
+                "median_worker_ns": 73607334,
+                "median_load_ns": 11775987,
+                "median_attach_ns": 560
+              },
+              "candidate": {
+                "calls_per_second": 487.46549505959814,
+                "peak_rss_bytes": 33636352,
+                "median_worker_ns": 78448681,
+                "median_load_ns": 11814164,
+                "median_attach_ns": 7778805
+              }
+            },
+            "regressions": [],
+            "rollback": {
+              "same": true,
+              "active": true,
+              "live_state": null
+            },
+            "abi": {
+              "qrcode.util:lost_point": 32
+            },
+            "routes": {
+              "crossings": 32,
+              "native:qrcode.util:lost_point": 32,
+              "copied_bytes": 72768,
+              "marshal_ns": 40418626,
+              "ffi_and_rust_ns": 406091,
+              "success:qrcode.util:lost_point": 32
+            },
+            "remaining": {
+              "encode:encode": 4,
+              "qrcode.main:QRCode.__init__": 4,
+              "qrcode.main:_check_box_size": 4,
+              "qrcode.main:_check_border": 4,
+              "qrcode.main:QRCode.clear": 4,
+              "qrcode.main:QRCode.version": 204,
+              "qrcode.main:QRCode.mask_pattern": 8,
+              "qrcode.main:_check_mask_pattern": 4,
+              "qrcode.main:QRCode.add_data": 4,
+              "qrcode.util:optimal_data_chunks": 7,
+              "qrcode.util:to_bytestring": 4,
+              "qrcode.util:_optimal_split": 13,
+              "qrcode.main:QRCode.make": 4,
+              "qrcode.main:QRCode.best_fit": 8,
+              "qrcode.util:check_version": 19,
+              "qrcode.util:mode_sizes_for_version": 19,
+              "qrcode.util:BitBuffer.__init__": 12,
+              "qrcode.util:BitBuffer.__len__": 24,
+              "qrcode.main:QRCode.best_mask_pattern": 4,
+              "qrcode.main:QRCode.makeImpl": 36,
+              "qrcode.main:QRCode.setup_position_probe_pattern": 9,
+              "qrcode.main:QRCode.setup_position_adjust_pattern": 3,
+              "qrcode.util:pattern_position": 3,
+              "qrcode.main:QRCode.setup_timing_pattern": 3,
+              "qrcode.main:copy_2d_array": 36,
+              "qrcode.main:QRCode.setup_type_info": 36,
+              "qrcode.util:BCH_type_info": 36,
+              "qrcode.util:BCH_digit": 418,
+              "qrcode.util:create_data": 4,
+              "qrcode.base:rs_blocks": 4,
+              "qrcode.util:create_data.<locals>.<genexpr>": 12,
+              "qrcode.util:BitBuffer.put_bit": 5480,
+              "qrcode.util:BitBuffer.put": 687,
+              "qrcode.util:create_bytes": 4,
+              "qrcode.base:Polynomial.__init__": 272,
+              "qrcode.base:Polynomial.__len__": 544,
+              "qrcode.base:Polynomial.__mod__": 264,
+              "qrcode.base:Polynomial.__getitem__": 1172,
+              "qrcode.base:glog": 6204,
+              "qrcode.base:Polynomial.__iter__": 512,
+              "qrcode.base:gexp": 5692,
+              "qrcode.main:QRCode.map_data": 36,
+              "qrcode.util:mask_func": 36,
+              "qrcode.util:mask_func.<locals>.<lambda>": 29871,
+              "qrcode.main:QRCode.get_matrix": 4,
+              "qrcode.util:QRData.__init__": 3,
+              "qrcode.util:QRData.__len__": 9,
+              "qrcode.util:QRData.write": 9,
+              "qrcode.main:QRCode.setup_type_number": 9,
+              "qrcode.util:BCH_type_number": 9,
+              "qrcode.util:length_in_bits": 3
+            },
+            "wall_ns": 3944743006
+          }
+        },
+        {
+          "plan": "ae19d3969994",
+          "status": "compatible",
+          "deploy": true,
+          "fresh": {
+            "summary": {
+              "original_ns": 12313555,
+              "candidate_ns": 11312546,
+              "speedup": 1.0947793386642075,
+              "cpu_speedup": 1.094730203414239,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "pairs": [
+              {
+                "original_cpu_ns": 12310332,
+                "original_ns": 12303740,
+                "candidate_cpu_ns": 11245083,
+                "candidate_ns": 11238557
+              },
+              {
+                "candidate_cpu_ns": 11473274,
+                "candidate_ns": 11466507,
+                "original_cpu_ns": 12619032,
+                "original_ns": 12612060
+              },
+              {
+                "original_cpu_ns": 12133157,
+                "original_ns": 12126687,
+                "candidate_cpu_ns": 11432635,
+                "candidate_ns": 11426126
+              },
+              {
+                "candidate_cpu_ns": 11315728,
+                "candidate_ns": 11309243,
+                "original_cpu_ns": 12412354,
+                "original_ns": 12405862
+              },
+              {
+                "original_cpu_ns": 12319866,
+                "original_ns": 12313555,
+                "candidate_cpu_ns": 11318915,
+                "candidate_ns": 11312546
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 324.84526198973407,
+                "peak_rss_bytes": 33636352,
+                "median_worker_ns": 71724013,
+                "median_load_ns": 11829125,
+                "median_attach_ns": 511
+              },
+              "candidate": {
+                "calls_per_second": 353.58972241969224,
+                "peak_rss_bytes": 33636352,
+                "median_worker_ns": 78911478,
+                "median_load_ns": 11680394,
+                "median_attach_ns": 7587159
+              }
+            },
+            "regressions": [],
+            "rollback": {
+              "same": true,
+              "active": true,
+              "live_state": null
+            },
+            "abi": {
+              "qrcode.util:_lost_point_level1": 32
+            },
+            "routes": {
+              "crossings": 32,
+              "native:qrcode.util:_lost_point_level1": 32,
+              "copied_bytes": 72768,
+              "marshal_ns": 40560251,
+              "ffi_and_rust_ns": 151505,
+              "success:qrcode.util:_lost_point_level1": 32
+            },
+            "remaining": {
+              "encode:encode": 4,
+              "qrcode.main:QRCode.__init__": 4,
+              "qrcode.main:_check_box_size": 4,
+              "qrcode.main:_check_border": 4,
+              "qrcode.main:QRCode.clear": 4,
+              "qrcode.main:QRCode.version": 204,
+              "qrcode.main:QRCode.mask_pattern": 8,
+              "qrcode.main:_check_mask_pattern": 4,
+              "qrcode.main:QRCode.add_data": 4,
+              "qrcode.util:optimal_data_chunks": 7,
+              "qrcode.util:to_bytestring": 4,
+              "qrcode.util:_optimal_split": 13,
+              "qrcode.main:QRCode.make": 4,
+              "qrcode.main:QRCode.best_fit": 8,
+              "qrcode.util:check_version": 19,
+              "qrcode.util:mode_sizes_for_version": 19,
+              "qrcode.util:BitBuffer.__init__": 12,
+              "qrcode.util:BitBuffer.__len__": 24,
+              "qrcode.main:QRCode.best_mask_pattern": 4,
+              "qrcode.main:QRCode.makeImpl": 36,
+              "qrcode.main:QRCode.setup_position_probe_pattern": 9,
+              "qrcode.main:QRCode.setup_position_adjust_pattern": 3,
+              "qrcode.util:pattern_position": 3,
+              "qrcode.main:QRCode.setup_timing_pattern": 3,
+              "qrcode.main:copy_2d_array": 36,
+              "qrcode.main:QRCode.setup_type_info": 36,
+              "qrcode.util:BCH_type_info": 36,
+              "qrcode.util:BCH_digit": 418,
+              "qrcode.util:create_data": 4,
+              "qrcode.base:rs_blocks": 4,
+              "qrcode.util:create_data.<locals>.<genexpr>": 12,
+              "qrcode.util:BitBuffer.put_bit": 5480,
+              "qrcode.util:BitBuffer.put": 687,
+              "qrcode.util:create_bytes": 4,
+              "qrcode.base:Polynomial.__init__": 272,
+              "qrcode.base:Polynomial.__len__": 544,
+              "qrcode.base:Polynomial.__mod__": 264,
+              "qrcode.base:Polynomial.__getitem__": 1172,
+              "qrcode.base:glog": 6204,
+              "qrcode.base:Polynomial.__iter__": 512,
+              "qrcode.base:gexp": 5692,
+              "qrcode.main:QRCode.map_data": 36,
+              "qrcode.util:mask_func": 36,
+              "qrcode.util:mask_func.<locals>.<lambda>": 29871,
+              "qrcode.util:lost_point": 32,
+              "qrcode.util:_lost_point_level2": 32,
+              "qrcode.util:_lost_point_level3": 32,
+              "qrcode.util:_lost_point_level4": 32,
+              "qrcode.main:QRCode.get_matrix": 4,
+              "qrcode.util:QRData.__init__": 3,
+              "qrcode.util:QRData.__len__": 9,
+              "qrcode.util:QRData.write": 9,
+              "qrcode.main:QRCode.setup_type_number": 9,
+              "qrcode.util:BCH_type_number": 9,
+              "qrcode.util:length_in_bits": 3
+            },
+            "wall_ns": 4102412737
+          }
+        },
+        {
+          "plan": "c9ec891c535c",
+          "status": "compatible",
+          "deploy": true,
+          "fresh": {
+            "summary": {
+              "original_ns": 12291954,
+              "candidate_ns": 10364618,
+              "speedup": 1.1847617402645945,
+              "cpu_speedup": 1.184668871410108,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "pairs": [
+              {
+                "original_cpu_ns": 12196412,
+                "original_ns": 12190000,
+                "candidate_cpu_ns": 10371320,
+                "candidate_ns": 10364618
+              },
+              {
+                "candidate_cpu_ns": 10381858,
+                "candidate_ns": 10375043,
+                "original_cpu_ns": 12299064,
+                "original_ns": 12291954
+              },
+              {
+                "original_cpu_ns": 12176904,
+                "original_ns": 12170642,
+                "candidate_cpu_ns": 10350870,
+                "candidate_ns": 10344576
+              },
+              {
+                "candidate_cpu_ns": 10468817,
+                "candidate_ns": 10462143,
+                "original_cpu_ns": 12408189,
+                "original_ns": 12401606
+              },
+              {
+                "original_cpu_ns": 12358563,
+                "original_ns": 12351822,
+                "candidate_cpu_ns": 10350370,
+                "candidate_ns": 10342765
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 325.41612179804775,
+                "peak_rss_bytes": 33636352,
+                "median_worker_ns": 71583134,
+                "median_load_ns": 11695927,
+                "median_attach_ns": 491
+              },
+              "candidate": {
+                "calls_per_second": 385.92835741751406,
+                "peak_rss_bytes": 33636352,
+                "median_worker_ns": 78650389,
+                "median_load_ns": 11823156,
+                "median_attach_ns": 7757402
+              }
+            },
+            "regressions": [],
+            "rollback": {
+              "same": true,
+              "active": true,
+              "live_state": null
+            },
+            "abi": {
+              "qrcode.util:_lost_point_level1": 32,
+              "qrcode.util:_lost_point_level3": 32
+            },
+            "routes": {
+              "crossings": 64,
+              "native:qrcode.util:_lost_point_level1": 32,
+              "copied_bytes": 145536,
+              "marshal_ns": 79288167,
+              "ffi_and_rust_ns": 247469,
+              "success:qrcode.util:_lost_point_level1": 32,
+              "native:qrcode.util:_lost_point_level3": 32,
+              "success:qrcode.util:_lost_point_level3": 32
+            },
+            "remaining": {
+              "encode:encode": 4,
+              "qrcode.main:QRCode.__init__": 4,
+              "qrcode.main:_check_box_size": 4,
+              "qrcode.main:_check_border": 4,
+              "qrcode.main:QRCode.clear": 4,
+              "qrcode.main:QRCode.version": 204,
+              "qrcode.main:QRCode.mask_pattern": 8,
+              "qrcode.main:_check_mask_pattern": 4,
+              "qrcode.main:QRCode.add_data": 4,
+              "qrcode.util:optimal_data_chunks": 7,
+              "qrcode.util:to_bytestring": 4,
+              "qrcode.util:_optimal_split": 13,
+              "qrcode.main:QRCode.make": 4,
+              "qrcode.main:QRCode.best_fit": 8,
+              "qrcode.util:check_version": 19,
+              "qrcode.util:mode_sizes_for_version": 19,
+              "qrcode.util:BitBuffer.__init__": 12,
+              "qrcode.util:BitBuffer.__len__": 24,
+              "qrcode.main:QRCode.best_mask_pattern": 4,
+              "qrcode.main:QRCode.makeImpl": 36,
+              "qrcode.main:QRCode.setup_position_probe_pattern": 9,
+              "qrcode.main:QRCode.setup_position_adjust_pattern": 3,
+              "qrcode.util:pattern_position": 3,
+              "qrcode.main:QRCode.setup_timing_pattern": 3,
+              "qrcode.main:copy_2d_array": 36,
+              "qrcode.main:QRCode.setup_type_info": 36,
+              "qrcode.util:BCH_type_info": 36,
+              "qrcode.util:BCH_digit": 418,
+              "qrcode.util:create_data": 4,
+              "qrcode.base:rs_blocks": 4,
+              "qrcode.util:create_data.<locals>.<genexpr>": 12,
+              "qrcode.util:BitBuffer.put_bit": 5480,
+              "qrcode.util:BitBuffer.put": 687,
+              "qrcode.util:create_bytes": 4,
+              "qrcode.base:Polynomial.__init__": 272,
+              "qrcode.base:Polynomial.__len__": 544,
+              "qrcode.base:Polynomial.__mod__": 264,
+              "qrcode.base:Polynomial.__getitem__": 1172,
+              "qrcode.base:glog": 6204,
+              "qrcode.base:Polynomial.__iter__": 512,
+              "qrcode.base:gexp": 5692,
+              "qrcode.main:QRCode.map_data": 36,
+              "qrcode.util:mask_func": 36,
+              "qrcode.util:mask_func.<locals>.<lambda>": 29871,
+              "qrcode.util:lost_point": 32,
+              "qrcode.util:_lost_point_level2": 32,
+              "qrcode.util:_lost_point_level4": 32,
+              "qrcode.main:QRCode.get_matrix": 4,
+              "qrcode.util:QRData.__init__": 3,
+              "qrcode.util:QRData.__len__": 9,
+              "qrcode.util:QRData.write": 9,
+              "qrcode.main:QRCode.setup_type_number": 9,
+              "qrcode.util:BCH_type_number": 9,
+              "qrcode.util:length_in_bits": 3
+            },
+            "wall_ns": 4142376275
+          }
+        },
+        {
+          "plan": "ca47382a9c60",
+          "status": "compatible",
+          "deploy": true,
+          "fresh": {
+            "summary": {
+              "original_ns": 12207890,
+              "candidate_ns": 11358639,
+              "speedup": 1.0752155646958315,
+              "cpu_speedup": 1.0752156516511178,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "pairs": [
+              {
+                "original_cpu_ns": 11800672,
+                "original_ns": 11794005,
+                "candidate_cpu_ns": 11091564,
+                "candidate_ns": 11084751
+              },
+              {
+                "candidate_cpu_ns": 11365625,
+                "candidate_ns": 11358639,
+                "original_cpu_ns": 12110623,
+                "original_ns": 12104066
+              },
+              {
+                "original_cpu_ns": 12214810,
+                "original_ns": 12207890,
+                "candidate_cpu_ns": 11360335,
+                "candidate_ns": 11353900
+              },
+              {
+                "candidate_cpu_ns": 11475928,
+                "candidate_ns": 11468813,
+                "original_cpu_ns": 12442619,
+                "original_ns": 12444312
+              },
+              {
+                "original_cpu_ns": 12793954,
+                "original_ns": 12787522,
+                "candidate_cpu_ns": 11410932,
+                "candidate_ns": 11403935
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 327.65694972677505,
+                "peak_rss_bytes": 33636352,
+                "median_worker_ns": 71035984,
+                "median_load_ns": 11690621,
+                "median_attach_ns": 541
+              },
+              "candidate": {
+                "calls_per_second": 352.15486644130516,
+                "peak_rss_bytes": 33636352,
+                "median_worker_ns": 77718891,
+                "median_load_ns": 11641268,
+                "median_attach_ns": 7548052
+              }
+            },
+            "regressions": [
+              "empty"
+            ],
+            "rollback": {
+              "same": true,
+              "active": true,
+              "live_state": null
+            },
+            "abi": {
+              "qrcode.util:_lost_point_level3": 32
+            },
+            "routes": {
+              "crossings": 32,
+              "native:qrcode.util:_lost_point_level3": 32,
+              "copied_bytes": 72768,
+              "marshal_ns": 40009844,
+              "ffi_and_rust_ns": 133178,
+              "success:qrcode.util:_lost_point_level3": 32
+            },
+            "remaining": {
+              "encode:encode": 4,
+              "qrcode.main:QRCode.__init__": 4,
+              "qrcode.main:_check_box_size": 4,
+              "qrcode.main:_check_border": 4,
+              "qrcode.main:QRCode.clear": 4,
+              "qrcode.main:QRCode.version": 204,
+              "qrcode.main:QRCode.mask_pattern": 8,
+              "qrcode.main:_check_mask_pattern": 4,
+              "qrcode.main:QRCode.add_data": 4,
+              "qrcode.util:optimal_data_chunks": 7,
+              "qrcode.util:to_bytestring": 4,
+              "qrcode.util:_optimal_split": 13,
+              "qrcode.main:QRCode.make": 4,
+              "qrcode.main:QRCode.best_fit": 8,
+              "qrcode.util:check_version": 19,
+              "qrcode.util:mode_sizes_for_version": 19,
+              "qrcode.util:BitBuffer.__init__": 12,
+              "qrcode.util:BitBuffer.__len__": 24,
+              "qrcode.main:QRCode.best_mask_pattern": 4,
+              "qrcode.main:QRCode.makeImpl": 36,
+              "qrcode.main:QRCode.setup_position_probe_pattern": 9,
+              "qrcode.main:QRCode.setup_position_adjust_pattern": 3,
+              "qrcode.util:pattern_position": 3,
+              "qrcode.main:QRCode.setup_timing_pattern": 3,
+              "qrcode.main:copy_2d_array": 36,
+              "qrcode.main:QRCode.setup_type_info": 36,
+              "qrcode.util:BCH_type_info": 36,
+              "qrcode.util:BCH_digit": 418,
+              "qrcode.util:create_data": 4,
+              "qrcode.base:rs_blocks": 4,
+              "qrcode.util:create_data.<locals>.<genexpr>": 12,
+              "qrcode.util:BitBuffer.put_bit": 5480,
+              "qrcode.util:BitBuffer.put": 687,
+              "qrcode.util:create_bytes": 4,
+              "qrcode.base:Polynomial.__init__": 272,
+              "qrcode.base:Polynomial.__len__": 544,
+              "qrcode.base:Polynomial.__mod__": 264,
+              "qrcode.base:Polynomial.__getitem__": 1172,
+              "qrcode.base:glog": 6204,
+              "qrcode.base:Polynomial.__iter__": 512,
+              "qrcode.base:gexp": 5692,
+              "qrcode.main:QRCode.map_data": 36,
+              "qrcode.util:mask_func": 36,
+              "qrcode.util:mask_func.<locals>.<lambda>": 29871,
+              "qrcode.util:lost_point": 32,
+              "qrcode.util:_lost_point_level1": 32,
+              "qrcode.util:_lost_point_level1.<locals>.<genexpr>": 896,
+              "qrcode.util:_lost_point_level2": 32,
+              "qrcode.util:_lost_point_level4": 32,
+              "qrcode.main:QRCode.get_matrix": 4,
+              "qrcode.util:QRData.__init__": 3,
+              "qrcode.util:QRData.__len__": 9,
+              "qrcode.util:QRData.write": 9,
+              "qrcode.main:QRCode.setup_type_number": 9,
+              "qrcode.util:BCH_type_number": 9,
+              "qrcode.util:length_in_bits": 3
+            },
+            "wall_ns": 3969627918
+          }
+        },
+        {
+          "alternative": "inapplicable",
+          "fresh": {
+            "summary": null,
+            "pairs": [],
+            "metrics": {},
+            "regressions": [],
+            "rollback": null,
+            "abi": {},
+            "routes": null,
+            "remaining": {},
+            "wall_ns": null
+          }
+        },
+        {
+          "joint": "86bc41a7037c",
+          "fixed": "86bc41a7037c",
+          "hottest": "ca47382a9c60",
+          "outermost": "86bc41a7037c",
+          "ranked-self": "ae19d3969994",
+          "ranked-outer": "86bc41a7037c",
+          "split": "c9ec891c535c",
+          "no-batch": "86bc41a7037c",
+          "copy": "86bc41a7037c",
+          "host": "86bc41a7037c"
+        },
+        {
+          "joint": {
+            "ids": [
+              "86bc41a7037c",
+              "7c038d06b17e",
+              "fadd95897e0c",
+              "c9ec891c535c"
+            ],
+            "charge_ns": 14468254150
+          },
+          "fixed": {
+            "ids": [
+              "86bc41a7037c",
+              "7c038d06b17e",
+              "fadd95897e0c",
+              "c9ec891c535c"
+            ],
+            "charge_ns": 14468254150
+          },
+          "hottest": {
+            "ids": [
+              "ca47382a9c60"
+            ],
+            "charge_ns": 5299008486
+          },
+          "outermost": {
+            "ids": [
+              "86bc41a7037c"
+            ],
+            "charge_ns": 5223751352
+          },
+          "ranked-self": {
+            "ids": [
+              "ca47382a9c60",
+              "6ceefb93e0f6",
+              "ae19d3969994",
+              "62e721b5cc63"
+            ],
+            "charge_ns": 14234713769
+          },
+          "ranked-outer": {
+            "ids": [
+              "86bc41a7037c",
+              "ae19d3969994",
+              "ca47382a9c60",
+              "6ceefb93e0f6"
+            ],
+            "charge_ns": 13985831879
+          },
+          "split": {
+            "ids": [
+              "7c038d06b17e",
+              "fadd95897e0c",
+              "c9ec891c535c",
+              "ca47382a9c60"
+            ],
+            "charge_ns": 14543511284
+          },
+          "no-batch": {
+            "ids": [
+              "86bc41a7037c",
+              "7c038d06b17e",
+              "fadd95897e0c",
+              "c9ec891c535c"
+            ],
+            "charge_ns": 14468254150
+          },
+          "copy": {
+            "ids": [
+              "86bc41a7037c",
+              "7c038d06b17e",
+              "fadd95897e0c",
+              "c9ec891c535c"
+            ],
+            "charge_ns": 14468254150
+          },
+          "host": {
+            "ids": [
+              "86bc41a7037c",
+              "7c038d06b17e",
+              "fadd95897e0c",
+              "c9ec891c535c"
+            ],
+            "charge_ns": 14468254150
+          }
+        },
+        {
+          "plans": {
+            "86bc41a7037c": {
+              "members": [
+                "qrcode.util:lost_point"
+              ],
+              "transfer": "pack",
+              "state": "none",
+              "batch": 0
+            },
+            "ae19d3969994": {
+              "members": [
+                "qrcode.util:_lost_point_level1"
+              ],
+              "transfer": "pack",
+              "state": "none",
+              "batch": 0
+            },
+            "c9ec891c535c": {
+              "members": [
+                "qrcode.util:_lost_point_level1",
+                "qrcode.util:_lost_point_level3"
+              ],
+              "transfer": "pack",
+              "state": "none",
+              "batch": 0
+            },
+            "ca47382a9c60": {
+              "members": [
+                "qrcode.util:_lost_point_level3"
+              ],
+              "transfer": "pack",
+              "state": "none",
+              "batch": 0
+            }
+          },
+          "elapsed_ns": 53733413976,
+          "compile_ns": 187859850,
+          "environment": {
+            "python": "3.12.16",
+            "system": "Linux",
+            "machine": "x86_64",
+            "cores": 4,
+            "dependencies": {
+              "numpy": "2.3.5",
+              "scipy": "1.16.3",
+              "Pillow": "12.0.0"
+            },
+            "method": "e022c973bb608fd29e816922397a1890b21a14188116d73d7348b8ffd24b5849",
+            "commit": "3841c745d3fe38f57753939c494d8f05f953e734"
+          }
+        }
+      ]
+    },
+    "regions (subarray)": {
+      "url": "https://github.com/nazeeh111/MorphProof/actions/runs/49460658275/job/152256599904",
+      "conclusion": "success",
+      "notices": [
+        "1 physical trials / 1 proposed",
+        {
+          "plan": "7f5652f26e1d",
+          "status": "compatible",
+          "deploy": true,
+          "fresh": {
+            "summary": {
+              "original_ns": 3749801,
+              "candidate_ns": 681432,
+              "speedup": 5.421833921464004,
+              "cpu_speedup": 5.38400226418002,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "pairs": [
+              {
+                "original_cpu_ns": 3759560,
+                "original_ns": 3749801,
+                "candidate_cpu_ns": 685831,
+                "candidate_ns": 679418
+              },
+              {
+                "candidate_cpu_ns": 687727,
+                "candidate_ns": 681432,
+                "original_cpu_ns": 3624926,
+                "original_ns": 3618908
+              },
+              {
+                "original_cpu_ns": 3907063,
+                "original_ns": 3900367,
+                "candidate_cpu_ns": 716316,
+                "candidate_ns": 710053
+              },
+              {
+                "candidate_cpu_ns": 674858,
+                "candidate_ns": 669069,
+                "original_cpu_ns": 3633437,
+                "original_ns": 3627581
+              },
+              {
+                "original_cpu_ns": 3771973,
+                "original_ns": 3766162,
+                "candidate_cpu_ns": 703923,
+                "candidate_ns": 697727
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 1066.7232741150797,
+                "peak_rss_bytes": 39821312,
+                "median_worker_ns": 91738087,
+                "median_load_ns": 552118,
+                "median_attach_ns": 838
+              },
+              "candidate": {
+                "calls_per_second": 5869.991429812512,
+                "peak_rss_bytes": 39821312,
+                "median_worker_ns": 100748465,
+                "median_load_ns": 540067,
+                "median_attach_ns": 10788207
+              }
+            },
+            "regressions": [
+              "neg-limit",
+              "high",
+              "restart"
+            ],
+            "rollback": {
+              "same": true,
+              "active": true,
+              "live_state": null
+            },
+            "abi": {
+              "subject:max_subarray": 4
+            },
+            "routes": {
+              "crossings": 4,
+              "native:subject:max_subarray": 4,
+              "copied_bytes": 48824,
+              "marshal_ns": 18810419,
+              "ffi_and_rust_ns": 41334,
+              "success:subject:max_subarray": 4
+            },
+            "remaining": {},
+            "wall_ns": 1424418376
+          }
+        },
+        {
+          "alternative": "compatible",
+          "fresh": {
+            "summary": {
+              "original_ns": 3644261,
+              "candidate_ns": 644307,
+              "speedup": 5.646603249693081,
+              "cpu_speedup": 5.598163447068579,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "pairs": [
+              {
+                "original_ns": 3644261,
+                "original_cpu_ns": 3651850,
+                "candidate_ns": 646122,
+                "candidate_cpu_ns": 653194
+              },
+              {
+                "candidate_ns": 625047,
+                "candidate_cpu_ns": 631640,
+                "original_ns": 3676378,
+                "original_cpu_ns": 3685034
+              },
+              {
+                "original_ns": 3638146,
+                "original_cpu_ns": 3645636,
+                "candidate_ns": 644307,
+                "candidate_cpu_ns": 651220
+              },
+              {
+                "candidate_ns": 669434,
+                "candidate_cpu_ns": 677613,
+                "original_ns": 3637144,
+                "original_cpu_ns": 3644952
+              },
+              {
+                "original_ns": 3650176,
+                "original_cpu_ns": 3655963,
+                "candidate_ns": 644125,
+                "candidate_cpu_ns": 650851
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 1097.6162245239843,
+                "peak_rss_bytes": 44539904,
+                "median_worker_ns": 92430899,
+                "median_load_ns": 546383,
+                "median_attach_ns": 881
+              },
+              "candidate": {
+                "calls_per_second": 6208.220615327787,
+                "peak_rss_bytes": 47030272,
+                "median_worker_ns": 130998428,
+                "median_load_ns": 582638,
+                "median_attach_ns": 1175
+              }
+            },
+            "regressions": [
+              "neg-limit",
+              "high",
+              "restart"
+            ],
+            "rollback": null,
+            "abi": {},
+            "routes": null,
+            "remaining": {},
+            "wall_ns": null
+          }
+        },
+        {
+          "joint": "7f5652f26e1d",
+          "fixed": "7f5652f26e1d",
+          "hottest": "7f5652f26e1d",
+          "outermost": "7f5652f26e1d",
+          "ranked-self": "7f5652f26e1d",
+          "ranked-outer": "7f5652f26e1d",
+          "split": "7f5652f26e1d",
+          "no-batch": "7f5652f26e1d",
+          "copy": "7f5652f26e1d",
+          "host": "7f5652f26e1d"
+        },
+        {
+          "joint": {
+            "ids": [
+              "7f5652f26e1d"
+            ],
+            "charge_ns": 1550157134
+          },
+          "fixed": {
+            "ids": [
+              "7f5652f26e1d"
+            ],
+            "charge_ns": 1550157134
+          },
+          "hottest": {
+            "ids": [
+              "7f5652f26e1d"
+            ],
+            "charge_ns": 1550157134
+          },
+          "outermost": {
+            "ids": [
+              "7f5652f26e1d"
+            ],
+            "charge_ns": 1550157134
+          },
+          "ranked-self": {
+            "ids": [
+              "7f5652f26e1d"
+            ],
+            "charge_ns": 1550157134
+          },
+          "ranked-outer": {
+            "ids": [
+              "7f5652f26e1d"
+            ],
+            "charge_ns": 1550157134
+          },
+          "split": {
+            "ids": [
+              "7f5652f26e1d"
+            ],
+            "charge_ns": 1550157134
+          },
+          "no-batch": {
+            "ids": [
+              "7f5652f26e1d"
+            ],
+            "charge_ns": 1550157134
+          },
+          "copy": {
+            "ids": [
+              "7f5652f26e1d"
+            ],
+            "charge_ns": 1550157134
+          },
+          "host": {
+            "ids": [
+              "7f5652f26e1d"
+            ],
+            "charge_ns": 1550157134
+          }
+        },
+        {
+          "plans": {
+            "7f5652f26e1d": {
+              "members": [
+                "subject:max_subarray"
+              ],
+              "transfer": "pack",
+              "state": "none",
+              "batch": 0
+            }
+          },
+          "elapsed_ns": 5008268705,
+          "compile_ns": 95835539,
+          "environment": {
+            "python": "3.12.16",
+            "system": "Linux",
+            "machine": "x86_64",
+            "cores": 4,
+            "dependencies": {
+              "numpy": "2.3.5",
+              "scipy": "1.16.3",
+              "Pillow": "12.0.0"
+            },
+            "method": "e022c973bb608fd29e816922397a1890b21a14188116d73d7348b8ffd24b5849",
+            "commit": "3841c745d3fe38f57753939c494d8f05f953e734"
+          }
+        }
+      ]
+    },
+    "regions (telemetry)": {
+      "url": "https://github.com/nazeeh111/MorphProof/actions/runs/49460658275/job/152256599851",
+      "conclusion": "success",
+      "notices": [
+        "16 physical trials / 26 proposed",
+        {
+          "alternative": "compatible",
+          "fresh": {
+            "summary": {
+              "original_ns": 1487265,
+              "candidate_ns": 780488,
+              "speedup": 1.8791269052182737,
+              "cpu_speedup": 1.8616408328827074,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "pairs": [
+              {
+                "original_ns": 1487265,
+                "original_cpu_ns": 1498188,
+                "candidate_ns": 815100,
+                "candidate_cpu_ns": 826753
+              },
+              {
+                "candidate_ns": 780488,
+                "candidate_cpu_ns": 793341,
+                "original_ns": 1466636,
+                "original_cpu_ns": 1476916
+              },
+              {
+                "original_ns": 1499465,
+                "original_cpu_ns": 1510908,
+                "candidate_ns": 894161,
+                "candidate_cpu_ns": 939642
+              },
+              {
+                "candidate_ns": 685635,
+                "candidate_cpu_ns": 695656,
+                "original_ns": 1457621,
+                "original_cpu_ns": 1469526
+              },
+              {
+                "original_ns": 1488657,
+                "original_cpu_ns": 1498450,
+                "candidate_ns": 678946,
+                "candidate_cpu_ns": 688774
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 4034.2507892003105,
+                "peak_rss_bytes": 46288896,
+                "median_worker_ns": 88773886,
+                "median_load_ns": 651484,
+                "median_attach_ns": 571
+              },
+              "candidate": {
+                "calls_per_second": 7687.498078125481,
+                "peak_rss_bytes": 119287808,
+                "median_worker_ns": 517942692,
+                "median_load_ns": 697673,
+                "median_attach_ns": 1572
+              }
+            },
+            "regressions": [
+              "start",
+              "mid",
+              "new",
+              "error",
+              "finish"
+            ],
+            "rollback": null,
+            "abi": {},
+            "routes": null,
+            "remaining": {},
+            "wall_ns": null
+          }
+        },
+        {
+          "joint": null,
+          "fixed": null,
+          "hottest": null,
+          "outermost": null,
+          "ranked-self": null,
+          "ranked-outer": null,
+          "split": null,
+          "no-batch": null,
+          "copy": null,
+          "host": null
+        },
+        {
+          "joint": {
+            "ids": [
+              "8fde29467fd8",
+              "3d79f3ab54e8",
+              "441a6a822f2c",
+              "0fb18b25c5cc"
+            ],
+            "charge_ns": 5125772089
+          },
+          "fixed": {
+            "ids": [
+              "8fde29467fd8",
+              "bec69cc2e018",
+              "0fb18b25c5cc",
+              "5aea585049df"
+            ],
+            "charge_ns": 5091433149
+          },
+          "hottest": {
+            "ids": [
+              "b596d830c1ea"
+            ],
+            "charge_ns": 1630395679
+          },
+          "outermost": {
+            "ids": [
+              "51f4ce540d61"
+            ],
+            "charge_ns": 1632252169
+          },
+          "ranked-self": {
+            "ids": [
+              "11320d30c3d6",
+              "7ec43dd1d27b",
+              "b596d830c1ea",
+              "69d3293a71fc"
+            ],
+            "charge_ns": 5073619194
+          },
+          "ranked-outer": {
+            "ids": [
+              "2c9e2bdf1d1a",
+              "51f4ce540d61",
+              "64bb662074cc",
+              "11320d30c3d6"
+            ],
+            "charge_ns": 5038352025
+          },
+          "split": {
+            "ids": [
+              "5f73802d89f8",
+              "51088eba4c7c",
+              "b596d830c1ea",
+              "102c398bbe65"
+            ],
+            "charge_ns": 5277783894
+          },
+          "no-batch": {
+            "ids": [
+              "8fde29467fd8",
+              "441a6a822f2c",
+              "bec69cc2e018",
+              "5f73802d89f8"
+            ],
+            "charge_ns": 5193931138
+          },
+          "copy": {
+            "ids": [
+              "8fde29467fd8",
+              "3d79f3ab54e8",
+              "441a6a822f2c",
+              "0fb18b25c5cc"
+            ],
+            "charge_ns": 5125772089
+          },
+          "host": {
+            "ids": [
+              "bec69cc2e018",
+              "51088eba4c7c",
+              "3d79f3ab54e8",
+              "b596d830c1ea"
+            ],
+            "charge_ns": 5171588012
+          }
+        },
+        {
+          "plans": {},
+          "elapsed_ns": 22700407670,
+          "compile_ns": 102012635,
+          "environment": {
+            "python": "3.12.16",
+            "system": "Linux",
+            "machine": "x86_64",
+            "cores": 4,
+            "dependencies": {
+              "numpy": "2.3.5",
+              "scipy": "1.16.3",
+              "Pillow": "12.0.0"
+            },
+            "method": "e022c973bb608fd29e816922397a1890b21a14188116d73d7348b8ffd24b5849",
+            "commit": "3841c745d3fe38f57753939c494d8f05f953e734"
+          }
+        }
+      ]
+    },
+    "translator": {
+      "url": "https://github.com/nazeeh111/MorphProof/actions/runs/49460658275/job/152256599765",
+      "conclusion": "success",
+      "notices": [
+        "examples/kernels.py translation exit 0, standalone rustc exit 1",
+        "examples/png/png.py translation exit 1, standalone rustc exit 0",
+        "examples/array/signal_app.py translation exit 0, standalone rustc exit 1",
+        "examples/telemetry/meter.py translation exit 0, standalone rustc exit 1",
+        "examples/qr/qrcode/util.py translation exit 1, standalone rustc exit 0"
+      ]
+    },
+    "portability": {
+      "url": "https://github.com/nazeeh111/MorphProof/actions/runs/49460658275/job/152256599476",
+      "conclusion": "success",
+      "notices": [
+        "Replay compatible (3 cases, 9 switch calls)",
+        "PNG candidate {'original_ns': 28799971, 'candidate_ns': 1792578, 'speedup': 15.94745450620054, 'cpu_speedup': 15.876677816957855, 'paired_wins': 5, 'trials': 5, 'useful': True}",
+        "mjs candidate",
+        "mts candidate"
+      ]
+    }
+  }
+}

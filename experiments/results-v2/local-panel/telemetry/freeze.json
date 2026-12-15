@@ -1,0 +1,16 @@
+{
+  "selections": {
+    "joint": null,
+    "fixed": null,
+    "hottest": null,
+    "outermost": null,
+    "ranked-self": null,
+    "ranked-outer": null,
+    "split": null,
+    "no-batch": null,
+    "copy": null,
+    "host": null
+  },
+  "method": "27f69fd53fa884a1a638d3ae3d317d04f3a56802ce353733f1e6256d11d104a8",
+  "dev": "8192a22ef43edcd397b19c4d34d86f7da7824e3aee735765c7089788e0035e4c"
+}

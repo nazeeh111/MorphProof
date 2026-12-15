@@ -1,5 +1,7 @@
 # Application experiments
 
+[Read the measured results and limitations](results-v2/README.md).
+
 Run from a trusted checkout. Pin a Python 3.12 environment with the
 [comparison libraries](requirements-applications.txt), Rust 1.99.1 and a
 native linker. Keep one CPU thread per numerical backend. Record any
