@@ -261,3 +261,23 @@ reached 5.65×. Three of four small-vs-large test calls regressed with Rust.
 A faster large batch does not establish that switching is wise for an
 interactive workload. The subsequent implementation changes do not alter
 the two original results.
+
+## Direct library comparison, first attempt
+
+[The initial workflow](https://github.com/nazeeh111/MorphProof/actions/runs/49478272111)
+completed the package check, Node, QR, translator and prior tools jobs.
+The [six other panel jobs](first-direct-panel.json) failed in library
+setup. A second lookup tried to index a list of dependency names with the
+application name. [The regression test](../../tests/test_panel_alternatives.py)
+reproduced the error on all four library implementations. The fix selects
+the dependency list once and saves already measured outcomes before invoking
+an alternative. Rechecking NumPy on real integer inputs produced 10
+comparable worker results. The missing panel measurements remain unavailable
+from this attempt.
+
+[Completed check records](first-direct-completed-jobs.json) include the
+first hosted indexed JavaScript comparison. The original map had a 2.32×
+wall-time ratio versus Rust, but its paired CPU ratio was 0.84×. Against
+the handwritten loop the Rust add-on failed both thresholds. These are
+separate, longer timing groups than the migration screen. This example
+is a good reason to benchmark the simplest adequate implementation first.

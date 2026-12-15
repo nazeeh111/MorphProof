@@ -1,0 +1,2372 @@
+{
+  "commit": "240135dcec9915bbe16516a580c5bf230fb502f1",
+  "workflow_run": "https://github.com/nazeeh111/MorphProof/actions/runs/49478272111",
+  "checks": {
+    "portability": {
+      "url": "https://github.com/nazeeh111/MorphProof/actions/runs/49478272111/job/152315126975",
+      "conclusion": "success",
+      "notices": [
+        "mts candidate",
+        "mjs candidate",
+        "PNG candidate {'original_ns': 22635304, 'candidate_ns': 1400437, 'speedup': 16.144575827303722, 'cpu_speedup': 16.074423313484505, 'paired_wins': 5, 'trials': 5, 'useful': True}",
+        "Replay compatible (3 cases, 9 switch calls)",
+        {
+          "png_consumer": {
+            "entry": "decode:read",
+            "status": "compatible",
+            "crossings": [
+              164,
+              164,
+              328
+            ],
+            "rollback": "compatible",
+            "images": 3,
+            "pixel_sha256": [
+              "617780dcca23d2c18fbc291cb3938858d095d8b156cbe643aca7a9d9bec1b13e",
+              "03269ae0b7f72b3ebfecb15f8c258ab2850ed1efd910e279234be56235b13739",
+              "af7127bf3324f3d2779842c0395c15031037dd6efcc173f07af2916d57d1bf08"
+            ]
+          },
+          "meter_development": "candidate",
+          "meter_acceptance": "candidate",
+          "meter_consumer": {
+            "entry": "meter:submit",
+            "status": "compatible",
+            "crossings": [
+              1,
+              1,
+              2
+            ],
+            "rollback": "compatible",
+            "calls": 3
+          }
+        },
+        {
+          "node_trial": {
+            "map_over_rust": {
+              "original_ns": 8604978,
+              "candidate_ns": 3661586,
+              "speedup": 2.319063532531653,
+              "cpu_speedup": 0.837118320610687,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": false
+            },
+            "map_over_loop": {
+              "original_ns": 8604978,
+              "candidate_ns": 3143612,
+              "speedup": 2.509272790034917,
+              "cpu_speedup": 2.524784138151583,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "loop_over_rust": {
+              "original_ns": 3143612,
+              "candidate_ns": 3661586,
+              "speedup": 0.8804558097510192,
+              "cpu_speedup": 0.312325209748302,
+              "paired_wins": 2,
+              "trials": 5,
+              "useful": false
+            }
+          },
+          "node": "v24.22.3",
+          "compile_ns": 62060869,
+          "samples": [
+            {
+              "map": [
+                7756245,
+                7895000,
+                108031973,
+                89186304,
+                0
+              ],
+              "loop": [
+                3091033,
+                3127000,
+                104372832,
+                98668544,
+                0
+              ],
+              "rust": [
+                3566150,
+                10012000,
+                95334959,
+                98373632,
+                46
+              ]
+            },
+            {
+              "rust": [
+                3570437,
+                10521000,
+                103165611,
+                97665024,
+                46
+              ],
+              "loop": [
+                3143612,
+                3183000,
+                96616828,
+                99004416,
+                0
+              ],
+              "map": [
+                11653806,
+                11769000,
+                113794538,
+                89903104,
+                0
+              ]
+            },
+            {
+              "map": [
+                7966081,
+                8122000,
+                109120477,
+                89710592,
+                0
+              ],
+              "loop": [
+                4145386,
+                4192000,
+                104275746,
+                99348480,
+                0
+              ],
+              "rust": [
+                3664409,
+                10546000,
+                96484016,
+                98410496,
+                46
+              ]
+            },
+            {
+              "rust": [
+                3710540,
+                10480000,
+                99365231,
+                97673216,
+                46
+              ],
+              "loop": [
+                3078864,
+                3112000,
+                101658167,
+                97980416,
+                0
+              ],
+              "map": [
+                8604978,
+                8773000,
+                100612177,
+                89640960,
+                0
+              ]
+            },
+            {
+              "map": [
+                9002358,
+                9146000,
+                105042199,
+                89141248,
+                0
+              ],
+              "loop": [
+                4448294,
+                12006000,
+                99212184,
+                98160640,
+                0
+              ],
+              "rust": [
+                3661586,
+                3710000,
+                112849935,
+                99106816,
+                46
+              ]
+            }
+          ],
+          "passes": 16
+        },
+        {
+          "cascade": "candidate",
+          "summary": {
+            "original_ns": 6587519,
+            "candidate_ns": 913341,
+            "speedup": 6.917119756392083,
+            "cpu_speedup": 6.7696969696969695,
+            "paired_wins": 5,
+            "trials": 5,
+            "useful": true
+          },
+          "pairs": [
+            {
+              "original_ns": 6587519,
+              "candidate_ns": 952350,
+              "original_cpu_ns": 6702000,
+              "candidate_cpu_ns": 990000
+            },
+            {
+              "original_ns": 8794764,
+              "candidate_ns": 773609,
+              "original_cpu_ns": 8898000,
+              "candidate_cpu_ns": 810000
+            },
+            {
+              "original_ns": 8393037,
+              "candidate_ns": 811297,
+              "original_cpu_ns": 8500000,
+              "candidate_cpu_ns": 850000
+            },
+            {
+              "original_ns": 5651062,
+              "candidate_ns": 913341,
+              "original_cpu_ns": 5778000,
+              "candidate_cpu_ns": 951000
+            },
+            {
+              "original_ns": 6330028,
+              "candidate_ns": 953001,
+              "original_cpu_ns": 6451000,
+              "candidate_cpu_ns": 992000
+            }
+          ],
+          "rollback": "compatible",
+          "original_exports": [
+            "calibrate",
+            "magnitude",
+            "energy"
+          ]
+        },
+        {
+          "pillow_vs_selection": "keep-selection",
+          "roles": {
+            "original": "selected plan",
+            "candidate": "alternative module"
+          },
+          "status": "compatible",
+          "summary": {
+            "original_ns": 1285441,
+            "candidate_ns": 2582679,
+            "speedup": 0.5051658576306143,
+            "cpu_speedup": 0.5059919140721179,
+            "paired_wins": 0,
+            "trials": 5,
+            "useful": false
+          },
+          "pairs": [
+            {
+              "original_ns": 1266842,
+              "original_cpu_ns": 1272087,
+              "candidate_ns": 2643661,
+              "candidate_cpu_ns": 2649681
+            },
+            {
+              "candidate_ns": 2613526,
+              "candidate_cpu_ns": 2619376,
+              "original_ns": 1324470,
+              "original_cpu_ns": 1329814
+            },
+            {
+              "original_ns": 1285441,
+              "original_cpu_ns": 1290585,
+              "candidate_ns": 2544592,
+              "candidate_cpu_ns": 2550604
+            },
+            {
+              "candidate_ns": 2531523,
+              "candidate_cpu_ns": 2537213,
+              "original_ns": 1267664,
+              "original_cpu_ns": 1272959
+            },
+            {
+              "original_ns": 1330028,
+              "original_cpu_ns": 1335502,
+              "candidate_ns": 2582679,
+              "candidate_cpu_ns": 2589111
+            }
+          ]
+        }
+      ]
+    },
+    "translator": {
+      "url": "https://github.com/nazeeh111/MorphProof/actions/runs/49478272111/job/152315127363",
+      "conclusion": "success",
+      "notices": [
+        "examples/qr/qrcode/util.py translation exit 1, standalone rustc exit 0",
+        "examples/telemetry/meter.py translation exit 0, standalone rustc exit 1",
+        "examples/array/signal_app.py translation exit 0, standalone rustc exit 1",
+        "examples/png/png.py translation exit 1, standalone rustc exit 0",
+        "examples/kernels.py translation exit 0, standalone rustc exit 1"
+      ]
+    },
+    "prior-tools": {
+      "url": "https://github.com/nazeeh111/MorphProof/actions/runs/49478272111/job/152315127374",
+      "conclusion": "success",
+      "notices": [
+        "port 2400 calls, 0 mismatches, 94 exceptions",
+        "python 2400 calls, 0 mismatches, 94 exceptions"
+      ]
+    },
+    "regions (qr)": {
+      "url": "https://github.com/nazeeh111/MorphProof/actions/runs/49478272111/job/152315127712",
+      "conclusion": "success",
+      "notices": [
+        {
+          "proposed": 12,
+          "preparation_ns": 2616994754,
+          "application_sha256": "bc18f65b72904d7d1412ea511a0066a9b8ed0e584ba2e984cff05c4faeefb21a",
+          "probes_sha256": "ff58d3a7724102491448d647d198f02a9a83b5b01052ab2f93d27269a7c22034",
+          "development": {
+            "86bc41a7037c": {
+              "plan": {
+                "members": [
+                  "qrcode.util:lost_point"
+                ],
+                "transfer": "pack",
+                "state": "none",
+                "batch": 0
+              },
+              "status": "compatible",
+              "pairs": [
+                [
+                  8595158,
+                  5862465,
+                  8601803,
+                  5868946
+                ],
+                [
+                  8465257,
+                  5895318,
+                  8471838,
+                  5901914
+                ],
+                [
+                  8514851,
+                  5867727,
+                  8520711,
+                  5874244
+                ],
+                [
+                  8430243,
+                  5788317,
+                  8436557,
+                  5795227
+                ],
+                [
+                  8159848,
+                  5582750,
+                  8166183,
+                  5588878
+                ]
+              ],
+              "wall_ns": 3087911446,
+              "violations": []
+            },
+            "ca47382a9c60": {
+              "plan": {
+                "members": [
+                  "qrcode.util:_lost_point_level3"
+                ],
+                "transfer": "pack",
+                "state": "none",
+                "batch": 0
+              },
+              "status": "compatible",
+              "pairs": [
+                [
+                  8150676,
+                  7822732,
+                  8149160,
+                  7829120
+                ],
+                [
+                  8151426,
+                  7939036,
+                  8157841,
+                  7945916
+                ],
+                [
+                  8129222,
+                  7905776,
+                  8135697,
+                  7912614
+                ],
+                [
+                  8296913,
+                  8129693,
+                  8302927,
+                  8137020
+                ],
+                [
+                  8538256,
+                  8013919,
+                  8544487,
+                  8021548
+                ]
+              ],
+              "wall_ns": 3035364176,
+              "violations": [
+                {
+                  "rule": "min_speedup",
+                  "required": 1.05,
+                  "observed": 1.0281933378779755
+                }
+              ]
+            },
+            "7c038d06b17e": {
+              "plan": {
+                "members": [
+                  "qrcode.util:_lost_point_level1",
+                  "qrcode.util:_lost_point_level2",
+                  "qrcode.util:_lost_point_level3",
+                  "qrcode.util:_lost_point_level4"
+                ],
+                "transfer": "pack",
+                "state": "none",
+                "batch": 0
+              },
+              "status": "compatible",
+              "pairs": [
+                [
+                  8582168,
+                  8416718,
+                  8588443,
+                  8424369
+                ],
+                [
+                  8724893,
+                  8407575,
+                  8731285,
+                  8414714
+                ],
+                [
+                  8591833,
+                  8552323,
+                  8598327,
+                  8565859
+                ],
+                [
+                  8511983,
+                  8321115,
+                  8518258,
+                  8327562
+                ],
+                [
+                  8370799,
+                  8489088,
+                  8377139,
+                  8496858
+                ]
+              ],
+              "wall_ns": 3439630493,
+              "violations": [
+                {
+                  "rule": "min_speedup",
+                  "required": 1.05,
+                  "observed": 1.019476117439775
+                }
+              ]
+            },
+            "6ceefb93e0f6": {
+              "plan": {
+                "members": [
+                  "qrcode.util:_lost_point_level2"
+                ],
+                "transfer": "pack",
+                "state": "none",
+                "batch": 0
+              },
+              "status": "compatible",
+              "pairs": [
+                [
+                  8502741,
+                  8860399,
+                  8508855,
+                  8868522
+                ],
+                [
+                  8607777,
+                  8872446,
+                  8613871,
+                  8878806
+                ],
+                [
+                  8436001,
+                  8661290,
+                  8442707,
+                  8667792
+                ],
+                [
+                  8778825,
+                  8818125,
+                  8785789,
+                  8824444
+                ],
+                [
+                  8817604,
+                  9335231,
+                  8824506,
+                  9342699
+                ]
+              ],
+              "wall_ns": 3202352689,
+              "violations": [
+                {
+                  "rule": "min_speedup",
+                  "required": 1.05,
+                  "observed": 0.9701609653370059
+                }
+              ]
+            },
+            "ae19d3969994": {
+              "plan": {
+                "members": [
+                  "qrcode.util:_lost_point_level1"
+                ],
+                "transfer": "pack",
+                "state": "none",
+                "batch": 0
+              },
+              "status": "compatible",
+              "pairs": [
+                [
+                  8558161,
+                  7906949,
+                  8564988,
+                  7913466
+                ],
+                [
+                  8262314,
+                  7882814,
+                  8268114,
+                  7889090
+                ],
+                [
+                  8155615,
+                  7629300,
+                  8161296,
+                  7635682
+                ],
+                [
+                  8059429,
+                  7754739,
+                  8066274,
+                  7762441
+                ],
+                [
+                  8319121,
+                  7892628,
+                  8318730,
+                  7899014
+                ]
+              ],
+              "wall_ns": 3117338594,
+              "violations": []
+            },
+            "fadd95897e0c": {
+              "plan": {
+                "members": [
+                  "qrcode.util:_lost_point_level2",
+                  "qrcode.util:_lost_point_level3"
+                ],
+                "transfer": "pack",
+                "state": "none",
+                "batch": 0
+              },
+              "status": "compatible",
+              "pairs": [
+                [
+                  8362976,
+                  8485052,
+                  8369737,
+                  8493082
+                ],
+                [
+                  8325347,
+                  8151457,
+                  8331901,
+                  8158161
+                ],
+                [
+                  8290746,
+                  8122884,
+                  8296950,
+                  8122288
+                ],
+                [
+                  8060681,
+                  7932580,
+                  8066614,
+                  7939495
+                ],
+                [
+                  8093200,
+                  7922575,
+                  8099304,
+                  7919986
+                ]
+              ],
+              "wall_ns": 3170373897,
+              "violations": [
+                {
+                  "rule": "min_speedup",
+                  "required": 1.05,
+                  "observed": 1.0206653203468128
+                }
+              ]
+            },
+            "c9ec891c535c": {
+              "plan": {
+                "members": [
+                  "qrcode.util:_lost_point_level1",
+                  "qrcode.util:_lost_point_level3"
+                ],
+                "transfer": "pack",
+                "state": "none",
+                "batch": 0
+              },
+              "status": "compatible",
+              "pairs": [
+                [
+                  8126904,
+                  7456414,
+                  8132863,
+                  7463946
+                ],
+                [
+                  8458677,
+                  7621555,
+                  8464608,
+                  7629242
+                ],
+                [
+                  8540770,
+                  7456826,
+                  8547593,
+                  7463976
+                ],
+                [
+                  8636626,
+                  7266620,
+                  8643917,
+                  7273120
+                ],
+                [
+                  12656267,
+                  7636156,
+                  12662342,
+                  7643053
+                ]
+              ],
+              "wall_ns": 3198868490,
+              "violations": []
+            },
+            "62e721b5cc63": {
+              "plan": {
+                "members": [
+                  "qrcode.util:_lost_point_level4"
+                ],
+                "transfer": "pack",
+                "state": "none",
+                "batch": 0
+              },
+              "status": "compatible",
+              "pairs": [
+                [
+                  8672108,
+                  10258812,
+                  8678017,
+                  10266577
+                ],
+                [
+                  8804086,
+                  9653089,
+                  8810285,
+                  9659840
+                ],
+                [
+                  8547982,
+                  9327937,
+                  8554103,
+                  9334546
+                ],
+                [
+                  8690140,
+                  9617354,
+                  8674223,
+                  9624338
+                ],
+                [
+                  8497635,
+                  9573137,
+                  8503656,
+                  9581275
+                ]
+              ],
+              "wall_ns": 3296395284,
+              "violations": [
+                {
+                  "rule": "min_speedup",
+                  "required": 1.05,
+                  "observed": 0.9012799633595578
+                }
+              ]
+            }
+          }
+        },
+        {
+          "plan": "86bc41a7037c",
+          "status": "compatible",
+          "deploy": true,
+          "fresh": {
+            "summary": {
+              "original_ns": 12276719,
+              "candidate_ns": 8294715,
+              "speedup": 1.4866223854586926,
+              "cpu_speedup": 1.486107052931007,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "request_ids": [
+              "empty",
+              "long",
+              "mixed",
+              "binary-text"
+            ],
+            "request_ns": {
+              "original": [
+                [
+                  1216781,
+                  7743105,
+                  2300823,
+                  1028097
+                ],
+                [
+                  1215519,
+                  7764697,
+                  2312821,
+                  1038072
+                ],
+                [
+                  1208339,
+                  7741122,
+                  2306662,
+                  1020596
+                ],
+                [
+                  1187598,
+                  7651356,
+                  2262416,
+                  1052545
+                ],
+                [
+                  1191834,
+                  7698657,
+                  2255074,
+                  1012584
+                ]
+              ],
+              "candidate": [
+                [
+                  887626,
+                  5263843,
+                  1520469,
+                  678261
+                ],
+                [
+                  898432,
+                  5253838,
+                  1473478,
+                  668967
+                ],
+                [
+                  882609,
+                  5227348,
+                  1464334,
+                  660735
+                ],
+                [
+                  862328,
+                  5144534,
+                  1439586,
+                  651380
+                ],
+                [
+                  901197,
+                  5480399,
+                  1540859,
+                  693885
+                ]
+              ]
+            },
+            "pairs": [
+              {
+                "original_ns": 12288806,
+                "candidate_ns": 8350199,
+                "original_cpu_ns": 12295394,
+                "candidate_cpu_ns": 8357689
+              },
+              {
+                "original_ns": 12331109,
+                "candidate_ns": 8294715,
+                "original_cpu_ns": 12338918,
+                "candidate_cpu_ns": 8302846
+              },
+              {
+                "original_ns": 12276719,
+                "candidate_ns": 8235026,
+                "original_cpu_ns": 12284026,
+                "candidate_cpu_ns": 8242659
+              },
+              {
+                "original_ns": 12153915,
+                "candidate_ns": 8097828,
+                "original_cpu_ns": 12160352,
+                "candidate_cpu_ns": 8068768
+              },
+              {
+                "original_ns": 12158149,
+                "candidate_ns": 8616340,
+                "original_cpu_ns": 12164248,
+                "candidate_cpu_ns": 8623536
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 325.8199523830431,
+                "peak_rss_bytes": 33775616,
+                "median_worker_ns": 85748687,
+                "median_load_ns": 12367645,
+                "median_attach_ns": 561
+              },
+              "candidate": {
+                "calls_per_second": 482.23477238217345,
+                "peak_rss_bytes": 33775616,
+                "median_worker_ns": 91001152,
+                "median_load_ns": 12182497,
+                "median_attach_ns": 7858038
+              }
+            },
+            "regressions": [],
+            "rollback": {
+              "same": true,
+              "active": true,
+              "live_state": null
+            },
+            "abi": {
+              "qrcode.util:lost_point": 32
+            },
+            "routes": {
+              "crossings": 32,
+              "native:qrcode.util:lost_point": 32,
+              "copied_bytes": 72768,
+              "marshal_ns": 40862889,
+              "ffi_and_rust_ns": 412350,
+              "success:qrcode.util:lost_point": 32
+            },
+            "retained_requests": [],
+            "violations": [],
+            "remaining": {
+              "qrcode.main:QRCode.best_mask_pattern": 4,
+              "qrcode.main:QRCode.map_data": 36,
+              "qrcode.util:mask_func.<locals>.<lambda>": 29871,
+              "qrcode.base:Polynomial.__mod__": 264,
+              "qrcode.util:BitBuffer.put_bit": 5480,
+              "qrcode.util:BitBuffer.put": 687,
+              "qrcode.base:glog": 6204,
+              "qrcode.base:gexp": 5692
+            },
+            "wall_ns": 4296311689,
+            "frame_count": 51,
+            "trace": {
+              "names": [
+                "qrcode.util:lost_point"
+              ],
+              "logical": [
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ]
+              ],
+              "units": [
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ]
+              ],
+              "items": [],
+              "native": [
+                [
+                  8
+                ],
+                [
+                  16
+                ],
+                [
+                  24
+                ],
+                [
+                  32
+                ],
+                [
+                  32
+                ],
+                [
+                  32
+                ],
+                [
+                  32
+                ],
+                [
+                  32
+                ],
+                [
+                  40
+                ],
+                [
+                  48
+                ],
+                [
+                  56
+                ],
+                [
+                  64
+                ]
+              ],
+              "python": [
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ]
+              ],
+              "profiled_python": [
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ]
+              ],
+              "active_native": [
+                [
+                  [
+                    8
+                  ],
+                  [
+                    16
+                  ],
+                  [
+                    24
+                  ],
+                  [
+                    32
+                  ]
+                ],
+                [
+                  [
+                    8
+                  ],
+                  [
+                    16
+                  ],
+                  [
+                    24
+                  ],
+                  [
+                    32
+                  ]
+                ],
+                [
+                  [
+                    8
+                  ],
+                  [
+                    16
+                  ],
+                  [
+                    24
+                  ],
+                  [
+                    32
+                  ]
+                ],
+                [
+                  [
+                    8
+                  ],
+                  [
+                    16
+                  ],
+                  [
+                    24
+                  ],
+                  [
+                    32
+                  ]
+                ],
+                [
+                  [
+                    8
+                  ],
+                  [
+                    16
+                  ],
+                  [
+                    24
+                  ],
+                  [
+                    32
+                  ]
+                ],
+                [
+                  [
+                    8
+                  ],
+                  [
+                    16
+                  ],
+                  [
+                    24
+                  ],
+                  [
+                    32
+                  ]
+                ],
+                [
+                  [
+                    8
+                  ],
+                  [
+                    16
+                  ],
+                  [
+                    24
+                  ],
+                  [
+                    32
+                  ]
+                ]
+              ],
+              "successful": [
+                [
+                  8
+                ],
+                [
+                  16
+                ],
+                [
+                  24
+                ],
+                [
+                  32
+                ]
+              ],
+              "observations_match": true,
+              "receiver_classes": [],
+              "original_receivers": [],
+              "tested_receivers": [],
+              "phases": [
+                "rollback",
+                "enable",
+                "rollback"
+              ]
+            }
+          }
+        },
+        {
+          "plan": "ae19d3969994",
+          "status": "compatible",
+          "deploy": true,
+          "fresh": {
+            "summary": {
+              "original_ns": 11943974,
+              "candidate_ns": 11099903,
+              "speedup": 1.0635205832902237,
+              "cpu_speedup": 1.063416716387003,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "request_ids": [
+              "empty",
+              "long",
+              "mixed",
+              "binary-text"
+            ],
+            "request_ns": {
+              "original": [
+                [
+                  1181618,
+                  7529140,
+                  2263065,
+                  995278
+                ],
+                [
+                  1149800,
+                  7279214,
+                  2190607,
+                  969318
+                ],
+                [
+                  1164873,
+                  7561729,
+                  2227322,
+                  990050
+                ],
+                [
+                  1194958,
+                  7593978,
+                  2244777,
+                  998403
+                ],
+                [
+                  1149110,
+                  7340205,
+                  2167572,
+                  1032433
+                ]
+              ],
+              "candidate": [
+                [
+                  1195549,
+                  7111431,
+                  2007652,
+                  939594
+                ],
+                [
+                  1144973,
+                  6955807,
+                  1949333,
+                  922448
+                ],
+                [
+                  1148177,
+                  7019683,
+                  1986079,
+                  945964
+                ],
+                [
+                  1190632,
+                  7216659,
+                  2029144,
+                  946805
+                ],
+                [
+                  1115688,
+                  6875086,
+                  1949353,
+                  908417
+                ]
+              ]
+            },
+            "pairs": [
+              {
+                "original_ns": 11969101,
+                "candidate_ns": 11254226,
+                "original_cpu_ns": 11975477,
+                "candidate_cpu_ns": 11261321
+              },
+              {
+                "original_ns": 11588939,
+                "candidate_ns": 10972561,
+                "original_cpu_ns": 11595619,
+                "candidate_cpu_ns": 10979309
+              },
+              {
+                "original_ns": 11943974,
+                "candidate_ns": 11099903,
+                "original_cpu_ns": 11950319,
+                "candidate_cpu_ns": 11106339
+              },
+              {
+                "original_ns": 12032116,
+                "candidate_ns": 11383240,
+                "original_cpu_ns": 12039152,
+                "candidate_cpu_ns": 11390464
+              },
+              {
+                "original_ns": 11689320,
+                "candidate_ns": 10848544,
+                "original_cpu_ns": 11695960,
+                "candidate_cpu_ns": 10854945
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 334.8969111955535,
+                "peak_rss_bytes": 33775616,
+                "median_worker_ns": 83317055,
+                "median_load_ns": 11800287,
+                "median_attach_ns": 470
+              },
+              "candidate": {
+                "calls_per_second": 360.36350948292073,
+                "peak_rss_bytes": 33775616,
+                "median_worker_ns": 92175435,
+                "median_load_ns": 11793366,
+                "median_attach_ns": 7514758
+              }
+            },
+            "regressions": [],
+            "rollback": {
+              "same": true,
+              "active": true,
+              "live_state": null
+            },
+            "abi": {
+              "qrcode.util:_lost_point_level1": 32
+            },
+            "routes": {
+              "crossings": 32,
+              "native:qrcode.util:_lost_point_level1": 32,
+              "copied_bytes": 72768,
+              "marshal_ns": 40538389,
+              "ffi_and_rust_ns": 189448,
+              "success:qrcode.util:_lost_point_level1": 32
+            },
+            "retained_requests": [],
+            "violations": [],
+            "remaining": {
+              "qrcode.util:lost_point": 32,
+              "qrcode.main:QRCode.map_data": 36,
+              "qrcode.util:mask_func.<locals>.<lambda>": 29871,
+              "qrcode.base:Polynomial.__mod__": 264,
+              "qrcode.util:BitBuffer.put_bit": 5480,
+              "qrcode.util:_lost_point_level3": 32,
+              "qrcode.util:BitBuffer.put": 687,
+              "qrcode.base:glog": 6204
+            },
+            "wall_ns": 4270659502,
+            "frame_count": 55,
+            "trace": {
+              "names": [
+                "qrcode.util:_lost_point_level1"
+              ],
+              "logical": [
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ]
+              ],
+              "units": [
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ]
+              ],
+              "items": [],
+              "native": [
+                [
+                  8
+                ],
+                [
+                  16
+                ],
+                [
+                  24
+                ],
+                [
+                  32
+                ],
+                [
+                  32
+                ],
+                [
+                  32
+                ],
+                [
+                  32
+                ],
+                [
+                  32
+                ],
+                [
+                  40
+                ],
+                [
+                  48
+                ],
+                [
+                  56
+                ],
+                [
+                  64
+                ]
+              ],
+              "python": [
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  8
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ]
+              ],
+              "profiled_python": [
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ]
+              ],
+              "active_native": [
+                [
+                  [
+                    8
+                  ],
+                  [
+                    16
+                  ],
+                  [
+                    24
+                  ],
+                  [
+                    32
+                  ]
+                ],
+                [
+                  [
+                    8
+                  ],
+                  [
+                    16
+                  ],
+                  [
+                    24
+                  ],
+                  [
+                    32
+                  ]
+                ],
+                [
+                  [
+                    8
+                  ],
+                  [
+                    16
+                  ],
+                  [
+                    24
+                  ],
+                  [
+                    32
+                  ]
+                ],
+                [
+                  [
+                    8
+                  ],
+                  [
+                    16
+                  ],
+                  [
+                    24
+                  ],
+                  [
+                    32
+                  ]
+                ],
+                [
+                  [
+                    8
+                  ],
+                  [
+                    16
+                  ],
+                  [
+                    24
+                  ],
+                  [
+                    32
+                  ]
+                ],
+                [
+                  [
+                    8
+                  ],
+                  [
+                    16
+                  ],
+                  [
+                    24
+                  ],
+                  [
+                    32
+                  ]
+                ],
+                [
+                  [
+                    8
+                  ],
+                  [
+                    16
+                  ],
+                  [
+                    24
+                  ],
+                  [
+                    32
+                  ]
+                ]
+              ],
+              "successful": [
+                [
+                  8
+                ],
+                [
+                  16
+                ],
+                [
+                  24
+                ],
+                [
+                  32
+                ]
+              ],
+              "observations_match": true,
+              "receiver_classes": [],
+              "original_receivers": [],
+              "tested_receivers": [],
+              "phases": [
+                "rollback",
+                "enable",
+                "rollback"
+              ]
+            }
+          }
+        },
+        {
+          "plan": "c9ec891c535c",
+          "status": "compatible",
+          "deploy": false,
+          "fresh": {
+            "summary": {
+              "original_ns": 12163239,
+              "candidate_ns": 10515629,
+              "speedup": 1.1394303659819114,
+              "cpu_speedup": 1.139280222458345,
+              "paired_wins": 3,
+              "trials": 5,
+              "useful": false
+            },
+            "request_ids": [
+              "empty",
+              "long",
+              "mixed",
+              "binary-text"
+            ],
+            "request_ns": {
+              "original": [
+                [
+                  1209631,
+                  7816637,
+                  2302826,
+                  1031813
+                ],
+                [
+                  1199686,
+                  8009247,
+                  2673084,
+                  1034988
+                ],
+                [
+                  1204933,
+                  7566831,
+                  2252080,
+                  1000536
+                ],
+                [
+                  1207618,
+                  7640521,
+                  2298250,
+                  1016850
+                ],
+                [
+                  1181568,
+                  7564027,
+                  2240874,
+                  995358
+                ]
+              ],
+              "candidate": [
+                [
+                  1156381,
+                  8109287,
+                  3216392,
+                  946945
+                ],
+                [
+                  1135229,
+                  6434226,
+                  1907031,
+                  925913
+                ],
+                [
+                  2160613,
+                  9939683,
+                  1911979,
+                  919875
+                ],
+                [
+                  1115800,
+                  6369629,
+                  1857706,
+                  905683
+                ],
+                [
+                  1147477,
+                  6523310,
+                  1909634,
+                  935208
+                ]
+              ]
+            },
+            "pairs": [
+              {
+                "original_ns": 12360907,
+                "candidate_ns": 13429005,
+                "original_cpu_ns": 12367140,
+                "candidate_cpu_ns": 13436206
+              },
+              {
+                "original_ns": 12917005,
+                "candidate_ns": 10402399,
+                "original_cpu_ns": 12923851,
+                "candidate_cpu_ns": 10410012
+              },
+              {
+                "original_ns": 12024380,
+                "candidate_ns": 14932150,
+                "original_cpu_ns": 12030569,
+                "candidate_cpu_ns": 14939719
+              },
+              {
+                "original_ns": 12163239,
+                "candidate_ns": 10248818,
+                "original_cpu_ns": 12169315,
+                "candidate_cpu_ns": 10257693
+              },
+              {
+                "original_ns": 11981827,
+                "candidate_ns": 10515629,
+                "original_cpu_ns": 11988394,
+                "candidate_cpu_ns": 10522779
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 328.85977164470745,
+                "peak_rss_bytes": 33775616,
+                "median_worker_ns": 84967509,
+                "median_load_ns": 11947927,
+                "median_attach_ns": 601
+              },
+              "candidate": {
+                "calls_per_second": 380.38618517256555,
+                "peak_rss_bytes": 33775616,
+                "median_worker_ns": 98401002,
+                "median_load_ns": 12096550,
+                "median_attach_ns": 7933182
+              }
+            },
+            "regressions": [],
+            "rollback": {
+              "same": true,
+              "active": true,
+              "live_state": null
+            },
+            "abi": {
+              "qrcode.util:_lost_point_level1": 32,
+              "qrcode.util:_lost_point_level3": 32
+            },
+            "routes": {
+              "crossings": 64,
+              "native:qrcode.util:_lost_point_level1": 32,
+              "copied_bytes": 145536,
+              "marshal_ns": 76616219,
+              "ffi_and_rust_ns": 240294,
+              "success:qrcode.util:_lost_point_level1": 32,
+              "native:qrcode.util:_lost_point_level3": 32,
+              "success:qrcode.util:_lost_point_level3": 32
+            },
+            "retained_requests": [],
+            "violations": [],
+            "remaining": {
+              "qrcode.util:lost_point": 32,
+              "qrcode.main:QRCode.map_data": 36,
+              "qrcode.util:mask_func.<locals>.<lambda>": 29871,
+              "qrcode.base:Polynomial.__mod__": 264,
+              "qrcode.util:BitBuffer.put_bit": 5480,
+              "qrcode.util:BitBuffer.put": 687,
+              "qrcode.base:glog": 6204,
+              "qrcode.base:gexp": 5692
+            },
+            "wall_ns": 4363474877,
+            "frame_count": 54,
+            "trace": {
+              "names": [
+                "qrcode.util:_lost_point_level1",
+                "qrcode.util:_lost_point_level3"
+              ],
+              "logical": [
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ]
+              ],
+              "units": [
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ]
+              ],
+              "items": [],
+              "native": [
+                [
+                  8,
+                  8
+                ],
+                [
+                  16,
+                  16
+                ],
+                [
+                  24,
+                  24
+                ],
+                [
+                  32,
+                  32
+                ],
+                [
+                  32,
+                  32
+                ],
+                [
+                  32,
+                  32
+                ],
+                [
+                  32,
+                  32
+                ],
+                [
+                  32,
+                  32
+                ],
+                [
+                  40,
+                  40
+                ],
+                [
+                  48,
+                  48
+                ],
+                [
+                  56,
+                  56
+                ],
+                [
+                  64,
+                  64
+                ]
+              ],
+              "python": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "profiled_python": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "active_native": [
+                [
+                  [
+                    8,
+                    8
+                  ],
+                  [
+                    16,
+                    16
+                  ],
+                  [
+                    24,
+                    24
+                  ],
+                  [
+                    32,
+                    32
+                  ]
+                ],
+                [
+                  [
+                    8,
+                    8
+                  ],
+                  [
+                    16,
+                    16
+                  ],
+                  [
+                    24,
+                    24
+                  ],
+                  [
+                    32,
+                    32
+                  ]
+                ],
+                [
+                  [
+                    8,
+                    8
+                  ],
+                  [
+                    16,
+                    16
+                  ],
+                  [
+                    24,
+                    24
+                  ],
+                  [
+                    32,
+                    32
+                  ]
+                ],
+                [
+                  [
+                    8,
+                    8
+                  ],
+                  [
+                    16,
+                    16
+                  ],
+                  [
+                    24,
+                    24
+                  ],
+                  [
+                    32,
+                    32
+                  ]
+                ],
+                [
+                  [
+                    8,
+                    8
+                  ],
+                  [
+                    16,
+                    16
+                  ],
+                  [
+                    24,
+                    24
+                  ],
+                  [
+                    32,
+                    32
+                  ]
+                ],
+                [
+                  [
+                    8,
+                    8
+                  ],
+                  [
+                    16,
+                    16
+                  ],
+                  [
+                    24,
+                    24
+                  ],
+                  [
+                    32,
+                    32
+                  ]
+                ],
+                [
+                  [
+                    8,
+                    8
+                  ],
+                  [
+                    16,
+                    16
+                  ],
+                  [
+                    24,
+                    24
+                  ],
+                  [
+                    32,
+                    32
+                  ]
+                ]
+              ],
+              "successful": [
+                [
+                  8,
+                  8
+                ],
+                [
+                  16,
+                  16
+                ],
+                [
+                  24,
+                  24
+                ],
+                [
+                  32,
+                  32
+                ]
+              ],
+              "observations_match": true,
+              "receiver_classes": [],
+              "original_receivers": [],
+              "tested_receivers": [],
+              "phases": [
+                "rollback",
+                "enable",
+                "rollback"
+              ]
+            }
+          }
+        },
+        {
+          "alternative": "inapplicable",
+          "fresh": {
+            "summary": null,
+            "request_ids": [],
+            "request_ns": {
+              "original": [],
+              "candidate": []
+            },
+            "pairs": [],
+            "metrics": {},
+            "regressions": [],
+            "rollback": null,
+            "abi": {},
+            "routes": null,
+            "retained_requests": null,
+            "violations": null,
+            "remaining": {},
+            "wall_ns": null
+          }
+        },
+        {
+          "joint": "86bc41a7037c",
+          "fixed": "86bc41a7037c",
+          "hottest": null,
+          "outermost": "86bc41a7037c",
+          "ranked-self": "ae19d3969994",
+          "ranked-outer": "86bc41a7037c",
+          "split": "c9ec891c535c",
+          "no-batch": "86bc41a7037c",
+          "no-threshold": "86bc41a7037c",
+          "copy": "86bc41a7037c",
+          "host": "86bc41a7037c"
+        },
+        {
+          "joint": {
+            "ids": [
+              "86bc41a7037c",
+              "7c038d06b17e",
+              "fadd95897e0c",
+              "c9ec891c535c"
+            ],
+            "charge_ns": 15513779080
+          },
+          "fixed": {
+            "ids": [
+              "86bc41a7037c",
+              "7c038d06b17e",
+              "fadd95897e0c",
+              "c9ec891c535c"
+            ],
+            "charge_ns": 15513779080
+          },
+          "hottest": {
+            "ids": [
+              "ca47382a9c60"
+            ],
+            "charge_ns": 5652358930
+          },
+          "outermost": {
+            "ids": [
+              "86bc41a7037c"
+            ],
+            "charge_ns": 5704906200
+          },
+          "ranked-self": {
+            "ids": [
+              "ca47382a9c60",
+              "6ceefb93e0f6",
+              "ae19d3969994",
+              "62e721b5cc63"
+            ],
+            "charge_ns": 15268445497
+          },
+          "ranked-outer": {
+            "ids": [
+              "86bc41a7037c",
+              "ae19d3969994",
+              "ca47382a9c60",
+              "6ceefb93e0f6"
+            ],
+            "charge_ns": 15059961659
+          },
+          "split": {
+            "ids": [
+              "7c038d06b17e",
+              "fadd95897e0c",
+              "c9ec891c535c",
+              "ca47382a9c60"
+            ],
+            "charge_ns": 15461231810
+          },
+          "no-batch": {
+            "ids": [
+              "86bc41a7037c",
+              "7c038d06b17e",
+              "fadd95897e0c",
+              "c9ec891c535c"
+            ],
+            "charge_ns": 15513779080
+          },
+          "no-threshold": {
+            "ids": [
+              "86bc41a7037c",
+              "7c038d06b17e",
+              "fadd95897e0c",
+              "c9ec891c535c"
+            ],
+            "charge_ns": 15513779080
+          },
+          "copy": {
+            "ids": [
+              "86bc41a7037c",
+              "7c038d06b17e",
+              "fadd95897e0c",
+              "c9ec891c535c"
+            ],
+            "charge_ns": 15513779080
+          },
+          "host": {
+            "ids": [
+              "86bc41a7037c",
+              "7c038d06b17e",
+              "fadd95897e0c",
+              "c9ec891c535c"
+            ],
+            "charge_ns": 15513779080
+          }
+        },
+        {
+          "plans": {
+            "86bc41a7037c": {
+              "members": [
+                "qrcode.util:lost_point"
+              ],
+              "transfer": "pack",
+              "state": "none",
+              "batch": 0
+            },
+            "ae19d3969994": {
+              "members": [
+                "qrcode.util:_lost_point_level1"
+              ],
+              "transfer": "pack",
+              "state": "none",
+              "batch": 0
+            },
+            "c9ec891c535c": {
+              "members": [
+                "qrcode.util:_lost_point_level1",
+                "qrcode.util:_lost_point_level3"
+              ],
+              "transfer": "pack",
+              "state": "none",
+              "batch": 0
+            }
+          },
+          "elapsed_ns": 50977727265,
+          "compile_ns": 131498384,
+          "environment": {
+            "python": "3.12.16",
+            "system": "Linux",
+            "machine": "x86_64",
+            "cores": 4,
+            "dependencies": {
+              "numpy": "2.3.5",
+              "scipy": "1.16.3",
+              "Pillow": "12.0.0"
+            },
+            "method": "ac89bf26ff5601d98a58de71141adb61e6f3ae750ca7b2e46ca67f8753975962",
+            "commit": "240135dcec9915bbe16516a580c5bf230fb502f1"
+          }
+        }
+      ]
+    }
+  }
+}

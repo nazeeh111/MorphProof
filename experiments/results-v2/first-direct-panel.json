@@ -1,0 +1,108 @@
+{
+  "conclusion": "failure",
+  "createdAt": "2026-12-15T06:19:31Z",
+  "headSha": "240135dcec9915bbe16516a580c5bf230fb502f1",
+  "jobs": [
+    {
+      "completedAt": "2026-12-15T06:20:24Z",
+      "conclusion": "success",
+      "failed_steps": [],
+      "name": "portability",
+      "startedAt": "2026-12-15T06:19:34Z"
+    },
+    {
+      "completedAt": "2026-12-15T06:20:20Z",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Run python experiments/panel.py telemetry runs/panel --budget 4"
+      ],
+      "name": "regions (telemetry)",
+      "startedAt": "2026-12-15T06:19:34Z"
+    },
+    {
+      "completedAt": "2026-12-15T06:19:58Z",
+      "conclusion": "success",
+      "failed_steps": [],
+      "name": "translator",
+      "startedAt": "2026-12-15T06:19:34Z"
+    },
+    {
+      "completedAt": "2026-12-15T06:21:08Z",
+      "conclusion": "success",
+      "failed_steps": [],
+      "name": "prior-tools",
+      "startedAt": "2026-12-15T06:20:24Z"
+    },
+    {
+      "completedAt": "2026-12-15T06:20:20Z",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Run python experiments/panel.py subarray runs/panel --budget 4"
+      ],
+      "name": "regions (subarray)",
+      "startedAt": "2026-12-15T06:19:42Z"
+    },
+    {
+      "completedAt": "2026-12-15T06:21:17Z",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Run python experiments/panel.py mixed runs/panel --budget 4"
+      ],
+      "name": "regions (mixed)",
+      "startedAt": "2026-12-15T06:20:16Z"
+    },
+    {
+      "completedAt": "2026-12-15T06:21:21Z",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Run python experiments/panel.py stream runs/panel --budget 4"
+      ],
+      "name": "regions (stream)",
+      "startedAt": "2026-12-15T06:20:26Z"
+    },
+    {
+      "completedAt": "2026-12-15T06:20:49Z",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Run python experiments/panel.py array runs/panel --budget 4"
+      ],
+      "name": "regions (array)",
+      "startedAt": "2026-12-15T06:20:01Z"
+    },
+    {
+      "completedAt": "2026-12-15T06:21:26Z",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Run python experiments/panel.py png runs/panel --budget 4"
+      ],
+      "name": "regions (png)",
+      "startedAt": "2026-12-15T06:20:30Z"
+    },
+    {
+      "completedAt": "2026-12-15T06:21:41Z",
+      "conclusion": "success",
+      "failed_steps": [],
+      "name": "regions (qr)",
+      "startedAt": "2026-12-15T06:20:30Z"
+    }
+  ],
+  "status": "completed",
+  "updatedAt": "2026-12-15T06:21:42Z",
+  "url": "https://github.com/nazeeh111/MorphProof/actions/runs/49478272111",
+  "reproduction": {
+    "file": "experiments/panel.py",
+    "function": "alternative",
+    "message": "TypeError: list indices must be integers or slices, not str",
+    "location": "line 104",
+    "affected": [
+      "array",
+      "png",
+      "subarray",
+      "telemetry",
+      "stream",
+      "mixed"
+    ],
+    "test": "tests/test_panel_alternatives.py",
+    "observation": "All four alternative paths raised before their first measurement. The original call sites used the same indexing expression."
+  }
+}

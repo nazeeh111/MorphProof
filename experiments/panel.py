@@ -100,8 +100,7 @@ def alternative(app, m, files, rows, survey):
     path = BASE / "experiments" / "alternatives" / f"{app}.py"
     if not path.is_file():
         return {"status": "inapplicable"}
-    dependencies = PRELOAD[app]
-    alt_manifest = dict(m, dependencies=dependencies[app])
+    alt_manifest = dict(m, dependencies=PRELOAD[app])
     alt = dict(files)
     alt[m["entry"].split(":")[0] + ".py"] = path.read_bytes()
     ledger = []
@@ -238,6 +237,21 @@ def panel(app, root, destination, budget):
     save(destination / "fresh.json", final)
     tester = Challenge(m, files, rows, final, folder, targets)
     fresh = {}
+
+    # A library failure must not erase already completed native trials.
+    def checkpoint(other, status):
+        save(
+            destination / "evaluation.json",
+            dict(
+                status=status,
+                challenge_sha256=digest(canonical(rows)),
+                fresh=fresh,
+                alternative=other,
+                total_physical_ns=perf_counter_ns() - start,
+            ),
+        )
+
+    checkpoint({"status": "pending"}, "evaluating")
     for pid in sorted(set(selections.values()) - {None}):
         plan = result["trials"][pid]["plan"]
         outcome = tester.test(plan, shrink=False)
@@ -248,8 +262,10 @@ def panel(app, root, destination, budget):
             and outcome["summary"]["useful"]
             and not outcome.get("violations")
         )
+        checkpoint({"status": "pending"}, "evaluating")
     library = "telemetry" if app in ("stream", "mixed") else app
     other = alternative(library, m, files, rows, final)
+    checkpoint(other, "comparing")
     winner = selections["joint"]
     if winner and fresh[winner]["deploy"] and other["status"] == "compatible":
         # Additional pairs on the same fresh public calls. Never feed them
@@ -260,15 +276,7 @@ def panel(app, root, destination, budget):
             (BASE / "experiments" / "alternatives" / f"{library}.py").read_bytes(),
             PRELOAD[library],
         )
-    save(
-        destination / "evaluation.json",
-        dict(
-            challenge_sha256=digest(canonical(rows)),
-            fresh=fresh,
-            alternative=other,
-            total_physical_ns=perf_counter_ns() - start,
-        ),
-    )
+    checkpoint(other, "complete")
     return selections
 
 
