@@ -18,6 +18,12 @@ against Pillow, optimized NumPy or SciPy in the same timing pairs. That
 separate run also recorded the actual Python and Rust paths for every
 request and the costs of 81 development trials.
 
+A separate [prospective test on four scientific images](scientific.md)
+found a 13.15× PyPNG entry speedup, 2.89× ratio of full worker medians,
+and a 1.30× advantage for Pillow over the selected plan. The earlier
+[ten palette images](external-darwin/README.md) made zero native calls.
+Both are input studies on the same known application.
+
 ## Reproduce and check
 
 From the repository root, run `python -I experiments/check_results.py`.

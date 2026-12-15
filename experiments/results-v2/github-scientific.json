@@ -1,0 +1,1677 @@
+{
+  "commit": "e42691be6a745975e04b25cd86671993999b77a6",
+  "workflow_run": "https://github.com/nazeeh111/MorphProof/actions/runs/49486715795",
+  "checks": {
+    "photographic": {
+      "url": "https://github.com/nazeeh111/MorphProof/actions/runs/49486715795/job/152343120089",
+      "conclusion": "success",
+      "notices": [
+        {
+          "finish": {
+            "delivery": {
+              "offline": {
+                "status": "compatible",
+                "cases": 4,
+                "abi": {
+                  "png:undo_filter_sub": 83,
+                  "png:undo_filter_up": 99,
+                  "png:undo_filter_average": 616,
+                  "png:undo_filter_paeth": 929
+                },
+                "rollback": "compatible",
+                "sequence_calls": 12
+              },
+              "live": {
+                "entry": "decode:read",
+                "status": "compatible",
+                "crossings": [
+                  1727,
+                  1727,
+                  3454
+                ],
+                "rollback": "compatible",
+                "images": 4,
+                "pixel_sha256": [
+                  "a8c429c18afa7b0fd5673e598d73a21225d94c864a71bbb3885126fdecb41071",
+                  "5cb24482a53416f99052258be2b1ee38cd31c559a70c8a8b321cba231b332e21",
+                  "0ce2b51640b9c95f19617f03eabf40c3f0368589cc1ee1190b70966165ac184f",
+                  "e080cc03805f1fa70516c3cb84883d4633bda2a1b51841da7c22f3d14c072451"
+                ]
+              }
+            },
+            "evaluation_ns": 40440558132
+          }
+        },
+        {
+          "direct": {
+            "summary": {
+              "original_ns": 25137662,
+              "candidate_ns": 19483505,
+              "speedup": 1.2994658361716422,
+              "cpu_speedup": 1.2993487162286363,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "request_ids": [
+              "astronaut",
+              "camera",
+              "coffee",
+              "coins"
+            ],
+            "request_ns": {
+              "original": [
+                [
+                  6841567,
+                  5851397,
+                  9447692,
+                  3277317
+                ],
+                [
+                  7011430,
+                  5500254,
+                  9402918,
+                  3223060
+                ],
+                [
+                  6856483,
+                  5614841,
+                  9122313,
+                  3336285
+                ],
+                [
+                  6453098,
+                  5861112,
+                  9444648,
+                  3280218
+                ],
+                [
+                  6700582,
+                  5978905,
+                  9463853,
+                  3247587
+                ]
+              ],
+              "candidate": [
+                [
+                  7300247,
+                  2995254,
+                  7427819,
+                  1653593
+                ],
+                [
+                  7497201,
+                  2751151,
+                  7564364,
+                  1670789
+                ],
+                [
+                  7361011,
+                  2999678,
+                  7610064,
+                  1680830
+                ],
+                [
+                  7321650,
+                  2824007,
+                  7423413,
+                  1674675
+                ],
+                [
+                  7367215,
+                  3007731,
+                  7514992,
+                  1649573
+                ]
+              ]
+            },
+            "pairs": [
+              {
+                "original_ns": 25417973,
+                "original_cpu_ns": 25429270,
+                "candidate_ns": 19376913,
+                "candidate_cpu_ns": 19387817
+              },
+              {
+                "candidate_ns": 19483505,
+                "candidate_cpu_ns": 19488002,
+                "original_ns": 25137662,
+                "original_cpu_ns": 25150341
+              },
+              {
+                "original_ns": 24929922,
+                "original_cpu_ns": 24943449,
+                "candidate_ns": 19651583,
+                "candidate_cpu_ns": 19664035
+              },
+              {
+                "candidate_ns": 19243745,
+                "candidate_cpu_ns": 19261256,
+                "original_ns": 25039076,
+                "original_cpu_ns": 25052746
+              },
+              {
+                "original_ns": 25390927,
+                "original_cpu_ns": 25404666,
+                "candidate_ns": 19539511,
+                "candidate_cpu_ns": 19551846
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 159.12378804361362,
+                "peak_rss_bytes": 50434048,
+                "median_worker_ns": 157327876,
+                "median_load_ns": 9797331,
+                "median_attach_ns": 10105848
+              },
+              "candidate": {
+                "calls_per_second": 205.30186945316052,
+                "peak_rss_bytes": 50434048,
+                "median_worker_ns": 146651107,
+                "median_load_ns": 588335,
+                "median_attach_ns": 1473
+              }
+            },
+            "regressions": [
+              "astronaut"
+            ],
+            "rollback": null,
+            "abi": {
+              "png:undo_filter_sub": 83,
+              "png:undo_filter_up": 99,
+              "png:undo_filter_average": 616,
+              "png:undo_filter_paeth": 929
+            },
+            "routes": null,
+            "retained_requests": null,
+            "violations": [],
+            "remaining": {},
+            "wall_ns": 3303073115,
+            "status": "compatible",
+            "roles": {
+              "original": "selected plan",
+              "candidate": "alternative module"
+            },
+            "advice": "review-alternative",
+            "alternative_sha256": "cde2aea23d25824fac4a8e123c39b917a100d977ab43d194114463f08ff3b643"
+          }
+        },
+        {
+          "pillow": {
+            "summary": {
+              "original_ns": 335710252,
+              "candidate_ns": 19169382,
+              "speedup": 17.381127884039245,
+              "cpu_speedup": 17.371297297333932,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "request_ids": [
+              "astronaut",
+              "camera",
+              "coffee",
+              "coins"
+            ],
+            "request_ns": {
+              "original": [
+                [
+                  158803433,
+                  43432972,
+                  113009573,
+                  21486093
+                ],
+                [
+                  158234634,
+                  42536894,
+                  112398121,
+                  21327755
+                ],
+                [
+                  160105331,
+                  42653849,
+                  112074250,
+                  20876822
+                ],
+                [
+                  159176378,
+                  42118116,
+                  110710596,
+                  21180390
+                ],
+                [
+                  160760721,
+                  42527177,
+                  112086555,
+                  21389286
+                ]
+              ],
+              "candidate": [
+                [
+                  7100417,
+                  3006981,
+                  7185213,
+                  1623289
+                ],
+                [
+                  7104867,
+                  2999118,
+                  7039348,
+                  1674667
+                ],
+                [
+                  7466489,
+                  2865750,
+                  7452621,
+                  1682430
+                ],
+                [
+                  7248600,
+                  2913438,
+                  7476968,
+                  1530376
+                ],
+                [
+                  7291617,
+                  3029213,
+                  7507746,
+                  1667094
+                ]
+              ]
+            },
+            "pairs": [
+              {
+                "original_ns": 336732071,
+                "original_cpu_ns": 336708906,
+                "candidate_ns": 18915900,
+                "candidate_cpu_ns": 18920971
+              },
+              {
+                "candidate_ns": 18818000,
+                "candidate_cpu_ns": 18829746,
+                "original_ns": 334497404,
+                "original_cpu_ns": 334511365
+              },
+              {
+                "original_ns": 335710252,
+                "original_cpu_ns": 335723421,
+                "candidate_ns": 19467290,
+                "candidate_cpu_ns": 19479991
+              },
+              {
+                "candidate_ns": 19169382,
+                "candidate_cpu_ns": 19181023,
+                "original_ns": 333185480,
+                "original_cpu_ns": 333199253
+              },
+              {
+                "original_ns": 336763739,
+                "original_cpu_ns": 336773837,
+                "candidate_ns": 19495670,
+                "candidate_cpu_ns": 19499864
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 11.91503677999086,
+                "peak_rss_bytes": 50434048,
+                "median_worker_ns": 460019873,
+                "median_load_ns": 10015676,
+                "median_attach_ns": 910
+              },
+              "candidate": {
+                "calls_per_second": 208.6660905395907,
+                "peak_rss_bytes": 50434048,
+                "median_worker_ns": 146460231,
+                "median_load_ns": 576202,
+                "median_attach_ns": 1122
+              }
+            },
+            "regressions": [],
+            "rollback": null,
+            "abi": {},
+            "routes": null,
+            "retained_requests": null,
+            "violations": [],
+            "remaining": {},
+            "wall_ns": 10047918500,
+            "status": "compatible",
+            "roles": {
+              "original": "original application",
+              "candidate": "alternative module"
+            },
+            "advice": "review-alternative",
+            "alternative_sha256": "cde2aea23d25824fac4a8e123c39b917a100d977ab43d194114463f08ff3b643"
+          }
+        },
+        {
+          "routing": {
+            "trace": {
+              "names": [
+                "png:undo_filter_average",
+                "png:undo_filter_paeth",
+                "png:undo_filter_sub",
+                "png:undo_filter_up"
+              ],
+              "logical": [
+                [
+                  103,
+                  392,
+                  1,
+                  16
+                ],
+                [
+                  226,
+                  232,
+                  15,
+                  39
+                ],
+                [
+                  287,
+                  87,
+                  26,
+                  0
+                ],
+                [
+                  0,
+                  218,
+                  41,
+                  44
+                ],
+                [
+                  103,
+                  392,
+                  1,
+                  16
+                ],
+                [
+                  226,
+                  232,
+                  15,
+                  39
+                ],
+                [
+                  287,
+                  87,
+                  26,
+                  0
+                ],
+                [
+                  0,
+                  218,
+                  41,
+                  44
+                ],
+                [
+                  103,
+                  392,
+                  1,
+                  16
+                ],
+                [
+                  226,
+                  232,
+                  15,
+                  39
+                ],
+                [
+                  287,
+                  87,
+                  26,
+                  0
+                ],
+                [
+                  0,
+                  218,
+                  41,
+                  44
+                ]
+              ],
+              "units": [
+                [
+                  103,
+                  392,
+                  1,
+                  16
+                ],
+                [
+                  226,
+                  232,
+                  15,
+                  39
+                ],
+                [
+                  287,
+                  87,
+                  26,
+                  0
+                ],
+                [
+                  0,
+                  218,
+                  41,
+                  44
+                ],
+                [
+                  103,
+                  392,
+                  1,
+                  16
+                ],
+                [
+                  226,
+                  232,
+                  15,
+                  39
+                ],
+                [
+                  287,
+                  87,
+                  26,
+                  0
+                ],
+                [
+                  0,
+                  218,
+                  41,
+                  44
+                ],
+                [
+                  103,
+                  392,
+                  1,
+                  16
+                ],
+                [
+                  226,
+                  232,
+                  15,
+                  39
+                ],
+                [
+                  287,
+                  87,
+                  26,
+                  0
+                ],
+                [
+                  0,
+                  218,
+                  41,
+                  44
+                ]
+              ],
+              "items": [],
+              "native": [
+                [
+                  103,
+                  392,
+                  1,
+                  16
+                ],
+                [
+                  329,
+                  624,
+                  16,
+                  55
+                ],
+                [
+                  616,
+                  711,
+                  42,
+                  55
+                ],
+                [
+                  616,
+                  929,
+                  83,
+                  99
+                ],
+                [
+                  616,
+                  929,
+                  83,
+                  99
+                ],
+                [
+                  616,
+                  929,
+                  83,
+                  99
+                ],
+                [
+                  616,
+                  929,
+                  83,
+                  99
+                ],
+                [
+                  616,
+                  929,
+                  83,
+                  99
+                ],
+                [
+                  719,
+                  1321,
+                  84,
+                  115
+                ],
+                [
+                  945,
+                  1553,
+                  99,
+                  154
+                ],
+                [
+                  1232,
+                  1640,
+                  125,
+                  154
+                ],
+                [
+                  1232,
+                  1858,
+                  166,
+                  198
+                ]
+              ],
+              "python": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  103,
+                  392,
+                  1,
+                  16
+                ],
+                [
+                  226,
+                  232,
+                  15,
+                  39
+                ],
+                [
+                  287,
+                  87,
+                  26,
+                  0
+                ],
+                [
+                  0,
+                  218,
+                  41,
+                  44
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "profiled_python": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "active_native": [
+                [
+                  [
+                    103,
+                    392,
+                    1,
+                    16
+                  ],
+                  [
+                    329,
+                    624,
+                    16,
+                    55
+                  ],
+                  [
+                    616,
+                    711,
+                    42,
+                    55
+                  ],
+                  [
+                    616,
+                    929,
+                    83,
+                    99
+                  ]
+                ],
+                [
+                  [
+                    103,
+                    392,
+                    1,
+                    16
+                  ],
+                  [
+                    329,
+                    624,
+                    16,
+                    55
+                  ],
+                  [
+                    616,
+                    711,
+                    42,
+                    55
+                  ],
+                  [
+                    616,
+                    929,
+                    83,
+                    99
+                  ]
+                ],
+                [
+                  [
+                    103,
+                    392,
+                    1,
+                    16
+                  ],
+                  [
+                    329,
+                    624,
+                    16,
+                    55
+                  ],
+                  [
+                    616,
+                    711,
+                    42,
+                    55
+                  ],
+                  [
+                    616,
+                    929,
+                    83,
+                    99
+                  ]
+                ],
+                [
+                  [
+                    103,
+                    392,
+                    1,
+                    16
+                  ],
+                  [
+                    329,
+                    624,
+                    16,
+                    55
+                  ],
+                  [
+                    616,
+                    711,
+                    42,
+                    55
+                  ],
+                  [
+                    616,
+                    929,
+                    83,
+                    99
+                  ]
+                ],
+                [
+                  [
+                    103,
+                    392,
+                    1,
+                    16
+                  ],
+                  [
+                    329,
+                    624,
+                    16,
+                    55
+                  ],
+                  [
+                    616,
+                    711,
+                    42,
+                    55
+                  ],
+                  [
+                    616,
+                    929,
+                    83,
+                    99
+                  ]
+                ],
+                [
+                  [
+                    103,
+                    392,
+                    1,
+                    16
+                  ],
+                  [
+                    329,
+                    624,
+                    16,
+                    55
+                  ],
+                  [
+                    616,
+                    711,
+                    42,
+                    55
+                  ],
+                  [
+                    616,
+                    929,
+                    83,
+                    99
+                  ]
+                ],
+                [
+                  [
+                    103,
+                    392,
+                    1,
+                    16
+                  ],
+                  [
+                    329,
+                    624,
+                    16,
+                    55
+                  ],
+                  [
+                    616,
+                    711,
+                    42,
+                    55
+                  ],
+                  [
+                    616,
+                    929,
+                    83,
+                    99
+                  ]
+                ]
+              ],
+              "successful": [
+                [
+                  103,
+                  392,
+                  1,
+                  16
+                ],
+                [
+                  329,
+                  624,
+                  16,
+                  55
+                ],
+                [
+                  616,
+                  711,
+                  42,
+                  55
+                ],
+                [
+                  616,
+                  929,
+                  83,
+                  99
+                ]
+              ],
+              "observations_match": true,
+              "receiver_classes": [],
+              "original_receivers": [],
+              "tested_receivers": [],
+              "phases": [
+                "rollback",
+                "enable",
+                "rollback"
+              ]
+            },
+            "still_python": {
+              "decode:read": 4,
+              "png:Reader.__init__": 4,
+              "png:Reader.read": 4,
+              "png:Reader.preamble": 4,
+              "png:Reader.validate_signature": 192,
+              "png:Reader._chunk_len_type": 188,
+              "png:Reader.process_chunk": 11,
+              "png:Reader.chunk": 188,
+              "png:Reader._process_IHDR": 4,
+              "png:check_bitdepth_colortype": 4,
+              "png:Reader._process_pHYs": 3,
+              "decode:read.<locals>.<genexpr>": 1731,
+              "png:Reader._iter_bytes_to_values": 1731,
+              "png:Reader._iter_straight_packed": 1731,
+              "png:decompress": 181,
+              "png:Reader.read.<locals>.iteridat": 177,
+              "png:Reader.undo_filter": 1727,
+              "png:Reader._bytes_to_values": 1727
+            }
+          }
+        },
+        {
+          "entry": {
+            "summary": {
+              "original_ns": 333474604,
+              "candidate_ns": 25406923,
+              "speedup": 13.153205103100616,
+              "cpu_speedup": 13.145008804825647,
+              "paired_wins": 5,
+              "trials": 5,
+              "useful": true
+            },
+            "request_ids": [
+              "astronaut",
+              "camera",
+              "coffee",
+              "coins"
+            ],
+            "request_ns": {
+              "original": [
+                [
+                  157630827,
+                  42678261,
+                  111108674,
+                  21525462
+                ],
+                [
+                  159253505,
+                  42206999,
+                  111298190,
+                  20715910
+                ],
+                [
+                  159101284,
+                  42801695,
+                  112838347,
+                  21116296
+                ],
+                [
+                  156367201,
+                  43636571,
+                  110424349,
+                  20971254
+                ],
+                [
+                  159228964,
+                  43184877,
+                  112581260,
+                  21362738
+                ]
+              ],
+              "candidate": [
+                [
+                  6965155,
+                  5464288,
+                  9217076,
+                  3000042
+                ],
+                [
+                  6905583,
+                  5840369,
+                  9638552,
+                  3250374
+                ],
+                [
+                  6907176,
+                  5856034,
+                  9517209,
+                  3253861
+                ],
+                [
+                  6879490,
+                  5850253,
+                  9411083,
+                  3266097
+                ],
+                [
+                  6644380,
+                  5811384,
+                  9250387,
+                  3166802
+                ]
+              ]
+            },
+            "pairs": [
+              {
+                "original_cpu_ns": 332877012,
+                "original_ns": 332943224,
+                "candidate_cpu_ns": 24660325,
+                "candidate_ns": 24646561
+              },
+              {
+                "candidate_cpu_ns": 25647937,
+                "candidate_ns": 25634878,
+                "original_cpu_ns": 333471591,
+                "original_ns": 333474604
+              },
+              {
+                "original_cpu_ns": 335835126,
+                "original_ns": 335857622,
+                "candidate_cpu_ns": 25548490,
+                "candidate_ns": 25534280
+              },
+              {
+                "candidate_cpu_ns": 25420015,
+                "candidate_ns": 25406923,
+                "original_cpu_ns": 331420199,
+                "original_ns": 331399375
+              },
+              {
+                "original_cpu_ns": 336382073,
+                "original_ns": 336357839,
+                "candidate_cpu_ns": 24885302,
+                "candidate_ns": 24872953
+              }
+            ],
+            "metrics": {
+              "original": {
+                "calls_per_second": 11.994916410486239,
+                "peak_rss_bytes": 37326848,
+                "median_worker_ns": 457013895,
+                "median_load_ns": 9977971,
+                "median_attach_ns": 980
+              },
+              "candidate": {
+                "calls_per_second": 157.43740397056345,
+                "peak_rss_bytes": 37326848,
+                "median_worker_ns": 158048169,
+                "median_load_ns": 9998219,
+                "median_attach_ns": 10259072
+              }
+            },
+            "regressions": [],
+            "rollback": "compatible",
+            "abi": {
+              "png:undo_filter_sub": 83,
+              "png:undo_filter_up": 99,
+              "png:undo_filter_average": 616,
+              "png:undo_filter_paeth": 929
+            },
+            "routes": {
+              "crossings": 1727,
+              "native:png:undo_filter_sub": 83,
+              "copied_bytes": 5654784,
+              "marshal_ns": 17021885,
+              "ffi_and_rust_ns": 8617666,
+              "success:png:undo_filter_sub": 83,
+              "native:png:undo_filter_paeth": 929,
+              "success:png:undo_filter_paeth": 929,
+              "native:png:undo_filter_average": 616,
+              "success:png:undo_filter_average": 616,
+              "native:png:undo_filter_up": 99,
+              "success:png:undo_filter_up": 99
+            },
+            "retained_requests": [],
+            "violations": [],
+            "wall_ns": 4525608919,
+            "decision": "candidate",
+            "purpose": "first-use",
+            "status": "compatible",
+            "coverage_gaps": null
+          }
+        },
+        {
+          "reference": {
+            "result_sha256": "5856ecee80207fad19f447c79bfb75aea985345e6d7791bd7deeb2992339cb1c",
+            "observations": [
+              {
+                "id": "astronaut",
+                "input_sha256": "60a3ec9c8ba0d3e909ae3700595f878cb37e0ed92e0b00ed4f97fc56060ec9fd",
+                "returns": true,
+                "after": [
+                  "tuple",
+                  3,
+                  [
+                    [
+                      "list",
+                      1,
+                      [
+                        [
+                          "bytes",
+                          791555,
+                          "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5"
+                        ]
+                      ]
+                    ],
+                    [
+                      "dict",
+                      2,
+                      []
+                    ],
+                    [
+                      "tuple",
+                      4,
+                      [
+                        [
+                          "int",
+                          512
+                        ],
+                        [
+                          "int",
+                          512
+                        ],
+                        [
+                          "int",
+                          3
+                        ],
+                        [
+                          "bytes",
+                          786432,
+                          "a8c429c18afa7b0fd5673e598d73a21225d94c864a71bbb3885126fdecb41071"
+                        ]
+                      ]
+                    ],
+                    [
+                      "tuple",
+                      5,
+                      [
+                        [
+                          "tuple",
+                          0,
+                          [
+                            [
+                              "ref",
+                              1
+                            ],
+                            [
+                              "ref",
+                              2
+                            ]
+                          ]
+                        ],
+                        [
+                          "ref",
+                          1
+                        ],
+                        [
+                          "ref",
+                          2
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                "effects": {
+                  "events": [],
+                  "files": []
+                },
+                "state": [
+                  "dict",
+                  0,
+                  []
+                ]
+              },
+              {
+                "id": "camera",
+                "input_sha256": "5da9dbda0e3ad7ad456c1cc21fbd87f3e264fba54c48a3a12811461f27d6c7b7",
+                "returns": true,
+                "after": [
+                  "tuple",
+                  3,
+                  [
+                    [
+                      "list",
+                      1,
+                      [
+                        [
+                          "bytes",
+                          139512,
+                          "b0793d2adda0fa6ae899c03989482bff9a42d3d5690fc7e3648f2795d730c23a"
+                        ]
+                      ]
+                    ],
+                    [
+                      "dict",
+                      2,
+                      []
+                    ],
+                    [
+                      "tuple",
+                      4,
+                      [
+                        [
+                          "int",
+                          512
+                        ],
+                        [
+                          "int",
+                          512
+                        ],
+                        [
+                          "int",
+                          1
+                        ],
+                        [
+                          "bytes",
+                          262144,
+                          "5cb24482a53416f99052258be2b1ee38cd31c559a70c8a8b321cba231b332e21"
+                        ]
+                      ]
+                    ],
+                    [
+                      "tuple",
+                      5,
+                      [
+                        [
+                          "tuple",
+                          0,
+                          [
+                            [
+                              "ref",
+                              1
+                            ],
+                            [
+                              "ref",
+                              2
+                            ]
+                          ]
+                        ],
+                        [
+                          "ref",
+                          1
+                        ],
+                        [
+                          "ref",
+                          2
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                "effects": {
+                  "events": [],
+                  "files": []
+                },
+                "state": [
+                  "dict",
+                  0,
+                  []
+                ]
+              },
+              {
+                "id": "coffee",
+                "input_sha256": "03ff2e81d162887c3e197f73fd2232ceab084644e0dae502116fd64eb8ad5f83",
+                "returns": true,
+                "after": [
+                  "tuple",
+                  3,
+                  [
+                    [
+                      "list",
+                      1,
+                      [
+                        [
+                          "bytes",
+                          466706,
+                          "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7"
+                        ]
+                      ]
+                    ],
+                    [
+                      "dict",
+                      2,
+                      []
+                    ],
+                    [
+                      "tuple",
+                      4,
+                      [
+                        [
+                          "int",
+                          600
+                        ],
+                        [
+                          "int",
+                          400
+                        ],
+                        [
+                          "int",
+                          3
+                        ],
+                        [
+                          "bytes",
+                          720000,
+                          "0ce2b51640b9c95f19617f03eabf40c3f0368589cc1ee1190b70966165ac184f"
+                        ]
+                      ]
+                    ],
+                    [
+                      "tuple",
+                      5,
+                      [
+                        [
+                          "tuple",
+                          0,
+                          [
+                            [
+                              "ref",
+                              1
+                            ],
+                            [
+                              "ref",
+                              2
+                            ]
+                          ]
+                        ],
+                        [
+                          "ref",
+                          1
+                        ],
+                        [
+                          "ref",
+                          2
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                "effects": {
+                  "events": [],
+                  "files": []
+                },
+                "state": [
+                  "dict",
+                  0,
+                  []
+                ]
+              },
+              {
+                "id": "coins",
+                "input_sha256": "1b7dd983987a44f4fd6f7f800ddc45db1d3185d7b89b0a9947daf2c891d199b6",
+                "returns": true,
+                "after": [
+                  "tuple",
+                  3,
+                  [
+                    [
+                      "list",
+                      1,
+                      [
+                        [
+                          "bytes",
+                          75825,
+                          "f8d773fc9cfa6f4d8e5942dc34d0a0788fcaed2a4fefbbed0aef5398d7ef4cba"
+                        ]
+                      ]
+                    ],
+                    [
+                      "dict",
+                      2,
+                      []
+                    ],
+                    [
+                      "tuple",
+                      4,
+                      [
+                        [
+                          "int",
+                          384
+                        ],
+                        [
+                          "int",
+                          303
+                        ],
+                        [
+                          "int",
+                          1
+                        ],
+                        [
+                          "bytes",
+                          116352,
+                          "e080cc03805f1fa70516c3cb84883d4633bda2a1b51841da7c22f3d14c072451"
+                        ]
+                      ]
+                    ],
+                    [
+                      "tuple",
+                      5,
+                      [
+                        [
+                          "tuple",
+                          0,
+                          [
+                            [
+                              "ref",
+                              1
+                            ],
+                            [
+                              "ref",
+                              2
+                            ]
+                          ]
+                        ],
+                        [
+                          "ref",
+                          1
+                        ],
+                        [
+                          "ref",
+                          2
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                "effects": {
+                  "events": [],
+                  "files": []
+                },
+                "state": [
+                  "dict",
+                  0,
+                  []
+                ]
+              }
+            ],
+            "calls": {
+              "png:undo_filter_sub": 83,
+              "png:undo_filter_up": 99,
+              "png:undo_filter_average": 616,
+              "png:undo_filter_paeth": 929
+            },
+            "dispatches": 1727
+          }
+        },
+        {
+          "sources": {
+            "files": [
+              {
+                "name": "astronaut",
+                "blob": "834cda0012478c5edc8d43bade96d315dedeaab4",
+                "sha256": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+                "size_bytes": 791555,
+                "width": 512,
+                "height": 512,
+                "bits": 8,
+                "color": 2,
+                "filters": {
+                  "sub": 1,
+                  "up": 16,
+                  "average": 103,
+                  "paeth": 392
+                }
+              },
+              {
+                "name": "camera",
+                "blob": "cdb3405d0086639638a13a2c72bfb646060180e2",
+                "sha256": "b0793d2adda0fa6ae899c03989482bff9a42d3d5690fc7e3648f2795d730c23a",
+                "size_bytes": 139512,
+                "width": 512,
+                "height": 512,
+                "bits": 8,
+                "color": 0,
+                "filters": {
+                  "sub": 15,
+                  "up": 39,
+                  "average": 226,
+                  "paeth": 232
+                }
+              },
+              {
+                "name": "coffee",
+                "blob": "f8350bf7e6e22734667f8c86fd230a741370fbcb",
+                "sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+                "size_bytes": 466706,
+                "width": 600,
+                "height": 400,
+                "bits": 8,
+                "color": 2,
+                "filters": {
+                  "sub": 26,
+                  "average": 287,
+                  "paeth": 87
+                }
+              },
+              {
+                "name": "coins",
+                "blob": "f0bebd64c6d8695b90b7a89b236f97947a009f29",
+                "sha256": "f8d773fc9cfa6f4d8e5942dc34d0a0788fcaed2a4fefbbed0aef5398d7ef4cba",
+                "size_bytes": 75825,
+                "width": 384,
+                "height": 303,
+                "bits": 8,
+                "color": 0,
+                "filters": {
+                  "sub": 41,
+                  "up": 44,
+                  "paeth": 218
+                }
+              }
+            ],
+            "workload_sha256": "743b0a0b489c59e6b3a46d5df7d625eaddda4d7351b956d1acb52044a147e13b",
+            "local_read_ns": 51608807
+          }
+        },
+        {
+          "selection": {
+            "method": "f7c0f1b04705c7c9db01be3e92e2f9a4df09d4090a2618b10758ad9752b07b68",
+            "environment": {
+              "python": "3.12.16",
+              "system": "Linux",
+              "machine": "x86_64",
+              "cores": 4,
+              "dependencies": {
+                "numpy": "2.3.5",
+                "scipy": "1.16.3",
+                "Pillow": "12.0.0"
+              },
+              "method": "f7c0f1b04705c7c9db01be3e92e2f9a4df09d4090a2618b10758ad9752b07b68",
+              "commit": "e42691be6a745975e04b25cd86671993999b77a6"
+            },
+            "source_revision": "a160f384523ac70173d069954b7084bee79fb68e",
+            "files": [
+              "astronaut",
+              "camera",
+              "coffee",
+              "coins"
+            ],
+            "application": "ce6bef978c2ebb3a748589b4e91e8c69c8df7d792b2f83b09b7830f49b8dec5e",
+            "probes": "9a08631444e2410ee1fcd9e3a985ac0beeb7b7c1d5b5b1202f20dc3a903934ef",
+            "study_sha256": "14c06a04d327a93eb363ac0f3636c2c09fbe55e05ef68abde114846fd40b9dda",
+            "selected": "74566245ebc3",
+            "decision": "candidate",
+            "prepare_ns": 900446093,
+            "build_ns": 139290548,
+            "build": {
+              "port.rs": "0b5b6960f5c2cb859947a7fc79a3d1f1417a325d92c6089b9e65e9152bd16c9e",
+              "bindings.py": "1138a20eaead4a77669964731c32b81bd1ee9fc739932abb35d7612376842dfc",
+              "regions.json": "eb13cd79d9aa1b94577245a29e789e69b32114ba3779591b8fe0f355d55be1d7",
+              "build.json": "9440d38ea5a892a57465be22b2fd7f7d17a9bccdb4971687670c2e523ab53195",
+              "regions.so": "aea90e32c432c91413d57672d6f033c97d4d331bf08c1d801e2d471312d14802"
+            },
+            "attempts": [
+              {
+                "id": "88bd1752cecf",
+                "plan": {
+                  "members": [
+                    "png:undo_filter_average",
+                    "png:undo_filter_paeth",
+                    "png:undo_filter_sub",
+                    "png:undo_filter_up"
+                  ],
+                  "transfer": "borrow",
+                  "state": "none",
+                  "batch": 0
+                },
+                "status": "compatible",
+                "wall_ns": 1439219148,
+                "pairs": [
+                  {
+                    "original_cpu_ns": 25482743,
+                    "original_ns": 25478750,
+                    "candidate_cpu_ns": 1813095,
+                    "candidate_ns": 1808634
+                  },
+                  {
+                    "candidate_cpu_ns": 1810472,
+                    "candidate_ns": 1806254,
+                    "original_cpu_ns": 25648938,
+                    "original_ns": 25645840
+                  },
+                  {
+                    "original_cpu_ns": 26031238,
+                    "original_ns": 26027119,
+                    "candidate_cpu_ns": 1797352,
+                    "candidate_ns": 1792882
+                  },
+                  {
+                    "candidate_cpu_ns": 1627291,
+                    "candidate_ns": 1623429,
+                    "original_cpu_ns": 26404087,
+                    "original_ns": 26405772
+                  },
+                  {
+                    "original_cpu_ns": 25617097,
+                    "original_ns": 25612710,
+                    "candidate_cpu_ns": 1693193,
+                    "candidate_ns": 1689521
+                  }
+                ],
+                "summary": {
+                  "original_ns": 25645840,
+                  "candidate_ns": 1792882,
+                  "speedup": 14.516916896929079,
+                  "cpu_speedup": 14.483105145792255,
+                  "paired_wins": 5,
+                  "trials": 5,
+                  "useful": true
+                },
+                "violations": []
+              },
+              {
+                "id": "74566245ebc3",
+                "plan": {
+                  "members": [
+                    "png:undo_filter_average",
+                    "png:undo_filter_paeth",
+                    "png:undo_filter_sub",
+                    "png:undo_filter_up"
+                  ],
+                  "transfer": "copy",
+                  "state": "none",
+                  "batch": 0
+                },
+                "status": "compatible",
+                "wall_ns": 1444572238,
+                "pairs": [
+                  {
+                    "original_cpu_ns": 25518359,
+                    "original_ns": 25514560,
+                    "candidate_cpu_ns": 1575102,
+                    "candidate_ns": 1570668
+                  },
+                  {
+                    "candidate_cpu_ns": 1640314,
+                    "candidate_ns": 1636115,
+                    "original_cpu_ns": 25989780,
+                    "original_ns": 25985990
+                  },
+                  {
+                    "original_cpu_ns": 26078642,
+                    "original_ns": 26074726,
+                    "candidate_cpu_ns": 1631616,
+                    "candidate_ns": 1626922
+                  },
+                  {
+                    "candidate_cpu_ns": 1670903,
+                    "candidate_ns": 1666403,
+                    "original_cpu_ns": 25704482,
+                    "original_ns": 25700215
+                  },
+                  {
+                    "original_cpu_ns": 25521872,
+                    "original_ns": 25516836,
+                    "candidate_cpu_ns": 1722918,
+                    "candidate_ns": 1717336
+                  }
+                ],
+                "summary": {
+                  "original_ns": 25700215,
+                  "candidate_ns": 1636115,
+                  "speedup": 15.882740516406242,
+                  "cpu_speedup": 15.844393207641952,
+                  "paired_wins": 5,
+                  "trials": 5,
+                  "useful": true
+                },
+                "violations": []
+              }
+            ],
+            "elapsed_ns": 3958621458
+          }
+        }
+      ]
+    }
+  }
+}

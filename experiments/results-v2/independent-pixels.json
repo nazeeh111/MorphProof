@@ -1,0 +1,29 @@
+{
+  "workload_sha256": "743b0a0b489c59e6b3a46d5df7d625eaddda4d7351b956d1acb52044a147e13b",
+  "images": [
+    {
+      "name": "astronaut",
+      "decoded_bytes": 786432,
+      "rows": 512,
+      "pixel_sha256": "a8c429c18afa7b0fd5673e598d73a21225d94c864a71bbb3885126fdecb41071"
+    },
+    {
+      "name": "camera",
+      "decoded_bytes": 262144,
+      "rows": 512,
+      "pixel_sha256": "5cb24482a53416f99052258be2b1ee38cd31c559a70c8a8b321cba231b332e21"
+    },
+    {
+      "name": "coffee",
+      "decoded_bytes": 720000,
+      "rows": 400,
+      "pixel_sha256": "0ce2b51640b9c95f19617f03eabf40c3f0368589cc1ee1190b70966165ac184f"
+    },
+    {
+      "name": "coins",
+      "decoded_bytes": 116352,
+      "rows": 303,
+      "pixel_sha256": "e080cc03805f1fa70516c3cb84883d4633bda2a1b51841da7c22f3d14c072451"
+    }
+  ]
+}

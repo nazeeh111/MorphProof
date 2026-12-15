@@ -10,15 +10,18 @@ can still lose to Python or NumPy.
 
 [Run a migration](docs/quickstart.md) · [Language and state contract](docs/regions.md) · [Measured results](experiments/results-v2/README.md) · [Reproduce](experiments/README.md) · [Agent integrations](docs/integrations.md) · [Review findings](docs/verification/application-review.md)
 
-On the [first hosted development panel](experiments/results-v2/README.md),
-all four PyPNG filters together reached **17.03×** and a fused signal
-pipeline reached **5.73×** the original in-process application speed. The
-original meter search kept Python. Neither prospective source selection
-deployed. In a separate [ten-image holdout](experiments/results-v2/external-darwin/README.md)
-none of the selected filters ran. MorphProof kept the original decoder.
-Short requests can regress even when total latency improves.
-[Direct comparisons](experiments/results-v2/direct.md) found that SciPy
-won on mixed telemetry and a simple indexed loop won on the Node sensor.
+On [four previously unused scientific images](experiments/results-v2/scientific.md),
+the generated Rust filters sped up PyPNG by **13.15×** at the public API.
+**Pillow was 1.30× faster** than the hybrid on the same sequence. On
+[ten palette images](experiments/results-v2/external-darwin/README.md),
+none of those filters ran. MorphProof kept the original decoder.
+
+On the [first development panel](experiments/results-v2/README.md), all
+four filters together reached 17.03× and a fused NumPy pipeline reached
+5.73×. The original meter search kept Python. Neither of the
+[two prospective source selections](experiments/results-v2/holdout/README.md)
+deployed. [Direct comparisons](experiments/results-v2/direct.md) favored
+SciPy for mixed telemetry and a simple indexed loop for the Node sensor.
 
 Start your own [repository draft](docs/applications.md#starting-from-a-repository)
 with `morphproof init path/to/src --entry myapp.api:run -o runs/draft`.

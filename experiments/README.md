@@ -2,6 +2,11 @@
 
 [Read the measured results and limitations](results-v2/README.md).
 
+For an external workload, see the [scientific image protocol](scientific-png.md)
+and [the first run with independent pixel checks](results-v2/scientific.md).
+The [palette image study](image-protocol.md) illustrates how an input
+can bypass the entire chosen region.
+
 Run from a trusted checkout. Pin a Python 3.12 environment with the
 [comparison libraries](requirements-applications.txt), Rust 1.99.1 and a
 native linker. Keep one CPU thread per numerical backend. Record any

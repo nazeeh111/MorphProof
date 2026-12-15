@@ -650,6 +650,185 @@ def audit():
         )
 
 
+def verify_photos(tables):
+    start = tables["selection"]
+    check(
+        start["method"]
+        == start["environment"]["method"]
+        == "f7c0f1b04705c7c9db01be3e92e2f9a4df09d4090a2618b10758ad9752b07b68"
+        and start["source_revision"] == "a160f384523ac70173d069954b7084bee79fb68e",
+        "Scientific workload freeze",
+    )
+    check(len(start["attempts"]) == 2 and start["build_ns"] > 0, "Development budget")
+    choices = []
+    for row in start["attempts"]:
+        plan = row["plan"]
+        check(digest(plan)[:12] == row["id"] and row["wall_ns"] > 0, "Development plan")
+        if row["status"] != "compatible":
+            continue
+        score = paired(row)
+        if score["useful"] and not row["violations"]:
+            choices.append((score["candidate_ns"], len(plan["members"]), row["id"]))
+    check(
+        choices
+        and min(choices)[2] == start["selected"]
+        and start["decision"] == "candidate",
+        "Selection",
+    )
+    plan = next(r["plan"] for r in start["attempts"] if r["id"] == start["selected"])
+    ref, sources = tables["reference"], tables["sources"]["files"]
+    results = ref["observations"]
+    ids = [s["name"] for s in sources]
+    check(
+        ids == ["astronaut", "camera", "coffee", "coins"] == start["files"]
+        and len({s["sha256"] for s in sources}) == 4,
+        "Changed input list",
+    )
+    check(digest(results) == ref["result_sha256"] and len(results) == 4, "Reference")
+    check(ref["dispatches"] == sum(s["height"] for s in sources), "Dispatcher count")
+    pixels = []
+    for s, observation in zip(sources, results):
+        check(
+            sum(s["filters"].values()) == s["height"] and s["bits"] == 8,
+            "Filter census",
+        )
+        check(
+            observation.get("returns") is True and observation["id"] == s["name"],
+            "Original call",
+        )
+        record = observation["after"][2]
+        check(
+            record[0][2][0] == ["bytes", s["size_bytes"], s["sha256"]], "Image identity"
+        )
+        box = record[2][2]
+        channels = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}[s["color"]]
+        check(
+            box[:3] == [["int", v] for v in [s["width"], s["height"], channels]],
+            "Dimensions",
+        )
+        check(
+            box[3][:2] == ["bytes", channels * s["height"] * s["width"]],
+            "Decoded length",
+        )
+        pixels.append(box[3][2])
+    route = tables["routing"]
+    entry = dict(tables["entry"], trace=route["trace"])
+    check(
+        entry["purpose"] == "first-use" and entry["rollback"] == "compatible",
+        "Acceptance",
+    )
+    check_sequence(entry, plan)
+    for name, count in ref["calls"].items():
+        per_file = [
+            s["filters"].get(name.removeprefix("png:undo_filter_"), 0) for s in sources
+        ]
+        check(sum(per_file) == count, "Reference rows")
+        check(
+            route["still_python"].get(name, 0)
+            == (0 if name in plan["members"] else count),
+            "Residual Python calls",
+        )
+        if name in plan["members"]:
+            column = plan["members"].index(name)
+            check(
+                [values[column] for values in entry["trace"]["logical"]]
+                == 3 * per_file,
+                "Per-file coverage",
+            )
+            check(count == entry["abi"][name], "Active native calls")
+    for name in ("entry", "pillow", "direct"):
+        data = tables[name]
+        check(
+            data["status"] == "compatible" and data["request_ids"] == ids,
+            name + " provenance",
+        )
+        score = paired(data)
+        requests(data)
+        if name != "entry":
+            check(
+                data["alternative_sha256"] == sha("../alternatives/png.py"),
+                "Pillow entry",
+            )
+            check(
+                (data["advice"] == "review-alternative")
+                == (score["useful"] and not data["violations"]),
+                "Advice",
+            )
+        else:
+            check(
+                (data["decision"] == "candidate")
+                == (score["useful"] and not data["violations"]),
+                "Deployment",
+            )
+        describe("photo " + name, data)
+    check(
+        tables["direct"]["roles"]
+        == {"original": "selected plan", "candidate": "alternative module"}
+        and tables["pillow"]["roles"]
+        == {"original": "original application", "candidate": "alternative module"},
+        "Wrong baseline",
+    )
+    check(
+        not tables["pillow"]["abi"] and entry["abi"] == tables["direct"]["abi"],
+        "Changed comparator",
+    )
+    check(
+        sum(entry["abi"].values()) == entry["routes"]["crossings"] == 1727
+        and entry["routes"]["copied_bytes"]
+        == 3
+        * sum(s["height"] * s["width"] * ({0: 1, 2: 3}[s["color"]]) for s in sources),
+        "Filter bridge totals",
+    )
+    delivery = tables["finish"]["delivery"]
+    if entry["decision"] == "candidate":
+        live, offline = delivery["live"], delivery["offline"]
+        count = sum(entry["abi"].values())
+        check(
+            live["pixel_sha256"] == pixels
+            and live["crossings"] == [count, count, 2 * count],
+            "Live routing",
+        )
+        check(
+            offline["abi"] == entry["abi"] and offline["sequence_calls"] == 12,
+            "Offline coverage",
+        )
+        check(
+            all(r["status"] == r["rollback"] == "compatible" for r in (live, offline)),
+            "Consumer",
+        )
+    else:
+        check(not delivery, "Unexpected deployment")
+
+
+def scientific():
+    raw = load("github-scientific.json")
+    job = raw["checks"]["photographic"]
+    check(
+        raw["commit"] == "e42691be6a745975e04b25cd86671993999b77a6"
+        and job["conclusion"] == "success",
+        "Scientific run",
+    )
+    tables = {key: row for item in job["notices"] for key, row in item.items()}
+    check(
+        len(tables) == len(job["notices"]) == 8
+        and tables["selection"]["environment"]["commit"] == raw["commit"],
+        "Missing scientific records",
+    )
+    verify_photos(tables)
+    check(
+        tables["entry"]["decision"] == "candidate"
+        and tables["direct"]["advice"] == "review-alternative",
+        "Changed result",
+    )
+    pixels = load("independent-pixels.json")
+    check(
+        pixels["workload_sha256"] == tables["sources"]["workload_sha256"]
+        and [i["pixel_sha256"] for i in pixels["images"]]
+        == tables["finish"]["delivery"]["live"]["pixel_sha256"],
+        "Independent pixel digests differ",
+    )
+
+
 def main():
     check(load("github-first.json")["commit"] == FROZEN, "Wrong first run")
     jobs = load("github-replication.json")["checks"]
@@ -663,6 +842,7 @@ def main():
     installed()
     node_examples()
     audit()
+    scientific()
     local()
     ablation = json.loads(gzip.decompress((BASE / "sensitivity.json.gz").read_bytes()))
     check(ablation["subjects"]["control"]["first_detected"] is None, "Control mismatch")
