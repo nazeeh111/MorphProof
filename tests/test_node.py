@@ -71,6 +71,10 @@ def test_node_recheck(tmp_path, source):
     d = tmp_path / "node"
     result = migrate(NODE / source, NODE / "probe.json", NODE / "challenge.json", d)
     assert result["status"] == result["rollback"] == "compatible"
+    if sys.platform == "darwin":
+        meta = json.loads((d / "build.json").read_bytes())
+        assert "-Cstrip=debuginfo" in meta["flags"]
+        assert (str(Path.home()) + "/").encode() not in (d / "region.node").read_bytes()
     check = json.loads(subprocess.check_output(["node", "check.mjs"], cwd=d))
     assert check == dict(status="compatible", native_calls=2, rollback=True)
     assert [

@@ -272,7 +272,11 @@ def migrate(source, probe, challenge, destination):
     shutil.copyfile(RUNTIME / "check.mjs", out / "check.mjs")
     flags = ["--edition=2021", "--crate-type=cdylib", "-O"]
     if sys.platform == "darwin":
-        flags += ["-Clink-arg=-undefined", "-Clink-arg=dynamic_lookup"]
+        flags += [
+            "-Cstrip=debuginfo",
+            "-Clink-arg=-undefined",
+            "-Clink-arg=dynamic_lookup",
+        ]
     start = perf_counter_ns()
     build = subprocess.run(
         ["rustc", *flags, "port.rs", "-o", "region.node"],

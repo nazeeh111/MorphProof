@@ -30,8 +30,10 @@ For a read-only setup check, use `codex mcp get morphproof --json`.
 That reports registration. To verify the live server, check that the
 client discovers exactly `study`, `source` and `evidence` before enabling
 edits. Codex CLI 0.177.4 discovered all three through its app server with
-the installed 0.2.0 wheel in an isolated profile. The [stdio tests](../tests/test_mcp.py)
-also exercise tool calls, refused paths and stale writes. The Claude Code
+the installed 0.2.0 wheel in an isolated profile. In an ephemeral
+read-only thread, `study` returned the selected PyPNG plan and `source`
+returned Rust matching the file digest. The [stdio tests](../tests/test_mcp.py)
+also exercise refused paths and stale writes. The Claude Code
 configuration is an example and was not exercised in a live client.
 
 The release itself is a local import. No agent, MCP server or account is

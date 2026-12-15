@@ -1,10 +1,6 @@
 name: scientific PNG evaluation
 on:
-  push:
-    paths:
-      - '.github/workflows/scientific-png.yml'
-      - 'experiments/scientific_png.py'
-      - 'experiments/scientific-png.md'
+  # The first run is complete. Any later run is an explicit replication.
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,6 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: e42691be6a745975e04b25cd86671993999b77a6
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -29,7 +26,9 @@ jobs:
           toolchain: 1.99.1
       - run: python -m pip install . -r experiments/requirements-applications.txt
       - name: Commit the choice before fetching any external image
-        run: python experiments/scientific_png.py runs/science
+        run: |
+          git rev-parse HEAD
+          python experiments/scientific_png.py runs/science
       - name: Obtain only the four predeclared inputs
         uses: actions/checkout@v4
         with:

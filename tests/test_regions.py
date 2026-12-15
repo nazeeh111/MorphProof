@@ -33,7 +33,11 @@ def make(tmp, example):
     manifest, files, _ = application(path / "application.json")
     targets, missed = emit(tmp, manifest, files)
     assert targets and not missed
-    compile_source(tmp)
+    receipt = compile_source(tmp)
+    if sys.platform == "darwin":
+        assert "-Cstrip=debuginfo" in receipt["flags"]
+        artifact = (tmp / receipt["library"]).read_bytes()
+        assert (str(Path.home()) + "/").encode() not in artifact
     return manifest, files, targets
 
 

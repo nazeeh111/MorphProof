@@ -51,6 +51,13 @@ jobs:
         with:
           toolchain: 1.99.1
       - run: python -m pip install -e '.[test,build]'
+      - uses: actions/setup-node@v4
+        if: runner.os == 'macOS'
+        with:
+          node-version: '24'
+      - name: Check native application exports and macOS build paths
+        if: runner.os == 'macOS'
+        run: python -m pytest -q tests/test_node.py tests/test_regions.py::test_byte_filters tests/test_regions.py::test_live_state_and_lifetimes
       - run: python -m morphproof transform examples/kernels.py --contract examples/contract.json -o runs/smoke --budget 64
       - run: maturin build --release --manifest-path runs/smoke/Cargo.toml -o runs/wheels
       - run: python -m pip install --no-index --find-links runs/wheels kernels-morphproof==0.1.0

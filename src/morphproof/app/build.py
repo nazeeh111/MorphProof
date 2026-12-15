@@ -79,6 +79,10 @@ def compile_source(directory):
         "panic=unwind",
         "--error-format=json",
     ]
+    if sys.platform == "darwin":
+        # Apple's linker can retain absolute Rust toolchain paths in
+        # debug records even for an optimized cdylib.
+        options.append("-Cstrip=debuginfo")
     with TemporaryDirectory(prefix="morphproof-rust-") as tmp:
         root = Path(tmp)
         (root / "port.rs").write_bytes(data)

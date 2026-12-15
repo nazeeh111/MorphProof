@@ -153,6 +153,13 @@ python -I runs/delivery/recheck.py
 python -I experiments/check_install.py runs/delivery
 ```
 
+On macOS the application library and Node add-on omit debug records
+that can contain absolute toolchain paths. This happens during compilation,
+before hashing and comparison. A new engine revision requires a fresh
+study. Keep the old evidence with its matching engine. Review source,
+workloads, diagnostics and binaries before distributing a package. The
+compiler option does not remove arbitrary private data.
+
 From the delivery directory, ordinary application imports start in Python.
 The following example calls the same public API three times for demonstration.
 A production request should be sent once.
