@@ -1,0 +1,263 @@
+{
+  "schema": "rust-anything/profile@1",
+  "language": "python",
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "total_ms": 1603.7910829999998,
+  "repo_pct": 40.342220620763996,
+  "hot": [
+    {
+      "name": "<module>",
+      "file": "run.py",
+      "line": 1,
+      "unit": "run.py",
+      "exported": false,
+      "self_ms": 0.025251000000000003,
+      "total_ms": 988.4940000000001,
+      "total_pct": 61.634835763705276,
+      "calls": 1,
+      "ns_per_call": 988494000.0000001,
+      "callers": [],
+      "advice": "The file's top level: nothing calls it and there is nothing to port. See the functions it calls.",
+      "portable": true,
+      "params": []
+    },
+    {
+      "name": "main",
+      "file": "run.py",
+      "line": 11,
+      "unit": "run.py",
+      "exported": true,
+      "self_ms": 0.043544,
+      "total_ms": 825.4475830000001,
+      "total_pct": 51.46852303580243,
+      "calls": 1,
+      "ns_per_call": 825447583.0000001,
+      "callers": [
+        {
+          "name": "<module>",
+          "file": "run.py",
+          "line": 1,
+          "ms": 825.4475830000001,
+          "calls": 1
+        }
+      ],
+      "advice": "Hot, but `bridge` keeps `main` in Python: a command-line entry point: it stays in Python, and `app front-door` takes the command line over when the whole app moves.",
+      "portable": true,
+      "js_only": "a command-line entry point: it stays in Python, and `app front-door` takes the command line over when the whole app moves",
+      "params": []
+    },
+    {
+      "name": "read",
+      "file": "decode.py",
+      "line": 6,
+      "unit": "decode.py",
+      "exported": true,
+      "self_ms": 0.02029,
+      "total_ms": 824.9357080000001,
+      "total_pct": 51.43660647226583,
+      "calls": 2,
+      "ns_per_call": 412467854.00000006,
+      "callers": [
+        {
+          "name": "main",
+          "file": "run.py",
+          "line": 11,
+          "ms": 824.9357080000001,
+          "calls": 2
+        }
+      ],
+      "advice": "Hot and exported by `decode.py`: port it (`rust-anything bridge '<checkout>/examples/png' decode.py`), then check `rust-anything bench '<checkout>/examples/png/rust/decode-rs'`.",
+      "portable": true,
+      "params": [
+        "image"
+      ]
+    },
+    {
+      "name": "<genexpr>",
+      "file": "decode.py",
+      "line": 8,
+      "unit": "decode.py",
+      "exported": false,
+      "self_ms": 20.524756,
+      "total_ms": 824.565462,
+      "total_pct": 51.41352079708502,
+      "calls": 170,
+      "ns_per_call": 4850385.070588236,
+      "callers": [],
+      "advice": "Hot inside `decode.py`: port the exported function that calls it, with it.",
+      "portable": true,
+      "params": []
+    },
+    {
+      "name": "_iter_bytes_to_values",
+      "file": "png.py",
+      "line": 1537,
+      "unit": "png.py",
+      "exported": false,
+      "self_ms": 24.962317000000002,
+      "total_ms": 804.0407060000001,
+      "total_pct": 50.13375585652886,
+      "calls": 170,
+      "ns_per_call": 4729651.211764706,
+      "callers": [
+        {
+          "name": "<genexpr>",
+          "file": "decode.py",
+          "line": 8,
+          "ms": 804.0407060000001,
+          "calls": 170
+        }
+      ],
+      "advice": "Hot inside `png.py`: port the exported function that calls it, with it.",
+      "portable": true,
+      "params": []
+    },
+    {
+      "name": "_iter_straight_packed",
+      "file": "png.py",
+      "line": 1573,
+      "unit": "png.py",
+      "exported": false,
+      "self_ms": 5.989711,
+      "total_ms": 769.038212,
+      "total_pct": 47.951271219282624,
+      "calls": 170,
+      "ns_per_call": 4523754.188235294,
+      "callers": [
+        {
+          "name": "_iter_bytes_to_values",
+          "file": "png.py",
+          "line": 1537,
+          "ms": 769.038212,
+          "calls": 170
+        }
+      ],
+      "advice": "Hot inside `png.py`: port the exported function that calls it, with it.",
+      "portable": true,
+      "params": []
+    },
+    {
+      "name": "undo_filter",
+      "file": "png.py",
+      "line": 1432,
+      "unit": "png.py",
+      "exported": false,
+      "self_ms": 0.30671400000000004,
+      "total_ms": 753.149127,
+      "total_pct": 46.96055084626007,
+      "calls": 168,
+      "ns_per_call": 4483030.517857143,
+      "callers": [
+        {
+          "name": "_iter_straight_packed",
+          "file": "png.py",
+          "line": 1573,
+          "ms": 753.149127,
+          "calls": 168
+        }
+      ],
+      "advice": "Hot inside `png.py`: port the exported function that calls it, with it.",
+      "portable": true,
+      "params": []
+    },
+    {
+      "name": "undo_filter_paeth",
+      "file": "png.py",
+      "line": 2275,
+      "unit": "png.py",
+      "exported": false,
+      "self_ms": 396.57704000000007,
+      "total_ms": 574.512871,
+      "total_pct": 35.822176409993176,
+      "calls": 42,
+      "ns_per_call": 13678877.88095238,
+      "callers": [
+        {
+          "name": "undo_filter",
+          "file": "png.py",
+          "line": 1432,
+          "ms": 574.512871,
+          "calls": 42
+        }
+      ],
+      "advice": "Hot inside `png.py`: port the exported function that calls it, with it.",
+      "portable": true,
+      "params": []
+    },
+    {
+      "name": "undo_filter_sub",
+      "file": "png.py",
+      "line": 2237,
+      "unit": "png.py",
+      "exported": false,
+      "self_ms": 90.491002,
+      "total_ms": 90.496961,
+      "total_pct": 5.642690120880289,
+      "calls": 42,
+      "ns_per_call": 2154689.5476190476,
+      "callers": [
+        {
+          "name": "undo_filter",
+          "file": "png.py",
+          "line": 1432,
+          "ms": 90.496961,
+          "calls": 42
+        }
+      ],
+      "advice": "Hot inside `png.py`: port the exported function that calls it, with it.",
+      "portable": true,
+      "params": []
+    },
+    {
+      "name": "undo_filter_average",
+      "file": "png.py",
+      "line": 2260,
+      "unit": "png.py",
+      "exported": false,
+      "self_ms": 63.771916,
+      "total_ms": 63.777499,
+      "total_pct": 3.976671255753578,
+      "calls": 42,
+      "ns_per_call": 1518511.880952381,
+      "callers": [
+        {
+          "name": "undo_filter",
+          "file": "png.py",
+          "line": 1432,
+          "ms": 63.777499,
+          "calls": 42
+        }
+      ],
+      "advice": "Hot inside `png.py`: port the exported function that calls it, with it.",
+      "portable": true,
+      "params": []
+    },
+    {
+      "name": "undo_filter_up",
+      "file": "png.py",
+      "line": 2251,
+      "unit": "png.py",
+      "exported": false,
+      "self_ms": 23.951668,
+      "total_ms": 23.956665,
+      "total_pct": 1.4937522258315241,
+      "calls": 42,
+      "ns_per_call": 570396.7857142857,
+      "callers": [
+        {
+          "name": "undo_filter",
+          "file": "png.py",
+          "line": 1432,
+          "ms": 23.956665,
+          "calls": 42
+        }
+      ],
+      "advice": "Hot inside `png.py`: port the exported function that calls it, with it.",
+      "portable": true,
+      "params": []
+    }
+  ]
+}

@@ -77,3 +77,24 @@ and failed build. Do not change the contract, weaken tolerance or adjust a
 candidate using the final answers while still calling those answers held out.
 The comparison is finite. An exhaustive claim must enumerate a specific finite
 domain. There is no formal equivalence claim.
+
+## Direct built-ins in application regions
+
+The application compiler additionally handles two-operand float min and max,
+preserving the first operand on ties and unordered comparisons. It accepts
+list truth tests and the float infinity literal idiom. Direct
+`return sum(xs)` and `return sum(xs) / len(xs)` accept homogeneous built-in
+float lists. A preceding empty-input guard with a literal supported exception
+is permitted. The empty direct sum keeps its integer zero. An unguarded empty
+average raises `ZeroDivisionError` with the integer division message.
+
+A direct sum uses the CPython 3.10–3.11 ordered or 3.12–3.14 compensated
+behavior of the generation runtime. A different summation model requires
+regeneration. See the [Python change note](https://docs.python.org/3/library/functions.html#sum),
+[CPython 3.12](https://github.com/python/cpython/blob/v3.12.13/Python/bltinmodule.c#L2608-L2641)
+and [3.14](https://github.com/python/cpython/blob/v3.14.7/Python/bltinmodule.c#L2742-L2778).
+The algorithm follows [Neumaier's compensated summation](https://doi.org/10.1002/zamm.19740540106)
+and omits a zero or nonfinite correction on return. [The differential test](../tests/test_summation.py)
+enumerates 12³ triples per supported run. Arbitrary iterable protocols,
+mixed integers, start values, multiple axes, subclasses and other runtimes
+are excluded. A source loop still executes in source order.

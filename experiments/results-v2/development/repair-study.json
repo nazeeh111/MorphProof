@@ -1,0 +1,1467 @@
+{
+  "schema": "morphproof/study@1",
+  "strategy": "joint",
+  "budget": 1,
+  "python": "3.12.13",
+  "system": "Darwin",
+  "arch": "arm64",
+  "method_sha256": "27f69fd53fa884a1a638d3ae3d317d04f3a56802ce353733f1e6256d11d104a8",
+  "application_sha256": "3f3f3a8c9ab416c18d3d149baf29a4f274fd2de2fa815bb03b0da1343f1be49b",
+  "probe_sha256": "083b65df6131e072ba59157c978f4f588f91f31e7c3003b298446300153bb060",
+  "frozen": {
+    "application.json": "a4e0f9336f4e9791fafcd6ca4d0beb73844ea0fd566bad815baf23aad8c89364",
+    "probe.json": "7e4ed601959714624492dc68159bbdc359f56a0cd7cf99428bbf32d44e2542e6",
+    "plans.json": "fb618eb23d0aaa67c55fc5262119666b7c08e896ff7e562867e7ad6c7af07d72",
+    "survey.json": "cbb1d6d204bc50202ea8e47aeed8f820b69272082e25949a7e2599b554243bf9",
+    "edit/regions.json": "f9bd274fab49ebe742189133bf496c7056f1950227480dcba7afe998b1946e3c",
+    "score.py": "7be5a5a896a5f448b4c0febbb894a66518d9e72cccddeeb20853dcd9640f26f6"
+  },
+  "declined": {},
+  "generations": [
+    {
+      "index": 1,
+      "inputs": {
+        "port.rs": "09f079982e35801b12123a4d75b474d1125a918173359076c81206067aab7bbc",
+        "bindings.py": "1d24e7d75634a2caee5dc6698e95d55db6272466fdd5539c54407f71655b3565",
+        "regions.json": "f9bd274fab49ebe742189133bf496c7056f1950227480dcba7afe998b1946e3c"
+      },
+      "attempts": [],
+      "status": "build_failed",
+      "error": "Rust build failed\nerror[E0308]: mismatched types\n  --> port.rs:70:26\n   |\n70 | fn type_error() -> f64 { false }\n   |                    ---   ^^^^^ expected `f64`, found `bool`\n   |                    |\n   |                    expected `f64` because of return type\n\n\nerror: aborting due to 1 previous error\n\n\nFor more information about this error, try `rustc --explain E0308`.\n",
+      "build_ns": 4117526250
+    },
+    {
+      "index": 2,
+      "inputs": {
+        "port.rs": "76f1fff9ead3a4e70414c7a9ae61d834b90038878a726f351869841fca3dddb3",
+        "bindings.py": "1d24e7d75634a2caee5dc6698e95d55db6272466fdd5539c54407f71655b3565",
+        "regions.json": "f9bd274fab49ebe742189133bf496c7056f1950227480dcba7afe998b1946e3c"
+      },
+      "attempts": [
+        {
+          "plan": {
+            "members": [
+              "score:energy"
+            ],
+            "transfer": "pack",
+            "state": "none",
+            "batch": 0
+          },
+          "prior": 0.6999839999999999,
+          "adjustment": 0.0,
+          "score": 0.6999839999999999,
+          "features": {
+            "fraction": 1.0,
+            "retained": 0.0,
+            "frequency": 1.0,
+            "transfer": 8e-05,
+            "fusion": 0.0,
+            "resident": 0.0,
+            "chunked": 0.0,
+            "width": 1.0
+          },
+          "id": "55b4611dc3f7",
+          "status": "incompatible",
+          "executions": [
+            {
+              "side": "candidate",
+              "mode": "profile",
+              "planned_calls": 3,
+              "wall_ns": 2316464042,
+              "elapsed_ns": [
+                173625,
+                122625,
+                97292
+              ],
+              "cpu_ns": [
+                180000,
+                125000,
+                100000
+              ],
+              "abi": {
+                "score:energy": 3
+              },
+              "load_ns": 166320209,
+              "attach_ns": 247946208,
+              "dependency_ns": 35167,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 7584,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "score:energy": 1
+                },
+                {
+                  "score:energy": 2
+                },
+                {
+                  "score:energy": 3
+                }
+              ],
+              "success_by_call": [
+                {
+                  "score:energy": 1
+                },
+                {
+                  "score:energy": 2
+                },
+                {
+                  "score:energy": 3
+                }
+              ],
+              "wire_bytes": 2506,
+              "routes": {
+                "crossings": 3,
+                "native:score:energy": 3,
+                "copied_bytes": 80,
+                "marshal_ns": 124375,
+                "ffi_and_rust_ns": 59876,
+                "success:score:energy": 3
+              },
+              "peak_rss_bytes": 26427392,
+              "observation_sha256": "0bb18c99bed90ba759a7e85687b2ecd85de75f8492d4d7eb8de635204c1fd533"
+            },
+            {
+              "side": "original",
+              "mode": "shrink",
+              "planned_calls": 1,
+              "wall_ns": 3390997541,
+              "elapsed_ns": [
+                13041
+              ],
+              "cpu_ns": [
+                21000
+              ],
+              "load_ns": 4217500,
+              "attach_ns": 2000,
+              "dependency_ns": 35500,
+              "transitions": [],
+              "wire_bytes": 865,
+              "peak_rss_bytes": 25231360,
+              "observation_sha256": "2d2c37024e93f86305818f94a3be34ff55b86812d961d27427036ff4f068cf3b"
+            },
+            {
+              "side": "candidate",
+              "mode": "shrink",
+              "planned_calls": 1,
+              "wall_ns": 3023982208,
+              "elapsed_ns": [
+                83750
+              ],
+              "cpu_ns": [
+                92000
+              ],
+              "abi": {
+                "score:energy": 1
+              },
+              "load_ns": 547959,
+              "attach_ns": 9634667,
+              "dependency_ns": 22750,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 8500,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "score:energy": 1
+                }
+              ],
+              "success_by_call": [
+                {
+                  "score:energy": 1
+                }
+              ],
+              "wire_bytes": 1356,
+              "routes": {
+                "crossings": 1,
+                "native:score:energy": 1,
+                "success:score:energy": 1
+              },
+              "peak_rss_bytes": 27213824,
+              "observation_sha256": "26f44f9bf444c8cd559b2b53a0e5aa95a7d1197a590681c18f58273d35501688"
+            },
+            {
+              "side": "original",
+              "mode": "shrink",
+              "planned_calls": 1,
+              "wall_ns": 1909860834,
+              "elapsed_ns": [
+                3750
+              ],
+              "cpu_ns": [
+                7000
+              ],
+              "load_ns": 1278458,
+              "attach_ns": 1916,
+              "dependency_ns": 27625,
+              "transitions": [],
+              "wire_bytes": 826,
+              "peak_rss_bytes": 26492928,
+              "observation_sha256": "3752ec77660bfa17ff781c271547f9b2ac642284a7e4911fb26dd7d684819da6"
+            },
+            {
+              "side": "candidate",
+              "mode": "shrink",
+              "planned_calls": 1,
+              "wall_ns": 2282569125,
+              "elapsed_ns": [
+                60500
+              ],
+              "cpu_ns": [
+                66000
+              ],
+              "abi": {
+                "score:energy": 1
+              },
+              "load_ns": 1460583,
+              "attach_ns": 12436666,
+              "dependency_ns": 36291,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 4417,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "score:energy": 1
+                }
+              ],
+              "success_by_call": [
+                {
+                  "score:energy": 1
+                }
+              ],
+              "wire_bytes": 1309,
+              "routes": {
+                "crossings": 1,
+                "native:score:energy": 1,
+                "success:score:energy": 1
+              },
+              "peak_rss_bytes": 27230208,
+              "observation_sha256": "8939d39296cb32cabc029216e174e0a8cae95506a6f4142f7e16c94bc20e9449"
+            },
+            {
+              "side": "original",
+              "mode": "shrink",
+              "planned_calls": 1,
+              "wall_ns": 2799401334,
+              "elapsed_ns": [
+                3875
+              ],
+              "cpu_ns": [
+                11000
+              ],
+              "load_ns": 2021250,
+              "attach_ns": 1250,
+              "dependency_ns": 24708,
+              "transitions": [],
+              "wire_bytes": 780,
+              "peak_rss_bytes": 26411008,
+              "observation_sha256": "fcb0062028427d7aa2a6d77f34467dafe01edb743fd142287c9d6338caec410e"
+            },
+            {
+              "side": "candidate",
+              "mode": "shrink",
+              "planned_calls": 1,
+              "wall_ns": 1531283666,
+              "elapsed_ns": [
+                78125
+              ],
+              "cpu_ns": [
+                84000
+              ],
+              "abi": {
+                "score:energy": 1
+              },
+              "load_ns": 1341333,
+              "attach_ns": 17710625,
+              "dependency_ns": 38041,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 6708,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "score:energy": 1
+                }
+              ],
+              "success_by_call": [
+                {
+                  "score:energy": 1
+                }
+              ],
+              "wire_bytes": 1274,
+              "routes": {
+                "crossings": 1,
+                "native:score:energy": 1,
+                "success:score:energy": 1
+              },
+              "peak_rss_bytes": 25362432,
+              "observation_sha256": "fcb0062028427d7aa2a6d77f34467dafe01edb743fd142287c9d6338caec410e"
+            },
+            {
+              "side": "original",
+              "mode": "shrink",
+              "planned_calls": 1,
+              "wall_ns": 4454524083,
+              "elapsed_ns": [
+                5709
+              ],
+              "cpu_ns": [
+                10000
+              ],
+              "load_ns": 120451417,
+              "attach_ns": 2541,
+              "dependency_ns": 33160625,
+              "transitions": [],
+              "wire_bytes": 808,
+              "peak_rss_bytes": 25051136,
+              "observation_sha256": "c695d4375d12919d0c77369ce18069af0e4eacbe646796bc63e398fdbb815a07"
+            },
+            {
+              "side": "candidate",
+              "mode": "shrink",
+              "planned_calls": 1,
+              "wall_ns": 2516175375,
+              "elapsed_ns": [
+                74584
+              ],
+              "cpu_ns": [
+                80000
+              ],
+              "abi": {
+                "score:energy": 1
+              },
+              "load_ns": 777458,
+              "attach_ns": 35615625,
+              "dependency_ns": 28791,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 7209,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "score:energy": 1
+                }
+              ],
+              "success_by_call": [
+                {
+                  "score:energy": 1
+                }
+              ],
+              "wire_bytes": 1296,
+              "routes": {
+                "crossings": 1,
+                "native:score:energy": 1,
+                "success:score:energy": 1
+              },
+              "peak_rss_bytes": 27181056,
+              "observation_sha256": "c695d4375d12919d0c77369ce18069af0e4eacbe646796bc63e398fdbb815a07"
+            },
+            {
+              "side": "original",
+              "mode": "shrink",
+              "planned_calls": 1,
+              "wall_ns": 4057939583,
+              "elapsed_ns": [
+                4459
+              ],
+              "cpu_ns": [
+                10000
+              ],
+              "load_ns": 851917,
+              "attach_ns": 1041,
+              "dependency_ns": 24250,
+              "transitions": [],
+              "wire_bytes": 804,
+              "peak_rss_bytes": 25133056,
+              "observation_sha256": "a7a6522dbe972758590cd38749ca63fa9cc5dde4ab792e3cbc557429a5bb07eb"
+            },
+            {
+              "side": "candidate",
+              "mode": "shrink",
+              "planned_calls": 1,
+              "wall_ns": 3223855209,
+              "elapsed_ns": [
+                42084
+              ],
+              "cpu_ns": [
+                46000
+              ],
+              "abi": {
+                "score:energy": 1
+              },
+              "load_ns": 913875,
+              "attach_ns": 10851667,
+              "dependency_ns": 32166,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 3041,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "score:energy": 1
+                }
+              ],
+              "success_by_call": [
+                {
+                  "score:energy": 1
+                }
+              ],
+              "wire_bytes": 1298,
+              "routes": {
+                "crossings": 1,
+                "native:score:energy": 1,
+                "success:score:energy": 1
+              },
+              "peak_rss_bytes": 25542656,
+              "observation_sha256": "a7a6522dbe972758590cd38749ca63fa9cc5dde4ab792e3cbc557429a5bb07eb"
+            },
+            {
+              "side": "original",
+              "mode": "shrink",
+              "planned_calls": 1,
+              "wall_ns": 5501672375,
+              "elapsed_ns": [
+                5750
+              ],
+              "cpu_ns": [
+                10000
+              ],
+              "load_ns": 951834,
+              "attach_ns": 2000,
+              "dependency_ns": 31250,
+              "transitions": [],
+              "wire_bytes": 826,
+              "peak_rss_bytes": 24838144,
+              "observation_sha256": "88ea0b9615dc634f994e69dc0296fb5eeb60faab5263b536d2d11b16d2dc16b3"
+            },
+            {
+              "side": "candidate",
+              "mode": "shrink",
+              "planned_calls": 1,
+              "wall_ns": 3160156292,
+              "elapsed_ns": [
+                63917
+              ],
+              "cpu_ns": [
+                71000
+              ],
+              "abi": {
+                "score:energy": 1
+              },
+              "load_ns": 712958,
+              "attach_ns": 391372375,
+              "dependency_ns": 23417,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 5792,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "score:energy": 1
+                }
+              ],
+              "success_by_call": [
+                {
+                  "score:energy": 1
+                }
+              ],
+              "wire_bytes": 1309,
+              "routes": {
+                "crossings": 1,
+                "native:score:energy": 1,
+                "success:score:energy": 1
+              },
+              "peak_rss_bytes": 26968064,
+              "observation_sha256": "969abec58eedc19b84d29491e4ea589406a6180032786bbf69d8edf9b3da1ae7"
+            },
+            {
+              "side": "original",
+              "mode": "shrink",
+              "planned_calls": 1,
+              "wall_ns": 4354106500,
+              "elapsed_ns": [
+                5042
+              ],
+              "cpu_ns": [
+                11000
+              ],
+              "load_ns": 99430208,
+              "attach_ns": 1709,
+              "dependency_ns": 36125,
+              "transitions": [],
+              "wire_bytes": 828,
+              "peak_rss_bytes": 24723456,
+              "observation_sha256": "88ea0b9615dc634f994e69dc0296fb5eeb60faab5263b536d2d11b16d2dc16b3"
+            },
+            {
+              "side": "candidate",
+              "mode": "shrink",
+              "planned_calls": 1,
+              "wall_ns": 2592722583,
+              "elapsed_ns": [
+                61250
+              ],
+              "cpu_ns": [
+                66000
+              ],
+              "abi": {
+                "score:energy": 1
+              },
+              "load_ns": 687834,
+              "attach_ns": 31572916,
+              "dependency_ns": 25458,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 5208,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "score:energy": 1
+                }
+              ],
+              "success_by_call": [
+                {
+                  "score:energy": 1
+                }
+              ],
+              "wire_bytes": 1308,
+              "routes": {
+                "crossings": 1,
+                "native:score:energy": 1,
+                "success:score:energy": 1
+              },
+              "peak_rss_bytes": 25575424,
+              "observation_sha256": "969abec58eedc19b84d29491e4ea589406a6180032786bbf69d8edf9b3da1ae7"
+            }
+          ],
+          "mismatch": {
+            "id": "sample",
+            "field": "after",
+            "path": [
+              2,
+              2,
+              1
+            ],
+            "reference": {
+              "id": "sample",
+              "input_sha256": "d96acb1c055b28e40a74ebc88d7f21cba66d2a2a5385a6439a5b8280fa9e5457",
+              "returns": true,
+              "after": [
+                "tuple",
+                4,
+                [
+                  [
+                    "list",
+                    1,
+                    [
+                      [
+                        "list",
+                        2,
+                        [
+                          [
+                            "float",
+                            "0x1.0000000000000p+2"
+                          ],
+                          [
+                            "float",
+                            "-0x1.0000000000000p+0"
+                          ],
+                          [
+                            "float",
+                            "0x1.0000000000000p+1"
+                          ],
+                          [
+                            "float",
+                            "0x1.2000000000000p+3"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "dict",
+                    3,
+                    []
+                  ],
+                  [
+                    "float",
+                    "0x1.9800000000000p+6"
+                  ],
+                  [
+                    "tuple",
+                    5,
+                    [
+                      [
+                        "tuple",
+                        0,
+                        [
+                          [
+                            "ref",
+                            1
+                          ],
+                          [
+                            "ref",
+                            3
+                          ]
+                        ]
+                      ],
+                      [
+                        "ref",
+                        1
+                      ],
+                      [
+                        "ref",
+                        2
+                      ],
+                      [
+                        "ref",
+                        3
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              "effects": {
+                "events": [],
+                "files": []
+              },
+              "state": [
+                "dict",
+                0,
+                []
+              ]
+            },
+            "candidate": {
+              "id": "sample",
+              "input_sha256": "d96acb1c055b28e40a74ebc88d7f21cba66d2a2a5385a6439a5b8280fa9e5457",
+              "returns": true,
+              "after": [
+                "tuple",
+                4,
+                [
+                  [
+                    "list",
+                    1,
+                    [
+                      [
+                        "list",
+                        2,
+                        [
+                          [
+                            "float",
+                            "0x1.0000000000000p+2"
+                          ],
+                          [
+                            "float",
+                            "-0x1.0000000000000p+0"
+                          ],
+                          [
+                            "float",
+                            "0x1.0000000000000p+1"
+                          ],
+                          [
+                            "float",
+                            "0x1.2000000000000p+3"
+                          ]
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "dict",
+                    3,
+                    []
+                  ],
+                  [
+                    "float",
+                    "0x1.5800000000000p+6"
+                  ],
+                  [
+                    "tuple",
+                    5,
+                    [
+                      [
+                        "tuple",
+                        0,
+                        [
+                          [
+                            "ref",
+                            1
+                          ],
+                          [
+                            "ref",
+                            3
+                          ]
+                        ]
+                      ],
+                      [
+                        "ref",
+                        1
+                      ],
+                      [
+                        "ref",
+                        2
+                      ],
+                      [
+                        "ref",
+                        3
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              "effects": {
+                "events": [],
+                "files": []
+              },
+              "state": [
+                "dict",
+                0,
+                []
+              ]
+            },
+            "route": [
+              "score:energy"
+            ]
+          },
+          "witness": {
+            "cases": [
+              {
+                "id": "sample",
+                "args": [
+                  [
+                    1.0
+                  ]
+                ]
+              }
+            ],
+            "attempts": 7,
+            "reproduced": true
+          },
+          "wall_ns": 47155411375
+        }
+      ],
+      "status": "complete",
+      "artifacts": {
+        "port.rs": "76f1fff9ead3a4e70414c7a9ae61d834b90038878a726f351869841fca3dddb3",
+        "bindings.py": "1d24e7d75634a2caee5dc6698e95d55db6272466fdd5539c54407f71655b3565",
+        "regions.json": "f9bd274fab49ebe742189133bf496c7056f1950227480dcba7afe998b1946e3c",
+        "build.json": "bbcc546a0d35b013d7ced1b3440352533c163bb682ae17f2afec3f87427fd857",
+        "regions.dylib": "9cfe05143c611e927f2989337c88faf15a40b24bedb12164d3976af619863165"
+      },
+      "build_ns": 5559339000,
+      "diagnostics": []
+    },
+    {
+      "index": 3,
+      "inputs": {
+        "port.rs": "403bcac0cb9561e1e7308f37d939be240c3ffb86f9e8ba1b01a8d6f7e51ee10d",
+        "bindings.py": "1d24e7d75634a2caee5dc6698e95d55db6272466fdd5539c54407f71655b3565",
+        "regions.json": "f9bd274fab49ebe742189133bf496c7056f1950227480dcba7afe998b1946e3c"
+      },
+      "attempts": [
+        {
+          "plan": {
+            "members": [
+              "score:energy"
+            ],
+            "transfer": "pack",
+            "state": "none",
+            "batch": 0
+          },
+          "prior": 0.6999839999999999,
+          "adjustment": 0.0,
+          "score": 0.6999839999999999,
+          "features": {
+            "fraction": 1.0,
+            "retained": 0.0,
+            "frequency": 1.0,
+            "transfer": 8e-05,
+            "fusion": 0.0,
+            "resident": 0.0,
+            "chunked": 0.0,
+            "width": 1.0
+          },
+          "id": "55b4611dc3f7",
+          "status": "compatible",
+          "executions": [
+            {
+              "side": "candidate",
+              "mode": "profile",
+              "planned_calls": 3,
+              "wall_ns": 4168132917,
+              "elapsed_ns": [
+                229250,
+                542291,
+                86167
+              ],
+              "cpu_ns": [
+                238000,
+                332000,
+                89000
+              ],
+              "abi": {
+                "score:energy": 3
+              },
+              "load_ns": 1076042,
+              "attach_ns": 839054708,
+              "dependency_ns": 41583,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 9500,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "score:energy": 1
+                },
+                {
+                  "score:energy": 2
+                },
+                {
+                  "score:energy": 3
+                }
+              ],
+              "success_by_call": [
+                {
+                  "score:energy": 1
+                },
+                {
+                  "score:energy": 2
+                },
+                {
+                  "score:energy": 3
+                }
+              ],
+              "wire_bytes": 2504,
+              "routes": {
+                "crossings": 3,
+                "native:score:energy": 3,
+                "copied_bytes": 80,
+                "marshal_ns": 433958,
+                "ffi_and_rust_ns": 115667,
+                "success:score:energy": 3
+              },
+              "peak_rss_bytes": 25903104,
+              "observation_sha256": "b480ed506266c6764dcf2067f3f1fb2bea09ee573cf4d7884f429400ee3ac9c7"
+            },
+            {
+              "side": "candidate",
+              "mode": "memory",
+              "planned_calls": 3,
+              "wall_ns": 5261994583,
+              "elapsed_ns": [
+                375208,
+                695959,
+                169875
+              ],
+              "cpu_ns": [
+                386000,
+                516000,
+                174000
+              ],
+              "abi": {
+                "score:energy": 3
+              },
+              "load_ns": 6084333,
+              "attach_ns": 17448208,
+              "dependency_ns": 31709,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 12042,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "score:energy": 1
+                },
+                {
+                  "score:energy": 2
+                },
+                {
+                  "score:energy": 3
+                }
+              ],
+              "success_by_call": [
+                {
+                  "score:energy": 1
+                },
+                {
+                  "score:energy": 2
+                },
+                {
+                  "score:energy": 3
+                }
+              ],
+              "wire_bytes": 2468,
+              "routes": {
+                "crossings": 3,
+                "native:score:energy": 3,
+                "success:score:energy": 3
+              },
+              "peak_rss_bytes": 25673728,
+              "traced_peak_bytes": 25133,
+              "observation_sha256": "b480ed506266c6764dcf2067f3f1fb2bea09ee573cf4d7884f429400ee3ac9c7"
+            },
+            {
+              "side": "original",
+              "mode": "time",
+              "planned_calls": 3,
+              "wall_ns": 2679390041,
+              "elapsed_ns": [
+                53586541,
+                10000,
+                10541
+              ],
+              "cpu_ns": [
+                50000,
+                17000,
+                19000
+              ],
+              "load_ns": 774834,
+              "attach_ns": 958,
+              "dependency_ns": 41084,
+              "transitions": [],
+              "wire_bytes": 1833,
+              "peak_rss_bytes": 26525696,
+              "observation_sha256": "b480ed506266c6764dcf2067f3f1fb2bea09ee573cf4d7884f429400ee3ac9c7"
+            },
+            {
+              "side": "candidate",
+              "mode": "time",
+              "planned_calls": 3,
+              "wall_ns": 2386450792,
+              "elapsed_ns": [
+                83791,
+                48625,
+                289500
+              ],
+              "cpu_ns": [
+                93000,
+                54000,
+                92000
+              ],
+              "abi": {
+                "score:energy": 3
+              },
+              "load_ns": 1384542,
+              "attach_ns": 16340209,
+              "dependency_ns": 44000,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 10750,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "score:energy": 1
+                },
+                {
+                  "score:energy": 2
+                },
+                {
+                  "score:energy": 3
+                }
+              ],
+              "success_by_call": [
+                {
+                  "score:energy": 1
+                },
+                {
+                  "score:energy": 2
+                },
+                {
+                  "score:energy": 3
+                }
+              ],
+              "wire_bytes": 2403,
+              "routes": {
+                "crossings": 3,
+                "native:score:energy": 3,
+                "success:score:energy": 3
+              },
+              "peak_rss_bytes": 26198016,
+              "observation_sha256": "b480ed506266c6764dcf2067f3f1fb2bea09ee573cf4d7884f429400ee3ac9c7"
+            },
+            {
+              "side": "candidate",
+              "mode": "time",
+              "planned_calls": 3,
+              "wall_ns": 3367277791,
+              "elapsed_ns": [
+                98500,
+                35917,
+                18459
+              ],
+              "cpu_ns": [
+                105000,
+                39000,
+                20000
+              ],
+              "abi": {
+                "score:energy": 3
+              },
+              "load_ns": 183497792,
+              "attach_ns": 493833959,
+              "dependency_ns": 30375,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 7917,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "score:energy": 1
+                },
+                {
+                  "score:energy": 2
+                },
+                {
+                  "score:energy": 3
+                }
+              ],
+              "success_by_call": [
+                {
+                  "score:energy": 1
+                },
+                {
+                  "score:energy": 2
+                },
+                {
+                  "score:energy": 3
+                }
+              ],
+              "wire_bytes": 2405,
+              "routes": {
+                "crossings": 3,
+                "native:score:energy": 3,
+                "success:score:energy": 3
+              },
+              "peak_rss_bytes": 24887296,
+              "observation_sha256": "b480ed506266c6764dcf2067f3f1fb2bea09ee573cf4d7884f429400ee3ac9c7"
+            },
+            {
+              "side": "original",
+              "mode": "time",
+              "planned_calls": 3,
+              "wall_ns": 5762924167,
+              "elapsed_ns": [
+                3833,
+                2750,
+                1167
+              ],
+              "cpu_ns": [
+                8000,
+                6000,
+                2000
+              ],
+              "load_ns": 772333,
+              "attach_ns": 1250,
+              "dependency_ns": 28541,
+              "transitions": [],
+              "wire_bytes": 1825,
+              "peak_rss_bytes": 25116672,
+              "observation_sha256": "b480ed506266c6764dcf2067f3f1fb2bea09ee573cf4d7884f429400ee3ac9c7"
+            },
+            {
+              "side": "original",
+              "mode": "time",
+              "planned_calls": 3,
+              "wall_ns": 3619895500,
+              "elapsed_ns": [
+                6458,
+                3583,
+                1625
+              ],
+              "cpu_ns": [
+                14000,
+                6000,
+                3000
+              ],
+              "load_ns": 7868333,
+              "attach_ns": 2000,
+              "dependency_ns": 43792,
+              "transitions": [],
+              "wire_bytes": 1827,
+              "peak_rss_bytes": 25280512,
+              "observation_sha256": "b480ed506266c6764dcf2067f3f1fb2bea09ee573cf4d7884f429400ee3ac9c7"
+            },
+            {
+              "side": "candidate",
+              "mode": "time",
+              "planned_calls": 3,
+              "wall_ns": 3789957083,
+              "elapsed_ns": [
+                117833,
+                37000,
+                34000
+              ],
+              "cpu_ns": [
+                126000,
+                41000,
+                38000
+              ],
+              "abi": {
+                "score:energy": 3
+              },
+              "load_ns": 1127834,
+              "attach_ns": 9376459,
+              "dependency_ns": 46500,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 9500,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "score:energy": 1
+                },
+                {
+                  "score:energy": 2
+                },
+                {
+                  "score:energy": 3
+                }
+              ],
+              "success_by_call": [
+                {
+                  "score:energy": 1
+                },
+                {
+                  "score:energy": 2
+                },
+                {
+                  "score:energy": 3
+                }
+              ],
+              "wire_bytes": 2402,
+              "routes": {
+                "crossings": 3,
+                "native:score:energy": 3,
+                "success:score:energy": 3
+              },
+              "peak_rss_bytes": 27246592,
+              "observation_sha256": "b480ed506266c6764dcf2067f3f1fb2bea09ee573cf4d7884f429400ee3ac9c7"
+            },
+            {
+              "side": "candidate",
+              "mode": "time",
+              "planned_calls": 3,
+              "wall_ns": 4488388125,
+              "elapsed_ns": [
+                133708,
+                74041,
+                25542
+              ],
+              "cpu_ns": [
+                96000,
+                81000,
+                28000
+              ],
+              "abi": {
+                "score:energy": 3
+              },
+              "load_ns": 2061375,
+              "attach_ns": 20227708,
+              "dependency_ns": 44334,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 8875,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "score:energy": 1
+                },
+                {
+                  "score:energy": 2
+                },
+                {
+                  "score:energy": 3
+                }
+              ],
+              "success_by_call": [
+                {
+                  "score:energy": 1
+                },
+                {
+                  "score:energy": 2
+                },
+                {
+                  "score:energy": 3
+                }
+              ],
+              "wire_bytes": 2402,
+              "routes": {
+                "crossings": 3,
+                "native:score:energy": 3,
+                "success:score:energy": 3
+              },
+              "peak_rss_bytes": 25395200,
+              "observation_sha256": "b480ed506266c6764dcf2067f3f1fb2bea09ee573cf4d7884f429400ee3ac9c7"
+            },
+            {
+              "side": "original",
+              "mode": "time",
+              "planned_calls": 3,
+              "wall_ns": 1823319208,
+              "elapsed_ns": [
+                12125,
+                4666,
+                1666
+              ],
+              "cpu_ns": [
+                26000,
+                9000,
+                4000
+              ],
+              "load_ns": 644958,
+              "attach_ns": 1375,
+              "dependency_ns": 27541,
+              "transitions": [],
+              "wire_bytes": 1827,
+              "peak_rss_bytes": 26558464,
+              "observation_sha256": "b480ed506266c6764dcf2067f3f1fb2bea09ee573cf4d7884f429400ee3ac9c7"
+            },
+            {
+              "side": "original",
+              "mode": "time",
+              "planned_calls": 3,
+              "wall_ns": 4402756250,
+              "elapsed_ns": [
+                7584,
+                6917,
+                2208
+              ],
+              "cpu_ns": [
+                19000,
+                12000,
+                5000
+              ],
+              "load_ns": 421237500,
+              "attach_ns": 2542,
+              "dependency_ns": 38375,
+              "transitions": [],
+              "wire_bytes": 1830,
+              "peak_rss_bytes": 25051136,
+              "observation_sha256": "b480ed506266c6764dcf2067f3f1fb2bea09ee573cf4d7884f429400ee3ac9c7"
+            },
+            {
+              "side": "candidate",
+              "mode": "time",
+              "planned_calls": 3,
+              "wall_ns": 4361015875,
+              "elapsed_ns": [
+                79125,
+                57458,
+                29166
+              ],
+              "cpu_ns": [
+                86000,
+                63000,
+                33000
+              ],
+              "abi": {
+                "score:energy": 3
+              },
+              "load_ns": 1169083,
+              "attach_ns": 33244834,
+              "dependency_ns": 49333,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 9542,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "score:energy": 1
+                },
+                {
+                  "score:energy": 2
+                },
+                {
+                  "score:energy": 3
+                }
+              ],
+              "success_by_call": [
+                {
+                  "score:energy": 1
+                },
+                {
+                  "score:energy": 2
+                },
+                {
+                  "score:energy": 3
+                }
+              ],
+              "wire_bytes": 2401,
+              "routes": {
+                "crossings": 3,
+                "native:score:energy": 3,
+                "success:score:energy": 3
+              },
+              "peak_rss_bytes": 25804800,
+              "observation_sha256": "b480ed506266c6764dcf2067f3f1fb2bea09ee573cf4d7884f429400ee3ac9c7"
+            }
+          ],
+          "still_python": {},
+          "routes": {
+            "crossings": 3,
+            "native:score:energy": 3,
+            "copied_bytes": 80,
+            "marshal_ns": 433958,
+            "ffi_and_rust_ns": 115667,
+            "success:score:energy": 3
+          },
+          "pairs": [
+            {
+              "original_cpu_ns": 86000,
+              "original_ns": 53607082,
+              "candidate_cpu_ns": 239000,
+              "candidate_ns": 421916
+            },
+            {
+              "candidate_cpu_ns": 164000,
+              "candidate_ns": 152876,
+              "original_cpu_ns": 16000,
+              "original_ns": 7750
+            },
+            {
+              "original_cpu_ns": 23000,
+              "original_ns": 11666,
+              "candidate_cpu_ns": 205000,
+              "candidate_ns": 188833
+            },
+            {
+              "candidate_cpu_ns": 205000,
+              "candidate_ns": 233291,
+              "original_cpu_ns": 39000,
+              "original_ns": 18457
+            },
+            {
+              "original_cpu_ns": 36000,
+              "original_ns": 16709,
+              "candidate_cpu_ns": 182000,
+              "candidate_ns": 165749
+            }
+          ],
+          "summary": {
+            "original_ns": 16709,
+            "candidate_ns": 188833,
+            "speedup": 0.07911578243481317,
+            "cpu_speedup": 0.1902439024390244,
+            "paired_wins": 1,
+            "trials": 5,
+            "useful": false
+          },
+          "metrics": {
+            "original": {
+              "calls_per_second": 179543.95834580166,
+              "peak_rss_bytes": 26558464,
+              "median_worker_ns": 3619895500,
+              "median_load_ns": 774834,
+              "median_attach_ns": 1375
+            },
+            "candidate": {
+              "calls_per_second": 15887.053639988773,
+              "peak_rss_bytes": 27246592,
+              "median_worker_ns": 3789957083,
+              "median_load_ns": 1384542,
+              "median_attach_ns": 20227708
+            },
+            "calls": [
+              {
+                "id": "sample",
+                "original_ns": 7584,
+                "candidate_ns": 98500,
+                "speedup": 0.09068268166452269
+              },
+              {
+                "id": "signs",
+                "original_ns": 4666,
+                "candidate_ns": 48625,
+                "speedup": 0.09683783783783784
+              },
+              {
+                "id": "empty",
+                "original_ns": 1666,
+                "candidate_ns": 29166,
+                "speedup": 0.06322119291402568
+              }
+            ]
+          },
+          "wall_ns": 46180972292
+        }
+      ],
+      "status": "complete",
+      "artifacts": {
+        "port.rs": "403bcac0cb9561e1e7308f37d939be240c3ffb86f9e8ba1b01a8d6f7e51ee10d",
+        "bindings.py": "1d24e7d75634a2caee5dc6698e95d55db6272466fdd5539c54407f71655b3565",
+        "regions.json": "f9bd274fab49ebe742189133bf496c7056f1950227480dcba7afe998b1946e3c",
+        "build.json": "790c8a5b3b8a59f99653eab831f6ee1b2df5be44e029695712ef2ba1c5048703",
+        "regions.dylib": "e9eaf3a8941bac0aef059d811ffbf874ae0a655223155a6f6eb1b63b7604dc33"
+      },
+      "build_ns": 8918507292,
+      "diagnostics": []
+    }
+  ],
+  "prepare_ns": 11528825917,
+  "selected": null,
+  "decision": "original",
+  "reason": "No eligible improvement on the development workload"
+}

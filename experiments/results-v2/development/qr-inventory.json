@@ -1,0 +1,368 @@
+{
+  "schema": "rust-anything/analyze@1",
+  "language": "python",
+  "summary": {
+    "packages": 1,
+    "source_files": 16,
+    "test_files": 0,
+    "ui_files": 0,
+    "loc": 1604,
+    "units": 4,
+    "ready": 3,
+    "caution": 1,
+    "blocked": 0,
+    "keep": 0,
+    "parse_errors": 0
+  },
+  "packages": [
+    {
+      "name": "qr",
+      "dir": "",
+      "order": 1,
+      "runtime": "portable",
+      "workspace_deps": [],
+      "test_files": 0,
+      "units": [
+        "encode.py",
+        "qrcode/",
+        "qrcode/compat/",
+        "qrcode/image/styles/"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "encode.py",
+      "package": "qr",
+      "files": [
+        "encode.py"
+      ],
+      "loc": 12,
+      "wave": 2,
+      "readiness": 98,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 1,
+          "samples": [
+            "encode.py:6"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "qrcode/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 8.3,
+      "priority": 67,
+      "exports": 1,
+      "bridgeable": 1,
+      "parse_errors": 0,
+      "notes": [
+        "No tests found: write characterization tests against the original code first.",
+        "Imports `qrcode/`: port it first, or port them together."
+      ]
+    },
+    {
+      "id": "qrcode/",
+      "package": "qr",
+      "files": [
+        "qrcode/LUT.py",
+        "qrcode/__init__.py",
+        "qrcode/base.py",
+        "qrcode/constants.py",
+        "qrcode/exceptions.py",
+        "qrcode/image/__init__.py",
+        "qrcode/image/base.py",
+        "qrcode/image/pure.py",
+        "qrcode/image/styles/moduledrawers/__init__.py",
+        "qrcode/image/styles/moduledrawers/base.py",
+        "qrcode/main.py",
+        "qrcode/util.py"
+      ],
+      "loc": 1587,
+      "wave": 1,
+      "readiness": 0,
+      "status": "caution",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "string-offsets",
+          "severity": "high",
+          "count": 15,
+          "samples": [
+            "qrcode/__init__.py:39",
+            "qrcode/base.py:255",
+            "qrcode/base.py:283"
+          ]
+        },
+        {
+          "risk": "dynamic-regex",
+          "severity": "high",
+          "count": 6,
+          "samples": [
+            "qrcode/util.py:34",
+            "qrcode/util.py:369",
+            "qrcode/util.py:370"
+          ]
+        },
+        {
+          "risk": "unordered-iteration",
+          "severity": "high",
+          "count": 1,
+          "samples": [
+            "qrcode/image/styles/moduledrawers/__init__.py:18"
+          ]
+        },
+        {
+          "risk": "dynamic-typing",
+          "severity": "medium",
+          "count": 60,
+          "samples": [
+            "qrcode/base.py:235",
+            "qrcode/base.py:241",
+            "qrcode/base.py:246"
+          ]
+        },
+        {
+          "risk": "integer-semantics",
+          "severity": "medium",
+          "count": 34,
+          "samples": [
+            "qrcode/base.py:10",
+            "qrcode/main.py:317",
+            "qrcode/main.py:444"
+          ]
+        },
+        {
+          "risk": "division-semantics",
+          "severity": "medium",
+          "count": 29,
+          "samples": [
+            "qrcode/base.py:242",
+            "qrcode/base.py:286",
+            "qrcode/base.py:298"
+          ]
+        },
+        {
+          "risk": "generators",
+          "severity": "medium",
+          "count": 18,
+          "samples": [
+            "qrcode/image/pure.py:34",
+            "qrcode/image/pure.py:47",
+            "qrcode/image/pure.py:48"
+          ]
+        },
+        {
+          "risk": "class-inheritance",
+          "severity": "medium",
+          "count": 8,
+          "samples": [
+            "qrcode/base.py:301",
+            "qrcode/exceptions.py:1",
+            "qrcode/image/base.py:15"
+          ]
+        },
+        {
+          "risk": "shared-state",
+          "severity": "medium",
+          "count": 5,
+          "samples": [
+            "qrcode/__init__.py:39",
+            "qrcode/base.py:10",
+            "qrcode/base.py:13"
+          ]
+        },
+        {
+          "risk": "number-semantics",
+          "severity": "low",
+          "count": 57,
+          "samples": [
+            "qrcode/base.py:14",
+            "qrcode/base.py:273",
+            "qrcode/base.py:291"
+          ]
+        },
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 22,
+          "samples": [
+            "qrcode/base.py:237",
+            "qrcode/base.py:248",
+            "qrcode/base.py:308"
+          ]
+        }
+      ],
+      "internal_deps": [
+        "qrcode/compat/"
+      ],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 1,
+      "density": 5.9,
+      "priority": 15,
+      "exports": 31,
+      "bridgeable": 15,
+      "parse_errors": 0,
+      "notes": [
+        "1 import uses aliases or virtual modules and was not followed.",
+        "One unit with `qrcode/image/`, `qrcode/image/styles/moduledrawers/`: they import each other, so they are ported together.",
+        "No tests found: write characterization tests against the original code first.",
+        "Check the runtime boundary with `qrcode/compat/` before porting.",
+        "Status caution: read its risks before you pick it."
+      ],
+      "merged": [
+        "qrcode/image/",
+        "qrcode/image/styles/moduledrawers/"
+      ]
+    },
+    {
+      "id": "qrcode/compat/",
+      "package": "qr",
+      "files": [
+        "qrcode/compat/__init__.py",
+        "qrcode/compat/png.py"
+      ],
+      "loc": 5,
+      "wave": 0,
+      "readiness": 94,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [
+        {
+          "risk": "exceptions",
+          "severity": "low",
+          "count": 1,
+          "samples": [
+            "qrcode/compat/png.py:4"
+          ]
+        }
+      ],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [
+        "png"
+      ],
+      "direct_tests": 0,
+      "fan_in": 1,
+      "density": 0.0,
+      "priority": 47,
+      "exports": 0,
+      "bridgeable": 0,
+      "parse_errors": 0,
+      "notes": [
+        "1 PyPI dependency not in the crate table: check it by hand.",
+        "Leaf: imports no other unit.",
+        "No tests found: write characterization tests against the original code first."
+      ]
+    },
+    {
+      "id": "qrcode/image/styles/",
+      "package": "qr",
+      "files": [
+        "qrcode/image/styles/__init__.py"
+      ],
+      "loc": 0,
+      "wave": 0,
+      "readiness": 100,
+      "status": "ready",
+      "bridge": "pyo3",
+      "platforms": [],
+      "risks": [],
+      "internal_deps": [],
+      "workspace_deps": [],
+      "external_deps": [],
+      "direct_tests": 0,
+      "fan_in": 0,
+      "density": 0.0,
+      "priority": 50,
+      "exports": 0,
+      "bridgeable": 0,
+      "parse_errors": 0,
+      "notes": [
+        "Leaf: imports no other unit.",
+        "No tests found: write characterization tests against the original code first."
+      ]
+    }
+  ],
+  "start_here": [
+    "qrcode/"
+  ],
+  "dependencies": [
+    {
+      "name": "png",
+      "used_by": 1,
+      "crates": null,
+      "fit": "unknown",
+      "note": ""
+    }
+  ],
+  "scope": {
+    "mode": "published",
+    "planned_files": 16,
+    "left_out": []
+  },
+  "next": [
+    {
+      "about": "qrcode/",
+      "why": "Pick 1 of 1: priority 15, readiness 0, 1587 lines, status caution. Runtime wave 1. The import cycle includes `qrcode/image/`, `qrcode/image/styles/moduledrawers/`. Check `qrcode/compat/` first. Review the flagged boundaries before recording.",
+      "undecided": [
+        "Runtime dependency `qrcode/compat/`. Verify the external package boundary before choosing a Rust replacement.",
+        "Trace one entry through the cycle and test that boundary before splitting it.",
+        "Check for shared state on this path. Compare repeated calls and a fresh run.",
+        "Imports it could not follow (aliases or virtual modules), so its dependencies may be incomplete: `qrcode.image.pil` in `qrcode/main.py`.",
+        "16 of 31 exports cannot cross the bridge as declared: `bridge` keeps them in the original and says why."
+      ],
+      "look_at": [
+        "qrcode/__init__.py:39",
+        "qrcode/main.py",
+        "qrcode/base.py:255",
+        "qrcode/base.py:283",
+        "qrcode/util.py:34"
+      ],
+      "plan": {
+        "action": "review",
+        "runtime_wave": 1,
+        "runtime_dependencies": [
+          "qrcode/compat/"
+        ],
+        "checks": [
+          {
+            "kind": "unresolved",
+            "unit": "qrcode/",
+            "at": "qrcode/main.py"
+          },
+          {
+            "kind": "unknown-package",
+            "unit": "qrcode/compat/"
+          },
+          {
+            "kind": "cycle",
+            "unit": "qrcode/"
+          },
+          {
+            "kind": "state",
+            "unit": "qrcode/",
+            "at": "qrcode/__init__.py:39"
+          },
+          {
+            "kind": "caution",
+            "unit": "qrcode/"
+          }
+        ]
+      }
+    }
+  ]
+}

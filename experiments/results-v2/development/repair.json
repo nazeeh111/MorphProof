@@ -1,0 +1,15 @@
+{
+  "status": "compatible on development only",
+  "witness": {
+    "id": "sample",
+    "args": [
+      [
+        1.0
+      ]
+    ]
+  },
+  "decision": "original",
+  "builds": 3,
+  "repair": "scripted removal of seeded faults",
+  "elapsed_ns": 124353366541
+}

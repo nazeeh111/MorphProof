@@ -37,6 +37,7 @@ jobs:
           toolchain: 1.99.1
       - run: python -m pip install . -r experiments/requirements-applications.txt
       - run: python experiments/panel.py ${{ matrix.app }} runs/panel --budget 4
+      - run: python experiments/ci_summary.py runs/panel panel-${{ matrix.app }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -91,6 +92,7 @@ jobs:
             node runs/node-$ext/check.mjs
           done
           node experiments/rust-anything/sweep.mjs runs/node-mts > runs/sweep.json
+      - run: python experiments/ci_summary.py runs portable
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -159,6 +161,7 @@ jobs:
           "$exe" --version
           (cd examples/png && "$exe" profile --json --lang python . -- python run.py) > runs/baselines/rust-anything-png.json
           "$exe" analyze --json examples/qr > runs/baselines/rust-anything-qr.json
+      - run: python experiments/ci_summary.py runs/baselines comparisons
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -187,6 +190,7 @@ jobs:
           components: rustfmt
       - run: python -m pip install ./runs/py2many
       - run: python experiments/translate_baseline.py runs/translations examples/kernels.py examples/png/png.py examples/array/signal_app.py examples/telemetry/meter.py examples/qr/qrcode/util.py
+      - run: python experiments/ci_summary.py runs/translations py2many
       - uses: actions/upload-artifact@v4
         if: always()
         with:

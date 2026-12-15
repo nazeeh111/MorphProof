@@ -9,6 +9,7 @@ from ..transform import UnsupportedSource
 from .build import rustfmt
 from .numeric import RUST_NUMERIC, numeric, fuse, state_machine, composition
 from .bytecode import ByteLoop
+from .summation import builtin
 from .custom import grid
 from .spec import digest, module_path, save
 
@@ -56,6 +57,10 @@ def definitions(tree):
     names = {}
     blocked = {
         "abs",
+        "sum",
+        "max",
+        "min",
+        "float",
         "len",
         "range",
         "ValueError",
@@ -153,7 +158,13 @@ def generate(manifest, files):
                 body = ByteLoop(node).lower(symbol)
                 meta = dict(kind="byte-loop", params=params)
             else:
-                body, meta = numeric(node, kind, signature(node, 1), symbol)
+                params = signature(node, 1)
+                special = (
+                    builtin(node, params[0], symbol)
+                    if kind in ("auto", "reduce")
+                    else None
+                )
+                body, meta = special or numeric(node, kind, params, symbol)
         except UnsupportedSource as exc:
             declined[key] = str(exc)
             continue

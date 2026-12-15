@@ -1,0 +1,20 @@
+{
+  "sha256": "9039d027018fcb5fd7c6591638525fcd07ecc68e9b09bd6e42ab624aac0b1cdb",
+  "python": "3.13.2",
+  "subject": "colorsys",
+  "counts": {
+    "rgb_to_yiq": 400,
+    "yiq_to_rgb": 400,
+    "rgb_to_hls": 400,
+    "exceptions": 94,
+    "hls_to_rgb": 400,
+    "rgb_to_hsv": 400,
+    "hsv_to_rgb": 400
+  },
+  "calls": 2400,
+  "mismatches": 0,
+  "failures": [],
+  "observation_sha256": "6b82c59ae84553d176de6ae5d2535bbca9788a5266ef44237600af9af73d8d16",
+  "successful_call_ns": 330144071,
+  "exception_ns": 267412
+}

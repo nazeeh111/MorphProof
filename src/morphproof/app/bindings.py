@@ -11,6 +11,7 @@ from functools import wraps
 import hashlib
 import importlib
 import inspect
+import sys
 import json
 from pathlib import Path
 from threading import RLock
@@ -181,6 +182,14 @@ class Router:
         self.lib = C.PyDLL(str(path.resolve()))
         for key in plan["members"]:
             target = self.targets[key]
+            if "compensated" in target and (
+                sys.implementation.name != "cpython"
+                or not (3, 10) <= sys.version_info[:2] <= (3, 14)
+                or (sys.version_info[:2] >= (3, 12)) != target["compensated"]
+            ):
+                raise RuntimeError(
+                    "CPython summation model differs. Regenerate for this interpreter."
+                )
             module_name, name = key.split(":")
             module = importlib.import_module(module_name)
             _check_region(module, target)
@@ -346,6 +355,9 @@ class Router:
             self.counts["copied_bytes"] += moved
             self.counts["marshal_ns"] += before - start + perf_counter_ns() - after
             self.counts["ffi_and_rust_ns"] += after - before
+        # A bare sum with no terms preserves its integer start value.
+        if target.get("empty_int") and n == 0 and result == 0.0:
+            return 0
         return result
 
     def enable(self):

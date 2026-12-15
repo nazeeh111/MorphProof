@@ -186,6 +186,46 @@ class Reduction(_Lower):
             return f"registers[{self.fields.index(name[len('_mp_register_') :])}]"
         return super().local(name)
 
+    def condition(self, node, assigned):
+        if isinstance(node, ast.Name) and node.id == self.parameter:
+            return "(!values.is_empty())"
+        return super().condition(node, assigned)
+
+    def expr(self, node, assigned):
+        if (
+            isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Name)
+            and not node.keywords
+        ):
+            name = node.func.id
+            if name in ("max", "min", "float") and (
+                name == self.parameter or name in self.shadowed
+            ):
+                self.fail(node, "Shadowed numerical builtin")
+            if name in ("max", "min") and len(node.args) == 2:
+                left, lt = self.expr(node.args[0], assigned)
+                right, rt = self.expr(node.args[1], assigned)
+                if lt != "float" or rt != "float":
+                    self.fail(node, "Use float operands for min or max")
+                comparison = "<" if name == "min" else ">"
+                # Ties, including opposite signed zeros, keep the first operand.
+                return (
+                    f"({{ let a = {left}; let b = {right}; if b {comparison} a {{ b }} else {{ a }} }})",
+                    "float",
+                )
+            if (
+                name == "float"
+                and len(node.args) == 1
+                and isinstance(node.args[0], ast.Constant)
+            ):
+                if node.args[0].value in ("inf", "+inf", "-inf"):
+                    return (
+                        "f64::NEG_INFINITY"
+                        if node.args[0].value == "-inf"
+                        else "f64::INFINITY"
+                    ), "float"
+        return super().expr(node, assigned)
+
     def iterable(self, node):
         if self.chain:
             if not isinstance(node, ast.Name) or node.id != self.parameter:

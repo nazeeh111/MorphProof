@@ -30,7 +30,7 @@ The native checks in this checkout were run separately.
 | Acceptance could be retried until it passed | Record first exposure before execution. A replication cannot authorize packaging. This covers one cooperating study directory. |
 | Aggregation hid losses on short requests | Report per-input timings, worker and activation costs. No general latency claim follows from an aggregate speedup. |
 
-The resulting tests include [state and numerical enumeration](../../tests/test_regions.py),
+Both readers found gaps in the original acceptance model. The resulting tests include [state and numerical enumeration](../../tests/test_regions.py),
 [release gates](../../tests/test_release_gates.py), [QR checks](../../tests/test_qr.py)
 and [observable effects](../../tests/test_app_survey.py). The state test
 enumerates 4³ input sequences and 2³ route schedules, totaling 512 traces.

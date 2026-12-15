@@ -63,3 +63,11 @@ hand. Human elapsed repair effort is unknown unless explicitly timed.
 The original v1 selector experiments remain in this directory. See
 [the technical report](../docs/technical-report.md) for their distinct
 questions and budgets.
+
+## Frozen comparisons
+
+[The prospective protocol](protocol.md) fixes new repository selections,
+the coding-agent comparison, scope and budgets. [Local development
+records](results-v2/development/README.md) include failed attempts, the
+original campaign and packed versus individual Node calls. Their
+development inputs cannot be used to claim unseen performance.

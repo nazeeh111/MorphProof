@@ -1,0 +1,363 @@
+{
+  "built": true,
+  "rustc_version": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "cargo_version": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "native_sha256": "bc524d9552ef7c02e29da95fd922dc42c9bfd8594dc3a46e980daeefe7862121",
+  "build_seconds": 215.4491729590227,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "report": {
+    "schema": 1,
+    "status": "compatible",
+    "functions": [
+      {
+        "name": "sum_squares",
+        "status": "compatible",
+        "tested": 128,
+        "failures": 0,
+        "counterexamples": [],
+        "shrink_executions": 0,
+        "errors": [],
+        "api_tested": 3,
+        "api_failures": 0,
+        "unique_inputs": 28,
+        "selection": {
+          "feedback": "reference-only",
+          "families": {
+            "cancellation": 5,
+            "constant": 8,
+            "empty": 5,
+            "infinity": 12,
+            "length": 24,
+            "nan": 12,
+            "ordinary": 4,
+            "overflow": 5,
+            "repeated": 5,
+            "sign": 10,
+            "singleton": 10,
+            "threshold": 8,
+            "underflow": 5,
+            "zero": 15
+          },
+          "reference_lines": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "reference_arcs": [
+            [
+              9,
+              10
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              11,
+              10
+            ]
+          ],
+          "input_features": [
+            "+inf",
+            "+zero",
+            "-inf",
+            "-zero",
+            "cancellation",
+            "constant:0.0",
+            "large",
+            "len:0",
+            "len:1",
+            "len:2",
+            "len:long",
+            "len:short",
+            "mixed-sign",
+            "nan",
+            "negative",
+            "ordinary",
+            "positive",
+            "repeated",
+            "tiny"
+          ],
+          "structural_analysis": {
+            "constants": [
+              0.0
+            ],
+            "hazards": [
+              "branch",
+              "division",
+              "index",
+              "reduction"
+            ]
+          }
+        }
+      },
+      {
+        "name": "mean",
+        "status": "compatible",
+        "tested": 128,
+        "failures": 0,
+        "counterexamples": [],
+        "shrink_executions": 0,
+        "errors": [],
+        "api_tested": 3,
+        "api_failures": 0,
+        "unique_inputs": 28,
+        "selection": {
+          "feedback": "reference-only",
+          "families": {
+            "cancellation": 5,
+            "constant": 8,
+            "empty": 5,
+            "infinity": 12,
+            "length": 24,
+            "nan": 12,
+            "ordinary": 4,
+            "overflow": 5,
+            "repeated": 5,
+            "sign": 10,
+            "singleton": 10,
+            "threshold": 8,
+            "underflow": 5,
+            "zero": 15
+          },
+          "reference_lines": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "reference_arcs": [
+            [
+              16,
+              17
+            ],
+            [
+              16,
+              18
+            ],
+            [
+              18,
+              19
+            ],
+            [
+              19,
+              20
+            ],
+            [
+              19,
+              21
+            ],
+            [
+              20,
+              19
+            ]
+          ],
+          "input_features": [
+            "+inf",
+            "+zero",
+            "-inf",
+            "-zero",
+            "cancellation",
+            "constant:0.0",
+            "large",
+            "len:0",
+            "len:1",
+            "len:2",
+            "len:long",
+            "len:short",
+            "mixed-sign",
+            "nan",
+            "negative",
+            "ordinary",
+            "positive",
+            "repeated",
+            "tiny"
+          ],
+          "structural_analysis": {
+            "constants": [
+              0.0
+            ],
+            "hazards": [
+              "branch",
+              "division",
+              "index",
+              "reduction"
+            ]
+          }
+        }
+      },
+      {
+        "name": "positive_energy",
+        "status": "compatible",
+        "tested": 128,
+        "failures": 0,
+        "counterexamples": [],
+        "shrink_executions": 0,
+        "errors": [],
+        "api_tested": 3,
+        "api_failures": 0,
+        "unique_inputs": 28,
+        "selection": {
+          "feedback": "reference-only",
+          "families": {
+            "cancellation": 5,
+            "constant": 8,
+            "empty": 5,
+            "infinity": 12,
+            "length": 24,
+            "nan": 12,
+            "ordinary": 4,
+            "overflow": 5,
+            "repeated": 5,
+            "sign": 10,
+            "singleton": 10,
+            "threshold": 8,
+            "underflow": 5,
+            "zero": 15
+          },
+          "reference_lines": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "reference_arcs": [
+            [
+              25,
+              26
+            ],
+            [
+              26,
+              27
+            ],
+            [
+              26,
+              29
+            ],
+            [
+              27,
+              26
+            ],
+            [
+              27,
+              28
+            ],
+            [
+              28,
+              26
+            ]
+          ],
+          "input_features": [
+            "+inf",
+            "+zero",
+            "-inf",
+            "-zero",
+            "cancellation",
+            "constant:0.0",
+            "large",
+            "len:0",
+            "len:1",
+            "len:2",
+            "len:long",
+            "len:short",
+            "mixed-sign",
+            "nan",
+            "negative",
+            "ordinary",
+            "positive",
+            "repeated",
+            "tiny"
+          ],
+          "structural_analysis": {
+            "constants": [
+              0.0
+            ],
+            "hazards": [
+              "branch",
+              "division",
+              "index",
+              "reduction"
+            ]
+          }
+        }
+      }
+    ],
+    "provenance": {
+      "reference": "<checkout>/examples/kernels.py",
+      "candidate": "<build>/candidate.py",
+      "reference_sha256": "b9bbe755490c2723cd95c160d88a6622931de7f12eb00ac1f746229984c99e65",
+      "candidate_sha256": "c80c37c0789c5b1f3ad44ccc7f5d4cdb83154e25b3ef49696d42397d710962e3",
+      "contract_sha256": "2a24ce7de33adfee23d389f50de72beabda23a61838c9c2aee0bb83a71c176b5",
+      "seed": 0,
+      "strategy": "boundary",
+      "budget": 128,
+      "budget_unit": "differential challenge pairs per function",
+      "python": "3.12.13",
+      "timeout_seconds": 3.0,
+      "artifact_sha256": {
+        "morphproof-build.json": "06b79f04eadc6071ce12b93ef554f777ae27059f50de99f1a2052d6e9087915d",
+        "_morphproof_native.cpython-312-darwin.so": "bc524d9552ef7c02e29da95fd922dc42c9bfd8594dc3a46e980daeefe7862121",
+        "src/lib.rs": "c254e3a32df90735bbf5369f3079cdbd6b2d1f256be0d3e50d69e028c8bc76d2",
+        "Cargo.toml": "402d1e685b0b29910de0b2e796f6328d302db64b4b0c548b2ff19bdc2a1a96ff",
+        "build.rs": "3b5ffaa2ad13f9e123361072e282733b8ab5398e48d24575e9c7ae8d769494a7",
+        "candidate.py": "c80c37c0789c5b1f3ad44ccc7f5d4cdb83154e25b3ef49696d42397d710962e3",
+        "pyproject.toml": "4e0c8abf8dc9d1f59e660f83ae5c3e6c1815f96f8ba4eb929161f3fb3ef47480",
+        "reference.py": "b9bbe755490c2723cd95c160d88a6622931de7f12eb00ac1f746229984c99e65",
+        "contract.json": "b133ec5e266fbb218ce503ca12742b8c99397f3f24ba4e9254f9d0d3de72364b",
+        "python/kernels/__init__.py": "63705e1c998121c0e26dda6a9c8c491a8dab4685255f8ccfd4306d5be1cd0685",
+        "Cargo.lock": "6221cf5f647baa9cf40c966096d49e9d0e19896ea6200ea463a52acd601f45d0"
+      },
+      "sources_unchanged": true,
+      "tested_cases_sha256": "b11013664afa33efa04bb2c833ad5f915e37bc06e5647e32b84e50018b575fe2",
+      "counterexamples_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "totals": {
+      "tested": 384,
+      "failures": 0,
+      "shrink_executions": 0,
+      "api_tested": 9,
+      "api_failures": 0,
+      "unique_inputs": 84
+    },
+    "claims": {
+      "verified": [
+        "sum_squares: 128 positional cases and 3 keyword API checks, 0 mismatches under the declared contract",
+        "mean: 128 positional cases and 3 keyword API checks, 0 mismatches under the declared contract",
+        "positive_energy: 128 positional cases and 3 keyword API checks, 0 mismatches under the declared contract"
+      ],
+      "failed": [],
+      "untested": [
+        "Universal equivalence",
+        "Inputs outside the declared domain",
+        "Stateful or nondeterministic behavior",
+        "Dependency behavior beyond the captured source files",
+        "Security isolation",
+        "Performance improvements"
+      ]
+    },
+    "limitations": [
+      "Finite empirical testing is evidence of compatibility, not a proof of universal equivalence.",
+      "Trusted code only: subprocess time limits do not sandbox filesystem, network, or memory access.",
+      "Only one list of floats is generated; three bounded keyword-call checks supplement the main positional challenges. Unsupported types and other calling conventions are untested.",
+      "Source snapshots cover the two module files and declared contract; an optional morphproof-build.json hashes declared native artifacts. Other imported dependencies are not frozen.",
+      "Pure deterministic functions are assumed; each worker imports its module once and retains module state.",
+      "NaN payload bits are not compared; signed zero, infinities, result types and exception type/message are compared."
+    ],
+    "artifacts": {
+      "cases": "tested-cases.json",
+      "counterexamples": "counterexamples.json",
+      "reference": "reference.snapshot.py",
+      "candidate": "candidate.snapshot.py",
+      "contract": "contract.snapshot.json",
+      "replay": "replay.py"
+    }
+  }
+}

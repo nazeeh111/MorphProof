@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "campaign-replay",
+  "status": "compatible",
+  "planned": 398,
+  "totals": {
+    "positional": 384,
+    "keyword": 9,
+    "minimized": 5,
+    "mismatches": 0
+  },
+  "evidence_sha256": {
+    "report.json": "5263b940c195f375da79783d2a091bb878e52f38e488262099eaa2c8ae1aa142",
+    "contract.snapshot.json": "c62e4a94694a198f7cbf93ac74f0c50d506764b2e5fe63a86c47cb051fe438a8",
+    "tested-cases.json": "0c960d04ec64fa0072f837be9aeefe4f816c04348bbb53f2cd75fa6d7cbd855a",
+    "counterexamples.json": "900df050ddd755bd4e0bfae85804892992d3e6d386351b2973d2c775802a6cce",
+    "reference.snapshot.py": "b9bbe755490c2723cd95c160d88a6622931de7f12eb00ac1f746229984c99e65",
+    "candidate.snapshot.py": "6f40e06a074d8fca43115d42089c71795b6ed7412cd46d03d5334fc080b488b7"
+  },
+  "candidate_sha256": "9eaa819ad18caf4b04c522fc44a1c7e4c80608c84eac8cd44c79f37aa7ebdc39",
+  "artifact_sha256": {},
+  "scope": "Recorded calls and minimized witnesses only. Other inputs and dependencies remain unverified."
+}
