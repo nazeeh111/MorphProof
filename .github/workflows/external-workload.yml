@@ -1,0 +1,53 @@
+name: external workload
+on:
+  push:
+    paths:
+      - 'experiments/image-protocol.md'
+      - 'experiments/image_holdout.py'
+      - '.github/workflows/external-workload.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: 1
+  OMP_NUM_THREADS: 1
+  MKL_NUM_THREADS: 1
+
+jobs:
+  holdout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 5689e8258b7c73edcdf0660d1883ca661496d7d7
+          path: runs/engine
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.99.1
+      - run: python -m pip install ./runs/engine -r runs/engine/experiments/requirements-applications.txt
+      - run: python experiments/image_holdout.py prepare runs/images
+      - name: Fetch the two pinned input groups only after selection
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python experiments/image_holdout.py evaluate runs/images
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: external-application-records
+          path: |
+            runs/images/selection.json
+            runs/images/study/study.json
+            runs/images/*/result.json
+            runs/images/*/pillow.json
+            runs/images/*/accept/freeze.json
+            runs/images/*/accept/acceptance.json
+            runs/images/*/accept/survey.json
