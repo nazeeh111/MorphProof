@@ -63,9 +63,21 @@ def alternatives(targets, graph):
             [0, 256, 32] if any(targets[k].get("chunkable") for k in group) else [0]
         )
         for transfer, place, batch in itertools.product(transfers, state, batches):
-            result.append(
-                dict(members=list(group), transfer=transfer, state=place, batch=batch)
+            plan = dict(
+                members=list(group), transfer=transfer, state=place, batch=batch
             )
+            result.append(plan)
+            if len(group) == 1 and not batch:
+                entry = group[0]
+                for threshold in targets[entry].get("entry_thresholds", ()):
+                    calls = [row.get(entry, {}) for row in graph.get("by_request", [])]
+                    if not calls or any(
+                        r.get("calls") != 1 or "items" not in r for r in calls
+                    ):
+                        continue
+                    native = sum(r["items"] >= threshold for r in calls)
+                    if 2 <= native < len(calls):
+                        result.append(dict(plan, min_native_items=threshold))
     return result
 
 
@@ -101,6 +113,7 @@ def features(plan, targets, graph):
         "fusion": float(bool(covered)),
         "resident": float(plan["state"] == "resident"),
         "chunked": float(plan["batch"] > 0),
+        "threshold": float("min_native_items" in plan),
         "width": len(keys) / max(len(targets), 1),
     }
 
@@ -120,7 +133,7 @@ def order(pending, targets, graph, attempts, strategy):
             - 0.025 * f["chunked"]
         )
         weighted, mass = 0.0, 0.0
-        if strategy in ("joint", "split", "no-batch", "copy", "host"):
+        if strategy in ("joint", "split", "no-batch", "copy", "host", "no-threshold"):
             for trial in attempts:
                 distance = sum((x - trial["features"][k]) ** 2 for k, x in f.items())
                 weight = 1 / (0.15 + distance)
@@ -152,6 +165,8 @@ def restrict(plans, strategy, targets, graph):
         return list(plans)
     if strategy in ("ranked-self", "ranked-outer"):
         return [p for p in plans if len(p["members"]) == 1]
+    if strategy == "no-threshold":
+        return [p for p in plans if "min_native_items" not in p]
     if strategy == "no-batch":
         return [p for p in plans if not p["batch"]]
     if strategy == "copy":
@@ -205,11 +220,48 @@ def summary(pairs):
     )
 
 
+def violations(rules, score, metrics):
+    """The optional operating limits can veto a win but cannot relax the base gate."""
+    failed = []
+    ratio = rules.get("min_speedup", 1.05)
+    if min(score["speedup"], score["cpu_speedup"]) < ratio:
+        failed.append(
+            dict(
+                rule="min_speedup",
+                required=ratio,
+                observed=min(score["speedup"], score["cpu_speedup"]),
+            )
+        )
+    if "max_request_slowdown" in rules:
+        maximum = rules["max_request_slowdown"]
+        for row in metrics["calls"]:
+            if row["speedup"] < 1.0 / maximum:
+                failed.append(
+                    dict(
+                        rule="max_request_slowdown",
+                        id=row["id"],
+                        required=maximum,
+                        observed=1.0 / row["speedup"] if row["speedup"] else None,
+                    )
+                )
+    for rule, key in [
+        ("max_peak_rss_bytes", "peak_rss_bytes"),
+        ("max_attach_ns", "median_attach_ns"),
+    ]:
+        if rule in rules:
+            value = metrics["candidate"].get(key)
+            if value is None or value > rules[rule]:
+                failed.append(dict(rule=rule, required=rules[rule], observed=value))
+    return failed
+
+
 def choose(attempts):
     eligible = [
         row
         for row in attempts
-        if row["status"] == "compatible" and row.get("summary", {}).get("useful")
+        if row["status"] == "compatible"
+        and row.get("summary", {}).get("useful")
+        and not row.get("violations")
     ]
     if not eligible:
         return None

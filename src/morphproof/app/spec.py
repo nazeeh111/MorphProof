@@ -86,7 +86,15 @@ def application(path):
     fields(
         manifest,
         {"schema", "entry", "sources", "effects"},
-        {"regions", "state", "rust", "notices", "dependencies"},
+        {
+            "regions",
+            "state",
+            "rust",
+            "notices",
+            "dependencies",
+            "entry_thresholds",
+            "performance",
+        },
     )
     if manifest["schema"] != "morphproof/application@1" or manifest["effects"] not in (
         "pure",
@@ -116,6 +124,39 @@ def application(path):
         module_path(target, files)
         if not isinstance(kind, str) or not kind:
             raise ValueError("Expected a region kind")
+    if "entry_thresholds" in manifest:
+        limits = manifest["entry_thresholds"]
+        if (
+            not isinstance(limits, list)
+            or not 1 <= len(limits) <= 4
+            or any(type(n) is not int or not 1 <= n <= 2_000_000 for n in limits)
+            or sorted(set(limits)) != limits
+            or regions.get(manifest["entry"])
+            not in (
+                "map",
+                "pipeline",
+                "reduce",
+                "array",
+                "int-reduce",
+                "state-pipeline",
+            )
+        ):
+            raise ValueError(
+                "Specify 1–4 increasing, positive thresholds on a declared numeric entry"
+            )
+    rules = manifest.get("performance", {})
+    fields(
+        rules,
+        set(),
+        {"min_speedup", "max_request_slowdown", "max_peak_rss_bytes", "max_attach_ns"},
+    )
+    for key, value in rules.items():
+        if key in ("min_speedup", "max_request_slowdown"):
+            minimum = 1.05 if key == "min_speedup" else 1.0
+            if type(value) not in (float, int) or not minimum <= value < math.inf:
+                raise ValueError(f"Expected a finite {key} of at least {minimum}")
+        elif type(value) is not int or value <= 0:
+            raise ValueError(f"Expected a positive integer for {key}")
     notices = manifest.get("notices", [])
     if not isinstance(notices, list) or not all(
         type(n) is str and re.fullmatch(r"(?:LICENSE|NOTICE)[A-Za-z0-9._-]*", n)

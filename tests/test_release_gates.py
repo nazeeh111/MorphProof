@@ -19,6 +19,18 @@ def test_state_switch_has_to_move_a_live_value():
             for i, a in enumerate(["rollback", "enable", "rollback"])
         ],
         live_by_call=changes,
+        receivers_by_call=[
+            [
+                dict(
+                    target=k,
+                    identity="1",
+                    native=i // 2 != 1,
+                    before="initial",
+                    after=v,
+                )
+            ]
+            for i, v in enumerate("abcbde")
+        ],
     )
     assert study.live_transfer(result, [k], 2)
     changes[2][k]["1"] = "b"

@@ -123,6 +123,21 @@ def replay(jobs):
                 name,
             )
         describe(name, data)
+    local = load("agents/replication/evaluation.json")
+    check(
+        local["freeze"] == FROZEN
+        and local["method"] == METHOD
+        and local["arms"].keys() == attempts.keys(),
+        "Local replication",
+    )
+    for arm, result in local["arms"].items():
+        check(
+            result["components"] == dict(checked=240, failures=[])
+            and result["status"] == "compatible",
+            arm,
+        )
+        for phase in ("development", "fresh"):
+            paired(result[phase])
 
 
 def describe(name, data):
@@ -137,12 +152,154 @@ def describe(name, data):
     print("   slower", ", ".join(data["regressions"]) or "none")
 
 
+def verified_route(data, plan):
+    counts = data.get("abi", {})
+    if (
+        not counts
+        or set(counts) != set(plan["members"])
+        or any(type(n) is not int or n <= 0 for n in counts.values())
+    ):
+        return False
+    rollback = data.get("rollback")
+    if not isinstance(rollback, dict) or set(rollback) != {
+        "same",
+        "active",
+        "live_state",
+    }:
+        return False
+    return (
+        rollback["same"] is True
+        and rollback["active"] is True
+        and rollback["live_state"] is (True if plan["state"] != "none" else None)
+    )
+
+
+def check_trajectory(record, choices, costs):
+    runs = record["development"]
+    winners = {}
+    for key, trial in runs.items():
+        check(digest(trial["plan"])[:12] == key, "Plan identity")
+        check(trial["wall_ns"] > 0, "Missing trial charge")
+        if trial["status"] != "compatible" or trial["violations"]:
+            continue
+        pairs = trial["pairs"]
+        check(len(pairs) == 5 and all(min(p) > 0 for p in pairs), "Development timing")
+        gain = [a / b for a, b, _, _ in pairs]
+        cpu = [x / y for _, _, x, y in pairs]
+        if sum(x > 1 for x in gain) >= 4 and min(median(gain), median(cpu)) >= 1.05:
+            winners[key] = (
+                median(b for _, b, _, _ in pairs),
+                len(trial["plan"]["members"]),
+                key,
+            )
+    used = set()
+    for policy, entry in costs.items():
+        keys = entry["ids"]
+        check(len(set(keys)) == len(keys) and set(keys) <= runs.keys(), policy)
+        used.update(keys)
+        check(
+            entry["charge_ns"]
+            == record["preparation_ns"] + sum(runs[k]["wall_ns"] for k in keys),
+            policy + " charge",
+        )
+        options = [winners[k] for k in keys if k in winners]
+        check(
+            choices[policy] == (min(options)[2] if options else None),
+            policy + " choice",
+        )
+    check(used == runs.keys() and len(runs) <= record["proposed"], "Unaccounted trial")
+
+
+def check_sequence(data, plan):
+    trace = data["trace"]
+    members = plan["members"]
+    n = len(data["request_ids"])
+    check(n >= 2 and trace["phases"] == ["rollback", "enable", "rollback"], "Switches")
+    check(trace["observations_match"] is True, "Three-phase observations")
+    for k in ("logical", "units", "native", "python"):
+        check(
+            len(trace[k]) == 3 * n and all(len(r) == len(members) for r in trace[k]), k
+        )
+    total = [0] * len(members)
+    kept = []
+    for i in range(3 * n):
+        fallback = bool(
+            "min_native_items" in plan and trace["items"][i] < plan["min_native_items"]
+        )
+        if i < n and fallback:
+            kept.append(data["request_ids"][i])
+        host = n <= i < 2 * n or fallback
+        for j in range(len(members)):
+            count = trace["logical"][i][j]
+            units = trace["units"][i][j]
+            check(
+                units >= count >= 0 and (plan["batch"] or units == count),
+                "Unexpected batch count",
+            )
+            total[j] += 0 if host else units
+            check(trace["python"][i][j] == (count if host else 0), "Host route")
+        check(total == trace["native"][i], "Native route")
+    check(kept == data["retained_requests"], "Retained calls")
+    check(trace["profiled_python"] == trace["python"][:n], "Profile path")
+    check(
+        len(trace["active_native"]) == 7
+        and all(x == trace["native"][:n] for x in trace["active_native"]),
+        "Measured paths",
+    )
+    check(
+        trace["native"][n - 1] == [data["abi"][k] for k in members], "Final ABI counts"
+    )
+    if plan["state"] != "none":
+        a, b = trace["original_receivers"], trace["tested_receivers"]
+        check(len(a) == len(b) == n * 3, "Missing update evidence")
+        changes = [set(), set(), set()]
+        for i, (left, right) in enumerate(zip(a, b)):
+            check(len(left) == len(right), "Changed update count")
+            for before, after in zip(left, right):
+                check(
+                    before[:2] == after[:2]
+                    and before[3:] == after[3:]
+                    and before[2] is False,
+                    "Changed receiver or state",
+                )
+                expected = not (n <= i < 2 * n or data["request_ids"][i % n] in kept)
+                check(after[2] is expected, "Receiver route")
+                if expected == (i // n != 1) and before[3] != before[4]:
+                    changes[i // n].add(tuple(before[:2]))
+        check(bool(set.intersection(*changes)), "No shared changing receiver")
+
+
+def requests(data):
+    calls = data["request_ids"]
+    for side, samples in data["request_ns"].items():
+        check(len(samples) == 5 and all(len(r) == len(calls) for r in samples), side)
+        check(
+            [sum(r) for r in samples] == [p[side + "_ns"] for p in data["pairs"]],
+            "Latency totals",
+        )
+    slow = [
+        name
+        for i, name in enumerate(calls)
+        if median(
+            a[i] / max(1, b[i])
+            for a, b in zip(
+                data["request_ns"]["original"], data["request_ns"]["candidate"]
+            )
+        )
+        < 1
+    ]
+    check(slow == data["regressions"], "Request regressions")
+
+
 def panel(jobs, method=METHOD, apps=("png", "qr", "array", "telemetry")):
     for app in apps:
         notes = jobs[f"regions ({app})"]["notices"]
         trials = {r["plan"]: r for r in notes if isinstance(r, dict) and "plan" in r}
         choices, costs, meta = notes[-3:]
         check(meta["environment"]["method"] == method, app)
+        raw = isinstance(notes[0], dict) and "development" in notes[0]
+        if raw:
+            check_trajectory(notes[0], choices, costs)
         check(set(trials) == set(meta["plans"]) == set(choices.values()) - {None}, app)
         for policy, pid in choices.items():
             charged = costs[policy]
@@ -158,10 +315,15 @@ def panel(jobs, method=METHOD, apps=("png", "qr", "array", "telemetry")):
             passed = (
                 t["status"] == "compatible"
                 and score["useful"]
-                and all(v is not False for v in data["rollback"].values())
+                and not data.get("violations")
+                and verified_route(data, meta["plans"][pid])
             )
+            if raw:
+                requests(data)
+                if t["deploy"]:
+                    check_sequence(data, meta["plans"][pid])
             check(
-                t["deploy"] == passed
+                t["deploy"] is passed
                 and set(data["abi"]) == set(meta["plans"][pid]["members"]),
                 pid,
             )
@@ -173,6 +335,8 @@ def panel(jobs, method=METHOD, apps=("png", "qr", "array", "telemetry")):
         other = next(r for r in notes if isinstance(r, dict) and "alternative" in r)
         if other["alternative"] == "compatible":
             paired(other["fresh"])
+            if raw:
+                requests(other["fresh"])
             describe(app + " alternative", other["fresh"])
         print(
             "  compile, joint charge, physical run (seconds)",

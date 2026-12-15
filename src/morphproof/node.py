@@ -188,6 +188,7 @@ def _compare(out, name, seen):
             if (
                 sample["observations"] != expected
                 or not sample["rollback"]
+                or sample["abi_calls"] != sample["native_calls"]
                 or sample["native_calls"]
                 != (0 if side == "original" else len(expected))
             ):
@@ -288,9 +289,14 @@ def migrate(source, probe, challenge, destination):
         dict(sha256=meta["sha256"], useful=development["summary"]["useful"]),
     )
     save(out / "challenge.json", workload(challenge))
+    challenge_hash = digest((out / "challenge.json").read_bytes())
     final = _compare(out, "challenge.json", seen)
     if (
         identities() != meta["sha256"]
+        or digest((out / "challenge.json").read_bytes()) != challenge_hash
+        or source.read_bytes() != data
+        or workload(probe) != loads((out / "probe.json").read_bytes())
+        or workload(challenge) != loads((out / "challenge.json").read_bytes())
         or loads((out / "build.json").read_bytes()) != meta
     ):
         raise ValueError("Changed Node build")
@@ -299,7 +305,10 @@ def migrate(source, probe, challenge, destination):
         status="compatible",
         decision="candidate" if useful else "original",
         rollback="compatible",
-        original_exports=[parsed["point"]],
+        challenge_sha256=challenge_hash,
+        original_exports=[parsed["point"]]
+        if useful
+        else [parsed["point"], parsed["frame"]],
     )
     save(out / "result.json", final)
     return final

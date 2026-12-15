@@ -33,7 +33,8 @@ def payload(x):
 
 
 class Graph:
-    def __init__(self, root, names, *, memory=False):
+    def __init__(self, root, names, *, memory=False, monitor=None):
+        self.monitor = monitor
         self.memory = memory
         self.local = {str(root / path) for path in names}
         self.stack = []
@@ -53,6 +54,8 @@ class Graph:
         if event not in ("call", "return"):
             return
         code = frame.f_code
+        if self.monitor is not None:
+            self.monitor(frame, event)
         if code.co_filename not in self.local:
             return
         now = perf_counter_ns()
@@ -76,13 +79,15 @@ class Graph:
             n += bool(code.co_flags & inspect.CO_VARARGS)
             n += bool(code.co_flags & inspect.CO_VARKEYWORDS)
             values = frame.f_locals
-            if code.co_argcount == 1:
-                x = values.get(code.co_varnames[0])
+            if code.co_argcount in (1, 2):
+                x = values.get(code.co_varnames[code.co_argcount - 1])
                 if type(x) is list or (
                     type(x).__module__ == "numpy"
                     and type(x).__name__ == "ndarray"
                     and x.ndim == 1
                 ):
+                    if hit["calls"] == 1:
+                        hit["items"] = len(x)
                     for batch in (32, 256):
                         key = f"batch_{batch}"
                         hit[key] = hit.get(key, 0) + max(

@@ -367,7 +367,11 @@ def accept(output, workload, evaluation):
                 else:
                     check_transfer(targets, winner["plan"], a, b, len(rows))
                     outcome.update(rollback="compatible")
-                    if outcome["summary"]["useful"] and not repeated:
+                    if (
+                        outcome["summary"]["useful"]
+                        and not outcome.get("violations")
+                        and not repeated
+                    ):
                         outcome["decision"] = "candidate"
             except (RuntimeError, ValueError, OSError) as error:
                 outcome.update(status="error", rollback="failed", error=str(error))

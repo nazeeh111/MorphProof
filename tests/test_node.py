@@ -51,6 +51,17 @@ def test_node_recheck(tmp_path):
     assert result["status"] == result["rollback"] == "compatible"
     check = json.loads(subprocess.check_output(["node", "check.mjs"], cwd=d))
     assert check == dict(status="compatible", native_calls=2, rollback=True)
+    assert [
+        row["abi_calls"] for row in result["executions"] if row["side"] == "native"
+    ] == [2] * 5
+    challenge = d / "challenge.json"
+    initial = challenge.read_bytes()
+    challenge.write_bytes(initial + b" ")
+    assert (
+        subprocess.run(["node", "check.mjs"], cwd=d, capture_output=True).returncode
+        != 0
+    )
+    challenge.write_bytes(initial)
     (d / "port.rs").write_text("changed")
     assert (
         subprocess.run(["node", "check.mjs"], cwd=d, capture_output=True).returncode

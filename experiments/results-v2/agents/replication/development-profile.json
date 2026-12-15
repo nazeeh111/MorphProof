@@ -1,0 +1,1364 @@
+{
+  "observations": [
+    {
+      "id": "rgb-7x8-1",
+      "input_sha256": "60dd3aad2c9d19901ea89054ac56b5159067d8af1755ca54b84f008abedfe63c",
+      "returns": true,
+      "after": [
+        "tuple",
+        3,
+        [
+          [
+            "list",
+            1,
+            [
+              [
+                "bytes",
+                100,
+                "abf8283ba0b1012fd441e89c57373ed5faabab1040e835563db15ba57b639a9f"
+              ]
+            ]
+          ],
+          [
+            "dict",
+            2,
+            []
+          ],
+          [
+            "tuple",
+            4,
+            [
+              [
+                "int",
+                7
+              ],
+              [
+                "int",
+                8
+              ],
+              [
+                "int",
+                3
+              ],
+              [
+                "bytes",
+                168,
+                "02779a7e508c985a7cc7cd740454726e2922d509e287ed509613f5576f3ff24b"
+              ]
+            ]
+          ],
+          [
+            "tuple",
+            5,
+            [
+              [
+                "tuple",
+                0,
+                [
+                  [
+                    "ref",
+                    1
+                  ],
+                  [
+                    "ref",
+                    2
+                  ]
+                ]
+              ],
+              [
+                "ref",
+                1
+              ],
+              [
+                "ref",
+                2
+              ]
+            ]
+          ]
+        ]
+      ],
+      "effects": {
+        "events": [],
+        "files": []
+      },
+      "state": [
+        "dict",
+        0,
+        []
+      ]
+    },
+    {
+      "id": "rgb-384x160-17",
+      "input_sha256": "fe057dd5377d4ff7c6be12d5faa3169c82ff889d773e8895527492cffe0d779c",
+      "returns": true,
+      "after": [
+        "tuple",
+        3,
+        [
+          [
+            "list",
+            1,
+            [
+              [
+                "bytes",
+                1439,
+                "d7eda6f25160422b194e324ad21484470e6d871338bd284d47cb0665d9cd9225"
+              ]
+            ]
+          ],
+          [
+            "dict",
+            2,
+            []
+          ],
+          [
+            "tuple",
+            4,
+            [
+              [
+                "int",
+                384
+              ],
+              [
+                "int",
+                160
+              ],
+              [
+                "int",
+                3
+              ],
+              [
+                "bytes",
+                184320,
+                "1ab94c8bfdb6d7175a7717ce54016d648e5a02e670036317e17091ae207d1e95"
+              ]
+            ]
+          ],
+          [
+            "tuple",
+            5,
+            [
+              [
+                "tuple",
+                0,
+                [
+                  [
+                    "ref",
+                    1
+                  ],
+                  [
+                    "ref",
+                    2
+                  ]
+                ]
+              ],
+              [
+                "ref",
+                1
+              ],
+              [
+                "ref",
+                2
+              ]
+            ]
+          ]
+        ]
+      ],
+      "effects": {
+        "events": [],
+        "files": []
+      },
+      "state": [
+        "dict",
+        0,
+        []
+      ]
+    }
+  ],
+  "distinct_returns": 2,
+  "application_ns": [
+    15647000,
+    3417775584
+  ],
+  "graph": {
+    "nodes": {
+      "decode:read": {
+        "calls": 2,
+        "inclusive_ns": 6860900500,
+        "self_ns": 28131120,
+        "positive_delta_bytes": 194736
+      },
+      "png:Reader.__init__": {
+        "calls": 2,
+        "inclusive_ns": 19291,
+        "self_ns": 19291,
+        "positive_delta_bytes": 0
+      },
+      "png:Reader.read": {
+        "calls": 2,
+        "inclusive_ns": 3480292,
+        "self_ns": 69751,
+        "positive_delta_bytes": 6873
+      },
+      "png:Reader.preamble": {
+        "calls": 2,
+        "inclusive_ns": 3391250,
+        "self_ns": 45792,
+        "positive_delta_bytes": 3095
+      },
+      "png:Reader.validate_signature": {
+        "calls": 8,
+        "inclusive_ns": 23122,
+        "self_ns": 23122,
+        "positive_delta_bytes": 0
+      },
+      "png:Reader._chunk_len_type": {
+        "calls": 6,
+        "inclusive_ns": 455708,
+        "self_ns": 455708,
+        "positive_delta_bytes": 1085
+      },
+      "png:Reader.process_chunk": {
+        "calls": 2,
+        "inclusive_ns": 2960833,
+        "self_ns": 36458,
+        "positive_delta_bytes": 1628
+      },
+      "png:Reader.chunk": {
+        "calls": 6,
+        "inclusive_ns": 3408458,
+        "self_ns": 2767166,
+        "positive_delta_bytes": 1659
+      },
+      "png:Reader._process_IHDR": {
+        "calls": 2,
+        "inclusive_ns": 146416,
+        "self_ns": 95541,
+        "positive_delta_bytes": 571
+      },
+      "png:check_bitdepth_colortype": {
+        "calls": 2,
+        "inclusive_ns": 22000,
+        "self_ns": 22000,
+        "positive_delta_bytes": 0
+      },
+      "decode:read.<locals>.<genexpr>": {
+        "calls": 170,
+        "inclusive_ns": 6734442832,
+        "self_ns": 12111244,
+        "positive_delta_bytes": 771182
+      },
+      "png:Reader._iter_bytes_to_values": {
+        "calls": 170,
+        "inclusive_ns": 6696296252,
+        "self_ns": 202989210,
+        "positive_delta_bytes": 587835
+      },
+      "png:Reader._iter_straight_packed": {
+        "calls": 170,
+        "inclusive_ns": 5667033250,
+        "self_ns": 130767299,
+        "positive_delta_bytes": 583676
+      },
+      "png:decompress": {
+        "calls": 6,
+        "inclusive_ns": 3964916,
+        "self_ns": 3122165,
+        "positive_delta_bytes": 234421
+      },
+      "png:Reader.read.<locals>.iteridat": {
+        "calls": 4,
+        "inclusive_ns": 810334,
+        "self_ns": 17877,
+        "positive_delta_bytes": 1395
+      },
+      "png:Reader.undo_filter": {
+        "calls": 168,
+        "inclusive_ns": 5325186952,
+        "self_ns": 305624869,
+        "positive_delta_bytes": 1884
+      },
+      "png:undo_filter_paeth": {
+        "calls": 42,
+        "inclusive_ns": 3588624998,
+        "self_ns": 3588624998,
+        "positive_delta_bytes": 0
+      },
+      "png:Reader._bytes_to_values": {
+        "calls": 168,
+        "inclusive_ns": 194661030,
+        "self_ns": 194661030,
+        "positive_delta_bytes": 153760
+      },
+      "png:undo_filter_up": {
+        "calls": 42,
+        "inclusive_ns": 86268913,
+        "self_ns": 86268913,
+        "positive_delta_bytes": 0
+      },
+      "png:undo_filter_sub": {
+        "calls": 42,
+        "inclusive_ns": 562768170,
+        "self_ns": 562768170,
+        "positive_delta_bytes": 0
+      },
+      "png:undo_filter_average": {
+        "calls": 42,
+        "inclusive_ns": 197980540,
+        "self_ns": 197980540,
+        "positive_delta_bytes": 0
+      }
+    },
+    "edges": [
+      {
+        "caller": "<workload>",
+        "callee": "decode:read",
+        "calls": 2,
+        "argument_bytes": 1539,
+        "result_bytes": 64,
+        "unknown_objects": 0
+      },
+      {
+        "caller": "decode:read",
+        "callee": "decode:read.<locals>.<genexpr>",
+        "calls": 170,
+        "argument_bytes": 0,
+        "result_bytes": 184488,
+        "unknown_objects": 170
+      },
+      {
+        "caller": "decode:read",
+        "callee": "png:Reader.__init__",
+        "calls": 2,
+        "argument_bytes": 1539,
+        "result_bytes": 0,
+        "unknown_objects": 2
+      },
+      {
+        "caller": "decode:read",
+        "callee": "png:Reader.read",
+        "calls": 2,
+        "argument_bytes": 2,
+        "result_bytes": 64,
+        "unknown_objects": 2
+      },
+      {
+        "caller": "decode:read.<locals>.<genexpr>",
+        "callee": "png:Reader._iter_bytes_to_values",
+        "calls": 170,
+        "argument_bytes": 0,
+        "result_bytes": 184488,
+        "unknown_objects": 340
+      },
+      {
+        "caller": "png:Reader._iter_bytes_to_values",
+        "callee": "png:Reader._bytes_to_values",
+        "calls": 168,
+        "argument_bytes": 184488,
+        "result_bytes": 184488,
+        "unknown_objects": 168
+      },
+      {
+        "caller": "png:Reader._iter_bytes_to_values",
+        "callee": "png:Reader._iter_straight_packed",
+        "calls": 170,
+        "argument_bytes": 0,
+        "result_bytes": 184488,
+        "unknown_objects": 340
+      },
+      {
+        "caller": "png:Reader._iter_straight_packed",
+        "callee": "png:Reader.undo_filter",
+        "calls": 168,
+        "argument_bytes": 369147,
+        "result_bytes": 184488,
+        "unknown_objects": 168
+      },
+      {
+        "caller": "png:Reader._iter_straight_packed",
+        "callee": "png:decompress",
+        "calls": 6,
+        "argument_bytes": 0,
+        "result_bytes": 184656,
+        "unknown_objects": 6
+      },
+      {
+        "caller": "png:Reader._process_IHDR",
+        "callee": "png:check_bitdepth_colortype",
+        "calls": 2,
+        "argument_bytes": 32,
+        "result_bytes": 0,
+        "unknown_objects": 0
+      },
+      {
+        "caller": "png:Reader.chunk",
+        "callee": "png:Reader._chunk_len_type",
+        "calls": 2,
+        "argument_bytes": 0,
+        "result_bytes": 32,
+        "unknown_objects": 2
+      },
+      {
+        "caller": "png:Reader.chunk",
+        "callee": "png:Reader.validate_signature",
+        "calls": 6,
+        "argument_bytes": 0,
+        "result_bytes": 0,
+        "unknown_objects": 6
+      },
+      {
+        "caller": "png:Reader.preamble",
+        "callee": "png:Reader._chunk_len_type",
+        "calls": 4,
+        "argument_bytes": 0,
+        "result_bytes": 64,
+        "unknown_objects": 4
+      },
+      {
+        "caller": "png:Reader.preamble",
+        "callee": "png:Reader.process_chunk",
+        "calls": 2,
+        "argument_bytes": 2,
+        "result_bytes": 0,
+        "unknown_objects": 2
+      },
+      {
+        "caller": "png:Reader.preamble",
+        "callee": "png:Reader.validate_signature",
+        "calls": 2,
+        "argument_bytes": 0,
+        "result_bytes": 0,
+        "unknown_objects": 2
+      },
+      {
+        "caller": "png:Reader.process_chunk",
+        "callee": "png:Reader._process_IHDR",
+        "calls": 2,
+        "argument_bytes": 26,
+        "result_bytes": 0,
+        "unknown_objects": 2
+      },
+      {
+        "caller": "png:Reader.process_chunk",
+        "callee": "png:Reader.chunk",
+        "calls": 2,
+        "argument_bytes": 2,
+        "result_bytes": 0,
+        "unknown_objects": 4
+      },
+      {
+        "caller": "png:Reader.read",
+        "callee": "png:Reader.preamble",
+        "calls": 2,
+        "argument_bytes": 2,
+        "result_bytes": 0,
+        "unknown_objects": 2
+      },
+      {
+        "caller": "png:Reader.read.<locals>.iteridat",
+        "callee": "png:Reader.chunk",
+        "calls": 4,
+        "argument_bytes": 4,
+        "result_bytes": 0,
+        "unknown_objects": 8
+      },
+      {
+        "caller": "png:Reader.undo_filter",
+        "callee": "png:undo_filter_average",
+        "calls": 42,
+        "argument_bytes": 92580,
+        "result_bytes": 0,
+        "unknown_objects": 0
+      },
+      {
+        "caller": "png:Reader.undo_filter",
+        "callee": "png:undo_filter_paeth",
+        "calls": 42,
+        "argument_bytes": 92580,
+        "result_bytes": 0,
+        "unknown_objects": 0
+      },
+      {
+        "caller": "png:Reader.undo_filter",
+        "callee": "png:undo_filter_sub",
+        "calls": 42,
+        "argument_bytes": 92580,
+        "result_bytes": 0,
+        "unknown_objects": 0
+      },
+      {
+        "caller": "png:Reader.undo_filter",
+        "callee": "png:undo_filter_up",
+        "calls": 42,
+        "argument_bytes": 92580,
+        "result_bytes": 0,
+        "unknown_objects": 0
+      },
+      {
+        "caller": "png:decompress",
+        "callee": "png:Reader.read.<locals>.iteridat",
+        "calls": 4,
+        "argument_bytes": 0,
+        "result_bytes": 1425,
+        "unknown_objects": 0
+      }
+    ]
+  },
+  "traced_peak_bytes": 628651,
+  "regions": [
+    {
+      "members": [
+        "png:Reader.undo_filter",
+        "png:undo_filter_average",
+        "png:undo_filter_paeth",
+        "png:undo_filter_sub"
+      ],
+      "self_ns": 4654998577,
+      "crossing_calls": 210,
+      "crossing_bytes": 646215,
+      "internal_calls": 126,
+      "internal_bytes": 277740,
+      "unknown_crossing_objects": 168
+    },
+    {
+      "members": [
+        "png:Reader._iter_straight_packed",
+        "png:Reader.undo_filter",
+        "png:undo_filter_paeth",
+        "png:undo_filter_sub"
+      ],
+      "self_ns": 4587785336,
+      "crossing_calls": 260,
+      "crossing_bytes": 554304,
+      "internal_calls": 252,
+      "internal_bytes": 738795,
+      "unknown_crossing_objects": 346
+    },
+    {
+      "members": [
+        "png:Reader.undo_filter",
+        "png:undo_filter_paeth",
+        "png:undo_filter_sub",
+        "png:undo_filter_up"
+      ],
+      "self_ns": 4543286950,
+      "crossing_calls": 210,
+      "crossing_bytes": 646215,
+      "internal_calls": 126,
+      "internal_bytes": 277740,
+      "unknown_crossing_objects": 168
+    },
+    {
+      "members": [
+        "png:Reader.undo_filter",
+        "png:undo_filter_paeth",
+        "png:undo_filter_sub"
+      ],
+      "self_ns": 4457018037,
+      "crossing_calls": 252,
+      "crossing_bytes": 738795,
+      "internal_calls": 84,
+      "internal_bytes": 185160,
+      "unknown_crossing_objects": 168
+    },
+    {
+      "members": [
+        "png:Reader._iter_bytes_to_values",
+        "png:Reader._iter_straight_packed",
+        "png:Reader.undo_filter",
+        "png:undo_filter_paeth"
+      ],
+      "self_ns": 4228006376,
+      "crossing_calls": 470,
+      "crossing_bytes": 1015860,
+      "internal_calls": 380,
+      "internal_bytes": 830703,
+      "unknown_crossing_objects": 514
+    },
+    {
+      "members": [
+        "png:Reader._iter_straight_packed",
+        "png:Reader.undo_filter",
+        "png:undo_filter_average",
+        "png:undo_filter_paeth"
+      ],
+      "self_ns": 4222997706,
+      "crossing_calls": 260,
+      "crossing_bytes": 554304,
+      "internal_calls": 252,
+      "internal_bytes": 738795,
+      "unknown_crossing_objects": 346
+    },
+    {
+      "members": [
+        "png:Reader.undo_filter",
+        "png:undo_filter_average",
+        "png:undo_filter_paeth",
+        "png:undo_filter_up"
+      ],
+      "self_ns": 4178499320,
+      "crossing_calls": 210,
+      "crossing_bytes": 646215,
+      "internal_calls": 126,
+      "internal_bytes": 277740,
+      "unknown_crossing_objects": 168
+    },
+    {
+      "members": [
+        "png:Reader._iter_straight_packed",
+        "png:Reader.undo_filter",
+        "png:undo_filter_paeth",
+        "png:undo_filter_up"
+      ],
+      "self_ns": 4111286079,
+      "crossing_calls": 260,
+      "crossing_bytes": 554304,
+      "internal_calls": 252,
+      "internal_bytes": 738795,
+      "unknown_crossing_objects": 346
+    },
+    {
+      "members": [
+        "png:Reader.undo_filter",
+        "png:undo_filter_average",
+        "png:undo_filter_paeth"
+      ],
+      "self_ns": 4092230407,
+      "crossing_calls": 252,
+      "crossing_bytes": 738795,
+      "internal_calls": 84,
+      "internal_bytes": 185160,
+      "unknown_crossing_objects": 168
+    },
+    {
+      "members": [
+        "png:Reader._iter_straight_packed",
+        "png:Reader.undo_filter",
+        "png:decompress",
+        "png:undo_filter_paeth"
+      ],
+      "self_ns": 4028139331,
+      "crossing_calls": 300,
+      "crossing_bytes": 463653,
+      "internal_calls": 216,
+      "internal_bytes": 830871,
+      "unknown_crossing_objects": 340
+    },
+    {
+      "members": [
+        "png:Reader._iter_straight_packed",
+        "png:Reader.undo_filter",
+        "png:undo_filter_paeth"
+      ],
+      "self_ns": 4025017166,
+      "crossing_calls": 302,
+      "crossing_bytes": 646884,
+      "internal_calls": 210,
+      "internal_bytes": 646215,
+      "unknown_crossing_objects": 346
+    },
+    {
+      "members": [
+        "png:Reader.undo_filter",
+        "png:undo_filter_paeth",
+        "png:undo_filter_up"
+      ],
+      "self_ns": 3980518780,
+      "crossing_calls": 252,
+      "crossing_bytes": 738795,
+      "internal_calls": 84,
+      "internal_bytes": 185160,
+      "unknown_crossing_objects": 168
+    },
+    {
+      "members": [
+        "png:Reader.undo_filter",
+        "png:undo_filter_paeth"
+      ],
+      "self_ns": 3894249867,
+      "crossing_calls": 294,
+      "crossing_bytes": 831375,
+      "internal_calls": 42,
+      "internal_bytes": 92580,
+      "unknown_crossing_objects": 168
+    },
+    {
+      "members": [
+        "png:undo_filter_paeth"
+      ],
+      "self_ns": 3588624998,
+      "crossing_calls": 42,
+      "crossing_bytes": 92580,
+      "internal_calls": 0,
+      "internal_bytes": 0,
+      "unknown_crossing_objects": 0
+    },
+    {
+      "members": [
+        "png:Reader._iter_bytes_to_values",
+        "png:Reader._iter_straight_packed",
+        "png:Reader.undo_filter",
+        "png:undo_filter_sub"
+      ],
+      "self_ns": 1202149548,
+      "crossing_calls": 470,
+      "crossing_bytes": 1015860,
+      "internal_calls": 380,
+      "internal_bytes": 830703,
+      "unknown_crossing_objects": 514
+    },
+    {
+      "members": [
+        "png:Reader._iter_straight_packed",
+        "png:Reader.undo_filter",
+        "png:undo_filter_average",
+        "png:undo_filter_sub"
+      ],
+      "self_ns": 1197140878,
+      "crossing_calls": 260,
+      "crossing_bytes": 554304,
+      "internal_calls": 252,
+      "internal_bytes": 738795,
+      "unknown_crossing_objects": 346
+    },
+    {
+      "members": [
+        "png:Reader.undo_filter",
+        "png:undo_filter_average",
+        "png:undo_filter_sub",
+        "png:undo_filter_up"
+      ],
+      "self_ns": 1152642492,
+      "crossing_calls": 210,
+      "crossing_bytes": 646215,
+      "internal_calls": 126,
+      "internal_bytes": 277740,
+      "unknown_crossing_objects": 168
+    },
+    {
+      "members": [
+        "png:Reader._iter_straight_packed",
+        "png:Reader.undo_filter",
+        "png:undo_filter_sub",
+        "png:undo_filter_up"
+      ],
+      "self_ns": 1085429251,
+      "crossing_calls": 260,
+      "crossing_bytes": 554304,
+      "internal_calls": 252,
+      "internal_bytes": 738795,
+      "unknown_crossing_objects": 346
+    },
+    {
+      "members": [
+        "png:Reader.undo_filter",
+        "png:undo_filter_average",
+        "png:undo_filter_sub"
+      ],
+      "self_ns": 1066373579,
+      "crossing_calls": 252,
+      "crossing_bytes": 738795,
+      "internal_calls": 84,
+      "internal_bytes": 185160,
+      "unknown_crossing_objects": 168
+    },
+    {
+      "members": [
+        "png:Reader._iter_straight_packed",
+        "png:Reader.undo_filter",
+        "png:decompress",
+        "png:undo_filter_sub"
+      ],
+      "self_ns": 1002282503,
+      "crossing_calls": 300,
+      "crossing_bytes": 463653,
+      "internal_calls": 216,
+      "internal_bytes": 830871,
+      "unknown_crossing_objects": 340
+    },
+    {
+      "members": [
+        "png:Reader._iter_straight_packed",
+        "png:Reader.undo_filter",
+        "png:undo_filter_sub"
+      ],
+      "self_ns": 999160338,
+      "crossing_calls": 302,
+      "crossing_bytes": 646884,
+      "internal_calls": 210,
+      "internal_bytes": 646215,
+      "unknown_crossing_objects": 346
+    },
+    {
+      "members": [
+        "png:Reader.undo_filter",
+        "png:undo_filter_sub",
+        "png:undo_filter_up"
+      ],
+      "self_ns": 954661952,
+      "crossing_calls": 252,
+      "crossing_bytes": 738795,
+      "internal_calls": 84,
+      "internal_bytes": 185160,
+      "unknown_crossing_objects": 168
+    },
+    {
+      "members": [
+        "png:Reader.undo_filter",
+        "png:undo_filter_sub"
+      ],
+      "self_ns": 868393039,
+      "crossing_calls": 294,
+      "crossing_bytes": 831375,
+      "internal_calls": 42,
+      "internal_bytes": 92580,
+      "unknown_crossing_objects": 168
+    },
+    {
+      "members": [
+        "png:Reader._iter_bytes_to_values",
+        "png:Reader._iter_straight_packed",
+        "png:Reader.undo_filter",
+        "png:undo_filter_average"
+      ],
+      "self_ns": 837361918,
+      "crossing_calls": 470,
+      "crossing_bytes": 1015860,
+      "internal_calls": 380,
+      "internal_bytes": 830703,
+      "unknown_crossing_objects": 514
+    },
+    {
+      "members": [
+        "png:Reader._bytes_to_values",
+        "png:Reader._iter_bytes_to_values",
+        "png:Reader._iter_straight_packed",
+        "png:Reader.undo_filter"
+      ],
+      "self_ns": 834042408,
+      "crossing_calls": 344,
+      "crossing_bytes": 739464,
+      "internal_calls": 506,
+      "internal_bytes": 1107099,
+      "unknown_crossing_objects": 346
+    },
+    {
+      "members": [
+        "png:Reader._iter_bytes_to_values",
+        "png:Reader._iter_straight_packed",
+        "png:Reader.undo_filter",
+        "png:undo_filter_up"
+      ],
+      "self_ns": 725650291,
+      "crossing_calls": 470,
+      "crossing_bytes": 1015860,
+      "internal_calls": 380,
+      "internal_bytes": 830703,
+      "unknown_crossing_objects": 514
+    },
+    {
+      "members": [
+        "png:Reader._iter_straight_packed",
+        "png:Reader.undo_filter",
+        "png:undo_filter_average",
+        "png:undo_filter_up"
+      ],
+      "self_ns": 720641621,
+      "crossing_calls": 260,
+      "crossing_bytes": 554304,
+      "internal_calls": 252,
+      "internal_bytes": 738795,
+      "unknown_crossing_objects": 346
+    },
+    {
+      "members": [
+        "decode:read.<locals>.<genexpr>",
+        "png:Reader._iter_bytes_to_values",
+        "png:Reader._iter_straight_packed",
+        "png:Reader.undo_filter"
+      ],
+      "self_ns": 651492622,
+      "crossing_calls": 512,
+      "crossing_bytes": 1108440,
+      "internal_calls": 508,
+      "internal_bytes": 922611,
+      "unknown_crossing_objects": 344
+    },
+    {
+      "members": [
+        "png:Reader._iter_bytes_to_values",
+        "png:Reader._iter_straight_packed",
+        "png:Reader.undo_filter",
+        "png:decompress"
+      ],
+      "self_ns": 642503543,
+      "crossing_calls": 510,
+      "crossing_bytes": 925209,
+      "internal_calls": 344,
+      "internal_bytes": 922779,
+      "unknown_crossing_objects": 508
+    },
+    {
+      "members": [
+        "png:Reader._iter_bytes_to_values",
+        "png:Reader._iter_straight_packed",
+        "png:Reader.undo_filter"
+      ],
+      "self_ns": 639381378,
+      "crossing_calls": 512,
+      "crossing_bytes": 1108440,
+      "internal_calls": 338,
+      "internal_bytes": 738123,
+      "unknown_crossing_objects": 514
+    },
+    {
+      "members": [
+        "png:Reader._iter_straight_packed",
+        "png:Reader.undo_filter",
+        "png:decompress",
+        "png:undo_filter_average"
+      ],
+      "self_ns": 637494873,
+      "crossing_calls": 300,
+      "crossing_bytes": 463653,
+      "internal_calls": 216,
+      "internal_bytes": 830871,
+      "unknown_crossing_objects": 340
+    },
+    {
+      "members": [
+        "png:Reader._iter_straight_packed",
+        "png:Reader.undo_filter",
+        "png:undo_filter_average"
+      ],
+      "self_ns": 634372708,
+      "crossing_calls": 302,
+      "crossing_bytes": 646884,
+      "internal_calls": 210,
+      "internal_bytes": 646215,
+      "unknown_crossing_objects": 346
+    },
+    {
+      "members": [
+        "png:Reader.undo_filter",
+        "png:undo_filter_average",
+        "png:undo_filter_up"
+      ],
+      "self_ns": 589874322,
+      "crossing_calls": 252,
+      "crossing_bytes": 738795,
+      "internal_calls": 84,
+      "internal_bytes": 185160,
+      "unknown_crossing_objects": 168
+    },
+    {
+      "members": [
+        "png:undo_filter_sub"
+      ],
+      "self_ns": 562768170,
+      "crossing_calls": 42,
+      "crossing_bytes": 92580,
+      "internal_calls": 0,
+      "internal_bytes": 0,
+      "unknown_crossing_objects": 0
+    },
+    {
+      "members": [
+        "decode:read.<locals>.<genexpr>",
+        "png:Reader._bytes_to_values",
+        "png:Reader._iter_bytes_to_values",
+        "png:Reader._iter_straight_packed"
+      ],
+      "self_ns": 540528783,
+      "crossing_calls": 344,
+      "crossing_bytes": 922779,
+      "internal_calls": 508,
+      "internal_bytes": 737952,
+      "unknown_crossing_objects": 344
+    },
+    {
+      "members": [
+        "png:Reader._bytes_to_values",
+        "png:Reader._iter_bytes_to_values",
+        "png:Reader._iter_straight_packed",
+        "png:decompress"
+      ],
+      "self_ns": 531539704,
+      "crossing_calls": 342,
+      "crossing_bytes": 739548,
+      "internal_calls": 344,
+      "internal_bytes": 738120,
+      "unknown_crossing_objects": 508
+    },
+    {
+      "members": [
+        "png:Reader._bytes_to_values",
+        "png:Reader._iter_bytes_to_values",
+        "png:Reader._iter_straight_packed"
+      ],
+      "self_ns": 528417539,
+      "crossing_calls": 344,
+      "crossing_bytes": 922779,
+      "internal_calls": 338,
+      "internal_bytes": 553464,
+      "unknown_crossing_objects": 514
+    },
+    {
+      "members": [
+        "png:Reader._iter_straight_packed",
+        "png:Reader.undo_filter",
+        "png:decompress",
+        "png:undo_filter_up"
+      ],
+      "self_ns": 525783246,
+      "crossing_calls": 300,
+      "crossing_bytes": 463653,
+      "internal_calls": 216,
+      "internal_bytes": 830871,
+      "unknown_crossing_objects": 340
+    },
+    {
+      "members": [
+        "png:Reader._iter_straight_packed",
+        "png:Reader.undo_filter",
+        "png:undo_filter_up"
+      ],
+      "self_ns": 522661081,
+      "crossing_calls": 302,
+      "crossing_bytes": 646884,
+      "internal_calls": 210,
+      "internal_bytes": 646215,
+      "unknown_crossing_objects": 346
+    },
+    {
+      "members": [
+        "png:Reader.undo_filter",
+        "png:undo_filter_average"
+      ],
+      "self_ns": 503605409,
+      "crossing_calls": 294,
+      "crossing_bytes": 831375,
+      "internal_calls": 42,
+      "internal_bytes": 92580,
+      "unknown_crossing_objects": 168
+    },
+    {
+      "members": [
+        "png:Reader._iter_straight_packed",
+        "png:Reader.undo_filter",
+        "png:decompress"
+      ],
+      "self_ns": 439514333,
+      "crossing_calls": 342,
+      "crossing_bytes": 556233,
+      "internal_calls": 174,
+      "internal_bytes": 738291,
+      "unknown_crossing_objects": 340
+    },
+    {
+      "members": [
+        "decode:read",
+        "decode:read.<locals>.<genexpr>",
+        "png:Reader._bytes_to_values",
+        "png:Reader._iter_bytes_to_values"
+      ],
+      "self_ns": 437892604,
+      "crossing_calls": 176,
+      "crossing_bytes": 187696,
+      "internal_calls": 508,
+      "internal_bytes": 737952,
+      "unknown_crossing_objects": 344
+    },
+    {
+      "members": [
+        "png:Reader._iter_straight_packed",
+        "png:Reader.undo_filter"
+      ],
+      "self_ns": 436392168,
+      "crossing_calls": 344,
+      "crossing_bytes": 739464,
+      "internal_calls": 168,
+      "internal_bytes": 553635,
+      "unknown_crossing_objects": 346
+    },
+    {
+      "members": [
+        "decode:read.<locals>.<genexpr>",
+        "png:Reader._bytes_to_values",
+        "png:Reader._iter_bytes_to_values"
+      ],
+      "self_ns": 409761484,
+      "crossing_calls": 340,
+      "crossing_bytes": 368976,
+      "internal_calls": 338,
+      "internal_bytes": 553464,
+      "unknown_crossing_objects": 510
+    },
+    {
+      "members": [
+        "png:Reader._bytes_to_values",
+        "png:Reader._iter_bytes_to_values"
+      ],
+      "self_ns": 397650240,
+      "crossing_calls": 340,
+      "crossing_bytes": 368976,
+      "internal_calls": 168,
+      "internal_bytes": 368976,
+      "unknown_crossing_objects": 680
+    },
+    {
+      "members": [
+        "png:Reader.undo_filter",
+        "png:undo_filter_up"
+      ],
+      "self_ns": 391893782,
+      "crossing_calls": 294,
+      "crossing_bytes": 831375,
+      "internal_calls": 42,
+      "internal_bytes": 92580,
+      "unknown_crossing_objects": 168
+    },
+    {
+      "members": [
+        "decode:read",
+        "decode:read.<locals>.<genexpr>",
+        "png:Reader._iter_bytes_to_values",
+        "png:Reader._iter_straight_packed"
+      ],
+      "self_ns": 373998873,
+      "crossing_calls": 348,
+      "crossing_bytes": 1110475,
+      "internal_calls": 510,
+      "internal_bytes": 553464,
+      "unknown_crossing_objects": 346
+    },
+    {
+      "members": [
+        "decode:read.<locals>.<genexpr>",
+        "png:Reader._iter_bytes_to_values",
+        "png:Reader._iter_straight_packed",
+        "png:decompress"
+      ],
+      "self_ns": 348989918,
+      "crossing_calls": 510,
+      "crossing_bytes": 1108524,
+      "internal_calls": 346,
+      "internal_bytes": 553632,
+      "unknown_crossing_objects": 506
+    },
+    {
+      "members": [
+        "decode:read.<locals>.<genexpr>",
+        "png:Reader._iter_bytes_to_values",
+        "png:Reader._iter_straight_packed"
+      ],
+      "self_ns": 345867753,
+      "crossing_calls": 512,
+      "crossing_bytes": 1291755,
+      "internal_calls": 340,
+      "internal_bytes": 368976,
+      "unknown_crossing_objects": 512
+    },
+    {
+      "members": [
+        "png:Reader._iter_bytes_to_values",
+        "png:Reader._iter_straight_packed",
+        "png:decompress"
+      ],
+      "self_ns": 336878674,
+      "crossing_calls": 510,
+      "crossing_bytes": 1108524,
+      "internal_calls": 176,
+      "internal_bytes": 369144,
+      "unknown_crossing_objects": 676
+    },
+    {
+      "members": [
+        "png:Reader._iter_bytes_to_values",
+        "png:Reader._iter_straight_packed"
+      ],
+      "self_ns": 333756509,
+      "crossing_calls": 512,
+      "crossing_bytes": 1291755,
+      "internal_calls": 170,
+      "internal_bytes": 184488,
+      "unknown_crossing_objects": 682
+    },
+    {
+      "members": [
+        "png:Reader.undo_filter"
+      ],
+      "self_ns": 305624869,
+      "crossing_calls": 336,
+      "crossing_bytes": 923955,
+      "internal_calls": 0,
+      "internal_bytes": 0,
+      "unknown_crossing_objects": 168
+    },
+    {
+      "members": [
+        "decode:read",
+        "decode:read.<locals>.<genexpr>",
+        "png:Reader._iter_bytes_to_values"
+      ],
+      "self_ns": 243231574,
+      "crossing_calls": 344,
+      "crossing_bytes": 556672,
+      "internal_calls": 340,
+      "internal_bytes": 368976,
+      "unknown_crossing_objects": 512
+    },
+    {
+      "members": [
+        "decode:read.<locals>.<genexpr>",
+        "png:Reader._iter_bytes_to_values"
+      ],
+      "self_ns": 215100454,
+      "crossing_calls": 508,
+      "crossing_bytes": 737952,
+      "internal_calls": 170,
+      "internal_bytes": 184488,
+      "unknown_crossing_objects": 678
+    },
+    {
+      "members": [
+        "png:Reader._iter_bytes_to_values"
+      ],
+      "self_ns": 202989210,
+      "crossing_calls": 508,
+      "crossing_bytes": 737952,
+      "internal_calls": 0,
+      "internal_bytes": 0,
+      "unknown_crossing_objects": 848
+    },
+    {
+      "members": [
+        "png:undo_filter_average"
+      ],
+      "self_ns": 197980540,
+      "crossing_calls": 42,
+      "crossing_bytes": 92580,
+      "internal_calls": 0,
+      "internal_bytes": 0,
+      "unknown_crossing_objects": 0
+    },
+    {
+      "members": [
+        "png:Reader._bytes_to_values"
+      ],
+      "self_ns": 194661030,
+      "crossing_calls": 168,
+      "crossing_bytes": 368976,
+      "internal_calls": 0,
+      "internal_bytes": 0,
+      "unknown_crossing_objects": 168
+    },
+    {
+      "members": [
+        "png:Reader._iter_straight_packed",
+        "png:decompress"
+      ],
+      "self_ns": 133889464,
+      "crossing_calls": 342,
+      "crossing_bytes": 739548,
+      "internal_calls": 6,
+      "internal_bytes": 184656,
+      "unknown_crossing_objects": 508
+    },
+    {
+      "members": [
+        "png:Reader._iter_straight_packed"
+      ],
+      "self_ns": 130767299,
+      "crossing_calls": 344,
+      "crossing_bytes": 922779,
+      "internal_calls": 0,
+      "internal_bytes": 0,
+      "unknown_crossing_objects": 514
+    },
+    {
+      "members": [
+        "png:undo_filter_up"
+      ],
+      "self_ns": 86268913,
+      "crossing_calls": 42,
+      "crossing_bytes": 92580,
+      "internal_calls": 0,
+      "internal_bytes": 0,
+      "unknown_crossing_objects": 0
+    },
+    {
+      "members": [
+        "decode:read",
+        "decode:read.<locals>.<genexpr>"
+      ],
+      "self_ns": 40242364,
+      "crossing_calls": 176,
+      "crossing_bytes": 187696,
+      "internal_calls": 170,
+      "internal_bytes": 184488,
+      "unknown_crossing_objects": 344
+    },
+    {
+      "members": [
+        "decode:read"
+      ],
+      "self_ns": 28131120,
+      "crossing_calls": 176,
+      "crossing_bytes": 187696,
+      "internal_calls": 0,
+      "internal_bytes": 0,
+      "unknown_crossing_objects": 174
+    },
+    {
+      "members": [
+        "decode:read.<locals>.<genexpr>"
+      ],
+      "self_ns": 12111244,
+      "crossing_calls": 340,
+      "crossing_bytes": 368976,
+      "internal_calls": 0,
+      "internal_bytes": 0,
+      "unknown_crossing_objects": 510
+    },
+    {
+      "members": [
+        "png:decompress"
+      ],
+      "self_ns": 3122165,
+      "crossing_calls": 10,
+      "crossing_bytes": 186081,
+      "internal_calls": 0,
+      "internal_bytes": 0,
+      "unknown_crossing_objects": 6
+    },
+    {
+      "members": [
+        "png:Reader.chunk"
+      ],
+      "self_ns": 2767166,
+      "crossing_calls": 14,
+      "crossing_bytes": 38,
+      "internal_calls": 0,
+      "internal_bytes": 0,
+      "unknown_crossing_objects": 20
+    }
+  ],
+  "measurements": [
+    {
+      "mode": "observe",
+      "wall_ns": 10021020250,
+      "wire_bytes": 3724
+    },
+    {
+      "mode": "profile",
+      "wall_ns": 13639023417,
+      "wire_bytes": 8814
+    },
+    {
+      "mode": "memory",
+      "wall_ns": 43411331500,
+      "wire_bytes": 9469
+    }
+  ]
+}

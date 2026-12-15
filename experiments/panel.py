@@ -34,6 +34,7 @@ STRATEGIES = [
     "ranked-outer",
     "split",
     "no-batch",
+    "no-threshold",
     "copy",
     "host",
 ]
@@ -105,6 +106,7 @@ def alternative(app, m, files, rows, survey):
         pair = {}
         for original in (True, False) if i % 2 == 0 else (False, True):
             side = "original" if original else "candidate"
+            started = perf_counter_ns()
             try:
                 r = run(
                     m if original else alt_manifest,
@@ -113,6 +115,15 @@ def alternative(app, m, files, rows, survey):
                     "time",
                 )
             except (ValueError, RuntimeError) as error:
+                ledger.append(
+                    dict(
+                        side=side,
+                        mode="time",
+                        wall_ns=perf_counter_ns() - started,
+                        planned_calls=len(rows),
+                        error=str(error),
+                    )
+                )
                 return {"status": "error", "error": str(error), "executions": ledger}
             mismatch = difference(survey["observations"], r.pop("observations"))
             ledger.append(dict(side=side, mode="time", **r))
@@ -139,9 +150,12 @@ def panel(app, root, destination, budget):
         raise ValueError("Budget is 1–64")
     start = perf_counter_ns()
     destination.mkdir(parents=True, exist_ok=False)
-    manifest = "fused.json" if app == "stream" else "application.json"
+    manifest = {"stream": "fused.json", "mixed": "mixed.json"}.get(
+        app, "application.json"
+    )
+    prefix = "mixed-" if app == "mixed" else ""
     m, files, key = application(root / manifest)
-    probes = cases(root / "probe.json")
+    probes = cases(root / (prefix + "probe.json"))
     train = collect(m, files, probes)
     save(destination / "profile.json", train)
     folder = destination / "candidate"
@@ -211,7 +225,7 @@ def panel(app, root, destination, budget):
             dev=digest((destination / "development.json").read_bytes()),
         ),
     )
-    rows = cases(root / "challenge.json")
+    rows = cases(root / (prefix + "challenge.json"))
     final = collect(m, files, rows)
     if {x["input_sha256"] for x in train["observations"]} & {
         x["input_sha256"] for x in final["observations"]
@@ -228,8 +242,11 @@ def panel(app, root, destination, budget):
             outcome["status"] == "compatible"
             and rollback(tester, plan, outcome)
             and outcome["summary"]["useful"]
+            and not outcome.get("violations")
         )
-    other = alternative("telemetry" if app == "stream" else app, m, files, rows, final)
+    other = alternative(
+        "telemetry" if app in ("stream", "mixed") else app, m, files, rows, final
+    )
     save(
         destination / "evaluation.json",
         dict(
@@ -245,10 +262,11 @@ def panel(app, root, destination, budget):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "app", choices=["png", "array", "telemetry", "qr", "subarray", "stream"]
+        "app",
+        choices=["png", "array", "telemetry", "qr", "subarray", "stream", "mixed"],
     )
     parser.add_argument("destination", type=Path)
     parser.add_argument("--budget", type=int, default=4)
     args = parser.parse_args()
-    name = "telemetry" if args.app == "stream" else args.app
+    name = "telemetry" if args.app in ("stream", "mixed") else args.app
     print(panel(args.app, BASE / "examples" / name, args.destination, args.budget))

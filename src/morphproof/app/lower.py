@@ -71,17 +71,33 @@ def definitions(tree):
         "ZeroDivisionError",
         "OverflowError",
     }
+
+    def imports(stmt):
+        for item in stmt.names:
+            if item.name == "*":
+                raise UnsupportedSource("Unresolved wildcard imports")
+            key = item.asname or item.name.split(".")[0]
+            names[key] = None
+
     for stmt in tree.body:
         if isinstance(stmt, (ast.FunctionDef, ast.ClassDef, ast.AsyncFunctionDef)):
             key = stmt.name
             names[key] = None if key in names else stmt
         elif isinstance(stmt, (ast.Import, ast.ImportFrom)):
-            for a in stmt.names:
-                if a.name == "*":
-                    raise UnsupportedSource("Unresolved wildcard imports")
-                names[a.asname or a.name.split(".")[0]] = None
+            imports(stmt)
         else:
+            # Imports, exception targets and pattern captures also bind
+            # module names. They are not ordinary Name(Store) nodes.
             for n in ast.walk(stmt):
+                if isinstance(n, (ast.Import, ast.ImportFrom)):
+                    imports(n)
+                if (
+                    isinstance(n, (ast.ExceptHandler, ast.MatchAs, ast.MatchStar))
+                    and n.name
+                ):
+                    names[n.name] = None
+                if isinstance(n, ast.MatchMapping) and n.rest:
+                    names[n.rest] = None
                 if isinstance(n, ast.Name) and isinstance(n.ctx, (ast.Store, ast.Del)):
                     names[n.id] = None
                 if isinstance(n, (ast.FunctionDef, ast.ClassDef, ast.AsyncFunctionDef)):
@@ -186,6 +202,8 @@ def generate(manifest, files):
         except UnsupportedSource as exc:
             declined[key] = str(exc)
             continue
+        if key == manifest.get("entry") and "entry_thresholds" in manifest:
+            meta["entry_thresholds"] = manifest["entry_thresholds"]
         path = module_path(key, files)
         targets[key] = dict(
             meta, symbol=symbol, source=path, source_sha256=digest(files[path])

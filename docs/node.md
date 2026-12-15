@@ -31,7 +31,9 @@ process pairs per phase include warmup and fixed passes. Timed calls include
 the adapter and output allocation. A checksum consumes the outputs in timing.
 Separate observations hash complete canonical buffers. Replaying
 `node check.mjs` checks the supplied workload against the current original,
-exercises rollback and counts calls. It is a compatibility check. It cannot
+checks the workload hash and stored observations, and exercises rollback
+and reactivation. It checks the JavaScript adapter's counts against an
+independent counter exported by the compiled Rust add-on. It is a compatibility check. It cannot
 establish that a different host will also be faster. Use separate fresh
 workloads after repairs. This path has no persistent application state or
 cross-run challenge exposure ledger.

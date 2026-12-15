@@ -32,7 +32,16 @@ def _migrate(args):
                     {
                         k: v
                         for k, v in a.items()
-                        if k in ("id", "status", "plan", "summary", "error")
+                        if k
+                        in (
+                            "id",
+                            "status",
+                            "plan",
+                            "summary",
+                            "error",
+                            "retained_requests",
+                            "violations",
+                        )
                     }
                     for a in attempts
                 ],
@@ -61,6 +70,8 @@ def _accept(args):
                     "plan",
                     "summary",
                     "error",
+                    "retained_requests",
+                    "violations",
                     "rollback",
                     "routes",
                 )
@@ -105,6 +116,7 @@ def configure(commands):
             "split",
             "original",
             "no-batch",
+            "no-threshold",
             "copy",
             "host",
         ],

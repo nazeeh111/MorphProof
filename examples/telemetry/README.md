@@ -31,3 +31,19 @@ objects, errors, continuation after rollback and byte accounting. Run
 compare against the split and host placements and the SciPy alternative.
 This search extension followed the negative public development result.
 It has no effect on that first outcome.
+
+## Keep small calls in Python
+
+[Mixed traffic](mixed.json) adds a 64-item entry threshold to the candidate
+set. It uses separate inputs with two native-sized requests in each phase.
+The remaining requests include short reads, keyword arguments and a
+declared error. Each call still advances the same state at most once.
+
+```sh
+morphproof migrate examples/telemetry/mixed.json --workload examples/telemetry/mixed-probe.json --plans 4 -o runs/mixed
+python experiments/panel.py mixed runs/mixed-panel --budget 4
+```
+
+If selected, use [the distinct challenge](mixed-challenge.json) with
+`morphproof accept`. Inspect the measured route and `retained_requests`.
+The fastest eligible plan can still be a full native entry or the original.

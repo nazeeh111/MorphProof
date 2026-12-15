@@ -45,7 +45,11 @@ in initialization order and maximum instance count. Keys are strings or
 integers. Every live instance under test must be registered. The checker
 assigns identities using weak references and records fields after each
 call, even on exceptions. No subclasses, custom descriptors or introspection
-of the instance dictionary. Ordinary reads and writes of the declared
+of the instance dictionary. The rollback observer records the registered
+receiver, field digests and backend around each update. A selected receiver
+must remain registered at the observation points, survive the two switches
+and change through updates on each leg. An unrelated object's changes cannot
+qualify. Ordinary reads and writes of the declared
 fields are supported.
 
 The host plan copies registers on every call and commits them even when a
@@ -72,6 +76,51 @@ adapter does one registry lookup and switches only this entry. The registry
 must stay within its bound. Accepted workloads must exercise actual updates
 on both sides of the switch. A channel lookup that fails before the selected
 native region executes cannot earn coverage for that entry.
+
+## Keeping small requests on the original path
+
+An optional `entry_thresholds` list proposes up to four increasing positive
+sizes, measured in input elements. Declare the numeric entry explicitly as
+map, pipeline, array, reduce, int-reduce or state-pipeline. Each proposed
+hybrid uses just that entry and a whole buffer. For example, a threshold
+of 64 runs the original below 64 items and the native path from 64 onward.
+The planner also tries the native path without a threshold. A threshold is
+an additional candidate, not a requirement to switch. A normalized
+argument length decides the path **before** the call. There is no retry.
+
+Each workload must exercise the retained path and at least two distinct
+successful native inputs. The checker uses sizes measured on the original,
+counters in the Rust library and Python frame counts to check the paths
+for each request. `retained_requests` lists case IDs and `retained:*` counts
+the deliberately retained Python calls. The original function can appear
+in the remaining frame list on those calls. The same object and register
+semantics apply on both paths. Use `--strategy no-threshold` to exclude the
+mixed plans. The [mixed example](../examples/telemetry/mixed.json) includes
+cases on either side of the threshold.
+
+## Operating limits
+
+Optionally tighten the decision in the application manifest. For example,
+
+```json
+{
+  "performance": {
+    "min_speedup": 1.5,
+    "max_request_slowdown": 1.1,
+    "max_peak_rss_bytes": 134217728,
+    "max_attach_ns": 20000000
+  }
+}
+```
+
+Each field is optional. Require the specified median paired ratio on both
+wall and CPU time, at least 1.05. The slowdown limit is at least one and
+compares each request's median paired latency ratio. The memory limit
+applies to the maximum observed candidate worker RSS in timing runs.
+The attachment limit applies to median candidate binding setup time.
+A missing required measurement or exceeded limit disqualifies the trial.
+Inspect `violations` in development and acceptance. These are sample
+limits. They do not promise future tail latency or bound all allocations.
 
 ## Decisions and evidence
 

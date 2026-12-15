@@ -16,6 +16,10 @@ pipeline reached **5.73×** the original warm application speed. The
 original meter search kept Python. Neither prospective source selection
 deployed. Short requests can regress even when total latency improves.
 
+Start your own [repository draft](docs/applications.md#starting-from-a-repository)
+with `morphproof init path/to/src --entry myapp.api:run -o runs/draft`.
+Review the discovered imports and language contract before running trusted code.
+
 ## Decode a PNG through both implementations
 
 Use Python 3.10+, a native linker and Rust. Run trusted code only.

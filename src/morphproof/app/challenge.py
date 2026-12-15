@@ -6,7 +6,7 @@ from copy import deepcopy
 from time import perf_counter_ns
 
 from ..oracle import _shrink
-from .decision import summary
+from .decision import summary, violations
 from .routing import check_requests, symbol
 from .spec import canonical, digest
 from .survey import run
@@ -83,13 +83,14 @@ def route_check(targets, original, plan, candidate):
             raise ValueError(f"Too few successful inputs reaching {key}")
         name = symbol(key, targets[key])
         expected = original["nodes"].get(name, {}).get("calls", 0)
-        if expected == 0 or counts.get("native:" + key, 0) != expected:
+        retained = counts.get("retained:" + key, 0)
+        if expected == 0 or counts.get("native:" + key, 0) + retained != expected:
             raise ValueError(
                 f"Unverified native call coverage for {name} (expected {expected})"
             )
-        if name in candidate.get("graph", {}).get("nodes", {}):
+        if not retained and name in candidate.get("graph", {}).get("nodes", {}):
             raise ValueError(f"Selected function {name} still ran in Python")
-    check_requests(targets, original, plan, candidate)
+    return check_requests(targets, original, plan, candidate)
 
 
 class Challenge:
@@ -127,6 +128,7 @@ class Challenge:
                     "dependency_ns",
                     "transitions",
                     "live_by_call",
+                    "receivers_by_call",
                     "native_by_call",
                     "success_by_call",
                     "wire_bytes",
@@ -222,8 +224,9 @@ class Challenge:
                     if shrink:
                         result["witness"] = self.minimize(plan, mismatch, ledger)
                     return result
-                route_check(self.targets, self.graph, plan, candidate)
+                retained = route_check(self.targets, self.graph, plan, candidate)
                 if mode == "profile":
+                    result["retained_requests"] = retained
                     result["still_python"] = candidate["graph"]["nodes"]
                     result["routes"] = candidate["routes"]
             pairs = []
@@ -249,6 +252,11 @@ class Challenge:
                 pairs.append(pair)
             result.update(summary=summary(pairs), status="compatible")
             result["metrics"] = metrics(ledger, self.rows)
+            result["violations"] = violations(
+                self.manifest.get("performance", {}),
+                result["summary"],
+                result["metrics"],
+            )
         except (RuntimeError, ValueError, OSError) as exc:
             result["error"] = str(exc)
         finally:

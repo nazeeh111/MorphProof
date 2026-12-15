@@ -41,3 +41,29 @@ sets. They provide no formal guarantee for other values, programs or schedules.
 The reviewers agreed that the evidence did not establish research priority
 or a general advantage over existing migration systems. A stand-alone
 one-shot heuristic and an equal-budget search answer different questions.
+
+## Review of the experimental evidence
+
+Two additional independent, fresh-context model reviewers examined
+[the comparison report](../../experiments/results-v2/README.md) and its
+underlying records. They read only the pinned Stack+ packet
+`798269dbb32ea789839cdf94d05275709e239dfaa7dcc08eedf4bf1116e6b724`,
+which links to the original packet. The systems reviewer recalculated 37
+paired timing summaries and checked 23 plan identities. The language
+reviewer ran isolated Python checks against the pinned code and inspected
+emitted Rust. Neither reran the complete applications. Packet verification
+checks file integrity. It does not certify the measurements or replace
+independent human review.
+
+| Finding | Resolution |
+| --- | --- |
+| Conditional imports could bind min as max, or negation as abs | Decline ambiguous imports, wildcard imports, exception bindings and pattern captures before generating Rust. [Regression tests](../../tests/test_evidence_review.py) cover integer and stream entry points. |
+| Changes to an unrelated object could count as live state transfer | Record the actual receiver identity, field bits and execution path around every monitored update. Require a common receiver to change on all three legs. A two-meter native test rejects an unchanged selected meter even while another meter changes. |
+| Aggregate counts can hide a skipped request and a duplicate | Compare each observed entry with compiled counter deltas. Verify selected Python frames on profiled runs and all rollback legs. A timed call has a native count, without intrusive tracing of Python frames. |
+| The results checker would accept an empty rollback record, a null state witness or a zero ABI count | Require positive counts, explicit successful rollback flags and a true live-state flag for a stateful plan. [Checker tests](../../tests/test_results_checker.py) exercise each missing or invalid field. |
+| Historical notices lack complete development trials and request histories | Identify those limits for each revision. Later summaries record the trial measurements, preparation cost, request durations and route histories needed for an independent reconstruction. No new run can restore missing first-run samples. |
+| Warm speedups can conceal setup costs, and a cheaper policy can tie the search | Report full worker medians, illustrative search payback, equal-plan policy costs and the direct agent's time. Keep the prospective failures separate from development extensions. |
+
+The reviewers found no basis for ranking coding tools or claiming a new
+general optimization method. A four-filter placement remained competitive
+against the matched single-filter comparison even with copying on both sides.

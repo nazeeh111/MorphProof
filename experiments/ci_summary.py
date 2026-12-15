@@ -9,12 +9,134 @@ def load(path):
     return json.loads(path.read_bytes())
 
 
+def samples(trial):
+    return [
+        [
+            p["original_ns"],
+            p["candidate_ns"],
+            p["original_cpu_ns"],
+            p["candidate_cpu_ns"],
+        ]
+        for p in trial.get("pairs", [])
+    ]
+
+
+def development(dev):
+    """Publish measurements once per unique plan, in physical trial order."""
+    runs = {}
+    for key, trial in dev["trials"].items():
+        runs[key] = dict(
+            plan=trial["plan"],
+            status=trial["status"],
+            pairs=samples(trial),
+            wall_ns=trial["wall_ns"],
+            violations=trial.get("violations", []),
+        )
+    return dict(
+        development=runs,
+        proposed=dev["plans"],
+        preparation_ns=dev["preparation_ns"],
+        application_sha256=dev["key"],
+        probes_sha256=dev["probes"],
+    )
+
+
+def paths(trial, plan, targets):
+    """Compact original counts and measured per-request native and host execution."""
+    ledger = trial["executions"]
+    switches = [r for r in ledger if r["mode"] == "rollback"]
+    if len(switches) != 2 or not all("python_by_request" in r for r in switches):
+        return None
+    left, right = switches
+    members = plan["members"]
+    names = [k + ".update" if targets[k]["kind"] == "state" else k for k in members]
+
+    def matrix(side):
+        return [
+            [row.get(k, {}).get("calls", 0) for k in names]
+            for row in side["python_by_request"]
+        ]
+
+    def native(side):
+        return [[row.get(k, 0) for k in members] for row in side["native_by_call"]]
+
+    original = left["python_by_request"]
+    units = []
+    for row in original:
+        units.append(
+            [
+                row.get(name, {}).get(
+                    f"batch_{plan['batch']}"
+                    if plan.get("batch") and targets[key].get("chunkable")
+                    else "calls",
+                    0,
+                )
+                for name, key in zip(names, members)
+            ]
+        )
+    # Preserve equality of register values across both traces without repeating
+    # long hashes. Tokens identify distinct field-digest values in this run.
+    ids = {}
+
+    def receivers(side):
+        def token(x):
+            return ids.setdefault(x, len(ids))
+
+        return [
+            [
+                [
+                    e["target"],
+                    e["identity"],
+                    e["native"],
+                    token(e["before"]),
+                    token(e["after"]),
+                ]
+                for e in batch
+            ]
+            for batch in side.get("receivers_by_call", [])
+        ]
+
+    single = [
+        r
+        for r in ledger
+        if r["side"] == "candidate" and r["mode"] in ("profile", "memory", "time")
+    ]
+    return dict(
+        names=names,
+        logical=matrix(left),
+        units=units,
+        items=[row[names[0]]["items"] for row in original]
+        if "min_native_items" in plan
+        else [],
+        native=native(right),
+        python=matrix(right),
+        profiled_python=matrix(single[0]),
+        active_native=[native(r) for r in single],
+        successful=[
+            [row.get(k, 0) for k in members] for row in single[0]["success_by_call"]
+        ],
+        observations_match=left["observation_sha256"] == right["observation_sha256"],
+        original_receivers=receivers(left),
+        tested_receivers=receivers(right),
+        phases=[step["action"] for step in right["transitions"]],
+    )
+
+
 def measurements(trial):
     """Only public benchmark metrics. Never print worker messages in CI notices."""
     keys = ["original", "candidate"]
     metrics = trial.get("metrics", {})
     return dict(
         summary=trial.get("summary"),
+        request_ids=[c["id"] for c in metrics.get("calls", [])],
+        request_ns={
+            name: [
+                r["elapsed_ns"]
+                for r in trial.get("executions", [])
+                if r["side"] == name and r["mode"] == "time" and "elapsed_ns" in r
+            ]
+            for name in keys
+        },
         pairs=trial.get("pairs", []),
         metrics={k: metrics[k] for k in keys if k in metrics},
         regressions=[
@@ -23,6 +145,8 @@ def measurements(trial):
         rollback=trial.get("rollback"),
         abi=next((r["abi"] for r in trial.get("executions", []) if r.get("abi")), {}),
         routes=trial.get("routes"),
+        retained_requests=trial.get("retained_requests"),
+        violations=trial.get("violations"),
         remaining={k: v["calls"] for k, v in trial.get("still_python", {}).items()},
         wall_ns=trial.get("wall_ns"),
     )
@@ -69,7 +193,8 @@ def render(root, title):
         data = load(root / "evaluation.json")
         strategies = load(root / "freeze.json")["selections"]
         dev = load(root / "development.json")
-        rows = [f"{len(dev['trials'])} physical trials / {dev['plans']} proposed"]
+        rows = [compact(development(dev))]
+        targets = load(root / "candidate/regions.json")["targets"]
         for key, value in data["fresh"].items():
             rows.append(
                 compact(
@@ -77,7 +202,10 @@ def render(root, title):
                         plan=key,
                         status=value["status"],
                         deploy=value["deploy"],
-                        fresh=measurements(value),
+                        fresh=dict(
+                            measurements(value),
+                            trace=paths(value, dev["trials"][key]["plan"], targets),
+                        ),
                     )
                 )
             )
@@ -123,7 +251,18 @@ def render(root, title):
         ]
     replay = load(root / "replay.json")
     fresh = load(root / "evaluation/acceptance.json")
+    meter = load(root / "meter/study.json")
+    mcheck = root / "meter-check/acceptance.json"
+    live = root / "meter-live.json"
     return [
+        compact(
+            dict(
+                png_consumer=load(root / "live.json"),
+                meter_development=meter["decision"],
+                meter_acceptance=load(mcheck)["decision"] if mcheck.exists() else None,
+                meter_consumer=load(live) if live.exists() else None,
+            )
+        ),
         f"Replay {replay['status']} ({replay['cases']} cases, {replay['sequence_calls']} switch calls)",
         f"PNG {fresh['decision']} {fresh['summary']}",
         *[

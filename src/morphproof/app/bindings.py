@@ -227,6 +227,13 @@ class Router:
 
     def _wrap(self, original, key):
         signature = inspect.signature(original)
+        cutoff = self.plan.get("min_native_items")
+        if cutoff is not None and (
+            len(self.plan["members"]) != 1
+            or self.plan["batch"]
+            or cutoff not in self.targets[key].get("entry_thresholds", ())
+        ):
+            raise ValueError("Threshold was not declared for this application entry")
 
         @wraps(original)
         def binding(*args, **kwargs):
@@ -236,6 +243,10 @@ class Router:
                     return original(*args, **kwargs)
                 if kwargs or len(args) != len(signature.parameters):
                     args = signature.bind(*args, **kwargs).args
+                if cutoff is not None and len(args[-1]) < cutoff:
+                    # Decide before the operation. Never retry a failed native call.
+                    self.counts["retained:" + key] += 1
+                    return original(*args)
                 value = self._invoke(key, args)
                 self.counts["success:" + key] += 1
                 return value

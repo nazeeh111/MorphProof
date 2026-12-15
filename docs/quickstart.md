@@ -24,6 +24,22 @@ and disposable working directories. Preload a trusted numerical dependency
 with `dependencies` when needed. Recognized entries are `numpy`, `scipy.signal`,
 `PIL.Image` and `PIL.PngImagePlugin`. Pin those versions in your environment.
 
+For a different repository, `morphproof init` can draft a manifest and copy
+the import closure to a fresh folder. The command reads syntax without
+importing the project. Use a Python import root such as `src`, rather than
+a repository's parent directory. The following command reproduces the
+decoder's two-file snapshot.
+
+```sh
+morphproof init examples/png --entry decode:read -o runs/draft
+morphproof survey runs/draft/application.json --workload examples/png/probe.json -o runs/draft-survey
+```
+
+Review `inventory.json`, including optional imports, dependencies and
+syntax hints. Static discovery does not establish validity for a given
+input. Edit the draft manifest before execution when needed. Changes in
+the original repository require a new snapshot.
+
 ## 2. Compare alternatives
 
 ```sh
@@ -44,6 +60,10 @@ selection, build attempts, failures, counts, profile, trial order and timings.
 `plans.json` records the search space. Omitting `regions` tries supported
 top-level functions. Specify mappings when the contract needs reviewed
 boundaries. Partial translation keeps all other modules in Python.
+Use the optional [operating limits](regions.md#operating-limits) to reject
+short-call slowdowns, high setup cost or excess memory. An explicit
+[size policy](regions.md#keeping-small-requests-on-the-original-path) also
+lets you consider keeping small inputs on the original path.
 
 ## 3. Repair and resume
 
@@ -77,7 +97,8 @@ morphproof accept runs/png --workload examples/png/challenge.json -o runs/png-ch
 morphproof workbench runs/png --evaluation runs/png-check
 ```
 
-Check `status`, `decision`, `purpose` and `rollback`. The evaluation pins the
+Check `status`, `decision`, `purpose`, `violations`, `retained_requests` and
+`rollback` in the saved acceptance record. The evaluation pins the
 build and measures a distinct input set. Repeated inputs in this study
 produce a replication, ineligible for release. Exposure records are local
 and mutable. They cannot establish global independence across machines or
@@ -95,6 +116,7 @@ redistribution rights for the application, dependencies and data.
 ```sh
 morphproof package runs/png --evaluation runs/png-check -o runs/delivery
 python -I runs/delivery/recheck.py
+python -I experiments/check_install.py runs/delivery
 ```
 
 From the delivery directory, ordinary application imports start in Python.

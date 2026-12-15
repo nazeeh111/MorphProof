@@ -131,6 +131,10 @@ $('entry').textContent=data.application.entry+'  /  '+s.application_sha256.slice
 const decision=data.acceptance?.decision || s.decision;
 $('verdict').textContent=decision==='candidate'?(data.acceptance?'Candidate passed the workload':'Candidate ready for fresh inputs'):decision==='original'?'Keep the original':'Study in progress';
 $('why').textContent=data.acceptance?'Fresh comparison · '+data.acceptance.status+'   /   Rollback · '+data.acceptance.rollback+'   /   '+(data.acceptance.purpose||'Independent input set'):s.reason||'Inspect build diagnostics and resume the study';
+if(data.implementation_changed?.length){
+  $('verdict').textContent='Unverified edits';
+  $('why').textContent=data.implementation_changed.join(', ')+' changed after the last build. The timings below refer to the earlier implementation. Resume the study before accepting a candidate.';
+}
 for(const [k,v] of [['Strategy',s.strategy],['Plans',data.plans.length],['Probes',data.survey.observations.length],['Build time',ms(s.generations.reduce((n,g)=>n+(g.build_ns||0),0)/1000)+' s'],['Python',s.python],['Target',s.arch]])kv($('facts'),k,v)
 let current=0;
 function select(i){
@@ -157,15 +161,24 @@ function select(i){
     for(const n of [x,y])append(track,'b').style.left=pos(n)+'%';
     append(row,'span',ms(y));
   });
-  $('route').textContent=[a.plan.transfer,a.plan.state==='none'?'':a.plan.state+' state',a.plan.batch?'chunks of '+a.plan.batch:'whole input'].filter(Boolean).join(' · ');
+  $('route').textContent=[a.plan.transfer,a.plan.state==='none'?'':a.plan.state+' state',a.plan.batch?'chunks of '+a.plan.batch:'whole input',a.plan.min_native_items?'Python below '+a.plan.min_native_items+' items':''].filter(Boolean).join(' · ');
   $('paths').replaceChildren();$('stats').replaceChildren();
   for(const name of a.plan.members)kv($('paths'),name,fmt(a.routes['native:'+name]),true)
   for(const [k,v] of [['Crossings',fmt(a.routes.crossings)],['Copied bytes',fmt(a.routes.copied_bytes)],['Marshaling',ms(a.routes.marshal_ns)+' ms'],['Bridge and Rust',ms(a.routes.ffi_and_rust_ns)+' ms']])kv($('stats'),k,v);
+  if(a.retained_requests?.length)kv($('stats'),'Kept in Python',a.retained_requests.join(', '));
+  if(a.violations?.length)kv($('stats'),'Cost limits missed',a.violations.map(v=>v.id||v.rule).join(', '));
   $('requests').replaceChildren();
   if(a.metrics){
     append($('requests'),'h2','Request latency');
     const section=append($('requests'),'div',null,'scroll');
-    table(section,['Input','Original ms','Candidate ms','Paired ratio'],a.metrics.calls.map(r=>[r.id,ms(r.original_ns),ms(r.candidate_ns),ratio(r.speedup)]));
+    const trace=a.executions?.find(row=>row.mode==='profile'&&row.side==='candidate')?.native_by_call;
+    function route(id,i){
+      if(a.retained_requests?.includes(id))return 'Python by size';
+      if(!trace?.[i])return 'Unrecorded';
+      const crossings=Object.entries(trace[i]).reduce((n,[k,v])=>n+v-(trace[i-1]?.[k]||0),0);
+      return crossings?fmt(crossings)+' native':'Python only';
+    }
+    table(section,['Input','Boundary calls','Original ms','Candidate ms','Paired ratio'],a.metrics.calls.map((r,i)=>[r.id,route(r.id,i),ms(r.original_ns),ms(r.candidate_ns),ratio(r.speedup)]));
   }
   table($('remaining'),['Frame','Calls','Self ms'],Object.entries(a.still_python||{}).sort((a,b)=>b[1].self_ns-a[1].self_ns).map(([name,v])=>[name,fmt(v.calls),ms(v.self_ns)]));
 }

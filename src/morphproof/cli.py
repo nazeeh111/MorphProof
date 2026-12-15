@@ -53,6 +53,8 @@ def main(argv=None):
     prep.add_argument("-o", "--output", type=Path, required=True)
     check = commands.add_parser("check-agent", help="Reject modified acceptance inputs")
     check.add_argument("task", type=Path)
+    from .project import configure as project_commands
+    project_commands(commands)
     from .app.commands import configure
     configure(commands)
     from .node import configure as node_commands

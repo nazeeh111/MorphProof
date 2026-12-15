@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 import shutil
 
-from .decision import summary
+from .decision import summary, violations
 from .spec import canonical, digest, save
 from .study import _hashes, _read, OUTPUTS, selected_build
 
@@ -64,7 +64,9 @@ def check():
         raise ValueError("Native mismatch")
     if candidate["abi"] != info["abi"]:
         raise ValueError("Native route drift")
-    check_requests(targets, baseline["graph"], info["plan"], candidate)
+    kept = check_requests(targets, baseline["graph"], info["plan"], candidate)
+    if kept != info["retained_requests"]:
+        raise ValueError("Retained application requests changed")
     a = run(manifest,files,rows*3,"rollback")
     b = run(manifest,files,rows*3,"rollback",rollback=[len(rows),len(rows)*2],**options)
     if canonical(a["observations"]) != canonical(b["observations"]):
@@ -102,6 +104,10 @@ def package(output, evaluation, destination):
         or report.get("plan") != winner["plan"]
         or report.get("summary") != summary(report["pairs"])
         or not report["summary"]["useful"]
+        or report.get("violations")
+        or violations(
+            manifest.get("performance", {}), report["summary"], report["metrics"]
+        )
         or len(report["executions"]) != 14
         or len(report["pairs"]) != 5
     ):
@@ -165,6 +171,7 @@ def package(output, evaluation, destination):
             canonical(_read(check / "survey.json")["observations"])
         ),
         abi=report["executions"][0]["abi"],
+        retained_requests=report.get("retained_requests", []),
         system=state["system"],
         arch=state["arch"],
         python=state["python"],

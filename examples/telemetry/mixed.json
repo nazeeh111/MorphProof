@@ -1,0 +1,28 @@
+{
+  "schema": "morphproof/application@1",
+  "sources": [
+    "meter.py"
+  ],
+  "entry": "meter:submit",
+  "effects": "pure",
+  "state": {
+    "meter:meters": {
+      "class": "Meter",
+      "fields": [
+        "peak",
+        "level"
+      ],
+      "max_instances": 8
+    }
+  },
+  "regions": {
+    "meter:calibrate": "map",
+    "meter:rectify": "map",
+    "meter:envelope": "pipeline",
+    "meter:Meter": "state",
+    "meter:submit": "state-pipeline"
+  },
+  "entry_thresholds": [
+    64
+  ]
+}

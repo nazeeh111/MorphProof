@@ -13,7 +13,7 @@ import tracemalloc
 from contextlib import nullcontext, redirect_stderr, redirect_stdout
 from pathlib import Path
 from time import perf_counter_ns, process_time_ns
-from weakref import WeakKeyDictionary
+from weakref import WeakKeyDictionary, ref
 
 from .profile import Graph
 from .spec import arguments, canonical, digest, loads, module_path, observed
@@ -188,6 +188,71 @@ class Registry:
         return observed(result)
 
 
+class Receivers:
+    """Observe the actual receiver during the untimed three-pass switch test.
+
+    Record fields immediately around an update, separately from snapshots
+    at the application boundary. A different object's mutation cannot count.
+    Weak references preserve the caller's lifetime policy.
+    """
+
+    def __init__(self, registry, router):
+        self.registry = registry
+        self.methods, self.classes, self.entered, self.completed = set(), {}, {}, []
+        for target, spec in registry.roots.items():
+            module = target.split(":")[0]
+            cls = getattr(importlib.import_module(module), spec["class"])
+            method = inspect.unwrap(getattr(cls, "update", None))
+            if inspect.isfunction(method):
+                self.methods.add(method.__code__)
+                self.classes[cls] = (module + ":" + spec["class"], spec["fields"])
+        self.native = router._numbers.__code__ if router and router.registers else None
+
+    @staticmethod
+    def bits(obj, fields):
+        return digest(canonical(observed([getattr(obj, field) for field in fields])))
+
+    def __call__(self, frame, event):
+        native = frame.f_code is self.native
+        if not native and frame.f_code not in self.methods:
+            return
+        if event == "call":
+            local = frame.f_locals
+            obj = local["args"][0] if native else local.get("self")
+            spec = self.classes.get(type(obj))
+            if spec:
+                name, fields = spec
+                self.entered[frame] = (ref(obj), name, fields, self.bits(obj, fields))
+        elif frame in self.entered:
+            weak, name, fields, before = self.entered.pop(frame)
+            self.completed.append(
+                (weak, name, native, before, self.bits(weak(), fields))
+            )
+
+    def records(self):
+        if self.entered:
+            raise ValueError("Unfinished monitored update")
+        rows = []
+        for weak, name, native, before, after in self.completed:
+            obj = weak()
+            if obj is None or obj not in self.registry.ids:
+                raise ValueError("Updated instance is not registered after its call")
+            identity = str(self.registry.ids[obj])
+            if identity not in self.registry.live.get(name, {}):
+                raise ValueError("Updated instance left its registry")
+            rows.append(
+                dict(
+                    target=name,
+                    identity=identity,
+                    native=native,
+                    before=before,
+                    after=after,
+                )
+            )
+        self.completed.clear()
+        return rows
+
+
 def counters(request):
     if "candidate" not in request:
         return {}
@@ -244,8 +309,18 @@ def execute(request, root, effects):
     function = load(root, manifest)
     if any(effects.state().values()):
         raise ValueError("Entry module or binding produced effects at import")
+    monitor = (
+        Receivers(registry, router)
+        if request["mode"] == "rollback" and registry.roots
+        else None
+    )
     graph = (
-        Graph(root, manifest["sources"], memory=request["mode"] == "memory")
+        Graph(
+            root,
+            manifest["sources"],
+            memory=request["mode"] == "memory",
+            monitor=monitor,
+        )
         if request["mode"] in ("profile", "memory", "rollback")
         else None
     )
@@ -294,6 +369,8 @@ def execute(request, root, effects):
             graph or nullcontext(),
         )
         observation["state"] = registry.snapshot()
+        if monitor is not None:
+            result.setdefault("receivers_by_call", []).append(monitor.records())
         if rollback is not None:
             result.setdefault("live_by_call", []).append(registry.live)
         observations.append(observation)

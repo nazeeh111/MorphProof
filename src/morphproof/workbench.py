@@ -29,6 +29,13 @@ def render(run, evaluation=None):
             for name in ("port.rs", "bindings.py")
         },
     )
+    builds = data["study"].get("generations", [])
+    last = builds[-1].get("inputs", {}) if builds else {}
+    data["implementation_changed"] = [
+        name
+        for name, source in data["sources"].items()
+        if name in last and digest(source.encode("utf-8")) != last[name]
+    ]
     if evaluation:
         location = Path(evaluation)
         freeze = loads((location / "freeze.json").read_bytes())
@@ -37,6 +44,17 @@ def render(run, evaluation=None):
         report = loads((location / "acceptance.json").read_bytes())
         if report["plan"] != freeze["plan"]:
             raise ValueError("Evaluation selection changed")
+        log = root / "exposures.json"
+        if "exposure" in report or log.exists():
+            entries = loads(read("exposures.json"))
+            index = report.get("exposure")
+            if (
+                type(index) is not int
+                or not 1 <= index <= len(entries)
+                or entries[index - 1].get("receipt")
+                != digest((location / "acceptance.json").read_bytes())
+            ):
+                raise ValueError("Evaluation receipt no longer matches this study")
         data["acceptance"] = report
     template = Path(__file__).with_name("workbench.html").read_text(encoding="utf-8")
     payload = json.dumps(data, ensure_ascii=True, allow_nan=False).replace(

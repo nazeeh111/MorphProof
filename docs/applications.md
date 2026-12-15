@@ -17,6 +17,26 @@ initializers. Only these files are staged. The `entry` is a synchronous
 The profiler considers observed calls regardless of these hints. The library
 entry point is `morphproof.app.survey(application_path, workload, output)`.
 
+## Starting from a repository
+
+`morphproof init PATH --entry package.module:call -o runs/draft` follows
+ordinary absolute and relative imports from a Python import root, including
+package initializers. It copies at most 256 local source files into a new
+directory and writes an editable `application.json` plus `inventory.json`
+with the file hashes, external imports, possible dynamic imports, supported
+syntax hints and reasons for declined functions. It does not import the
+application, install dependencies or modify the original tree.
+
+Use `--include package.plugin` for another local module and
+`--notice LICENSE` to copy a notice from the same import root. Both flags
+are repeatable. The default effect declaration is pure. Specify
+`--effects local` to permit the measured local effects described below.
+The library equivalent is `morphproof.project.initialize(root,entry,output)`.
+The draft may overinclude optional modules or miss runtime dependencies.
+Review it before running the code. Implicit namespaces, symlinks, arbitrary
+import hooks, dynamic code loading and data-file discovery are outside
+the scanner's contract. Use a reviewed explicit manifest when necessary.
+
 ## Inputs and evidence
 
 Each JSON workload is an ordered array of records. Supply unique string
@@ -40,6 +60,8 @@ Use `{"$float":"nan"}`, `"+inf"` or `"-inf"` for nonfinite numbers,
 `{"$list":[1.0,-0.0],"repeat":10}` repeats a float list.
 `$f64` in place of `$list` creates a one-dimensional NumPy float64 array.
 Install NumPy in the same environment for that tag.
+For [bounded integer folds](regions.md#bounded-integer-folds), use a list of
+JSON integers or `{"$i32":[-1,2],"repeat":16}` for 32 elements.
 
 Fresh workers check determinism across ordinary, profiled and allocation
 passes. The saved observations cover ordered dicts, lists, tuples, scalar

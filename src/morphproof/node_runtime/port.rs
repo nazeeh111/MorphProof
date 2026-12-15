@@ -3,6 +3,9 @@
 #![allow(unused_parens)]
 use std::ffi::{c_char, c_void};
 use std::ptr::null_mut;
+use std::sync::atomic::{AtomicU64, Ordering};
+
+static CALLS: AtomicU64 = AtomicU64::new(0);
 
 fn point(x: f64) -> f64 {
     __EXPRESSION__
@@ -23,6 +26,8 @@ extern "C" {
     fn napi_create_arraybuffer(env: Handle, bytes: usize, data: *mut Handle, out: *mut Handle) -> i32;
     fn napi_create_typedarray(env: Handle, kind: i32, len: usize, buffer: Handle,
                               offset: usize, result: *mut Handle) -> i32;
+    fn napi_create_double(env: Handle, value: f64, out: *mut Handle) -> i32;
+    fn napi_set_named_property(env: Handle, object: Handle, name: *const c_char, value: Handle) -> i32;
     fn napi_throw_type_error(env: Handle, code: *const c_char, text: *const c_char) -> i32;
 }
 
@@ -61,7 +66,15 @@ unsafe extern "C" fn batch(env: Handle, info: Handle) -> Handle {
             data.cast::<f64>().add(i).write_unaligned(point(value));
         }
     }
+    CALLS.fetch_add(1, Ordering::Relaxed);
     result
+}
+
+unsafe extern "C" fn counter(env: Handle, _info: Handle) -> Handle {
+    let mut value = null_mut();
+    let n = CALLS.load(Ordering::Relaxed);
+    let status = unsafe { napi_create_double(env, n as f64, &mut value) };
+    if status == 0 { value } else { null_mut() }
 }
 
 /// # Safety
@@ -73,5 +86,13 @@ pub unsafe extern "C" fn napi_register_module_v1(env: Handle, _exports: Handle) 
         napi_create_function(env, c"batch".as_ptr(), 5, batch, null_mut(), &mut result)
     };
     if status != 0 { return null_mut(); }
+    let mut count = null_mut();
+    // The independent checker reads the same native module directly.
+    unsafe {
+        if napi_create_function(env, c"count".as_ptr(), 5, counter, null_mut(), &mut count) != 0
+            || napi_set_named_property(env, result, c"count".as_ptr(), count) != 0 {
+            return null_mut();
+        }
+    }
     result
 }

@@ -85,16 +85,34 @@ class Session:
                             k: v
                             for k, v in row.items()
                             if k
-                            in {"status", "id", "plan", "summary", "error", "wall_ns"}
+                            in {
+                                "status",
+                                "id",
+                                "plan",
+                                "summary",
+                                "error",
+                                "wall_ns",
+                                "retained_requests",
+                                "violations",
+                            }
                         }
                         for row in gen["attempts"]
                     ],
                 )
             )
+        generations = state["generations"]
+        last = generations[-1]["inputs"] if generations else {}
+        changed = [
+            name
+            for name in EDIT
+            if name in last
+            and self.call("source", {"file": name})["sha256"] != last[name]
+        ]
         return dict(
             entry=manifest["entry"],
-            decision=state.get("decision"),
-            selected=state.get("selected"),
+            implementation_changed=changed,
+            decision="pending" if changed else state.get("decision"),
+            selected=None if changed else state.get("selected"),
             declined=state["declined"],
             generations=builds,
         )

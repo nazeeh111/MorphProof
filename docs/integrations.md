@@ -31,9 +31,7 @@ needed to execute it.
 
 ## Original file handoff
 
-# Coding agents with independent acceptance
-
-MORPHPROOF does not require a model API key. Its bounded AST backend is deterministic.
+MorphProof does not require a model API key. Its bounded AST backend is deterministic.
 For transformations beyond that subset, or targeted repairs, let your existing
 coding agent write the candidate and keep verification in a separate process.
 The generator does not choose acceptance or edit reference tests.
@@ -50,7 +48,7 @@ codex exec --sandbox workspace-write "Read ../agent-task/TASK.md and repair this
 
 Run with your existing supported Codex authentication and permission settings.
 The [official non-interactive documentation](https://learn.chatgpt.com/docs/non-interactive-mode)
-describes `codex exec`. MORPHPROOF neither handles credentials nor overrides your
+describes `codex exec`. MorphProof neither handles credentials nor overrides your
 model, permissions, or spending choices. Do not use permission-bypass flags.
 
 Then return to the repository root:
@@ -70,9 +68,7 @@ before verification. Loading an old binary is not verification of edited Rust.
 
 Open only the candidate working directory and provide the generated `TASK.md`,
 the failed report and counterexamples. The same `check-agent`, `verify` and
-`replay` commands apply. No model-specific protocol is required. This file
-handoff is the supported integration; MORPHPROOF does not invoke Claude Code
-or require a separate account.
+`replay` commands apply. No model-specific protocol is required. This handoff also works without the MCP integration or a separate account.
 
 ## Acceptance boundaries
 
@@ -85,4 +81,4 @@ A sibling task folder is organizational isolation, not a security boundary.
 
 Existing repository tests remain valuable. Run them separately in the original
 and candidate environments, preserve their commands and outputs, and attach them
-to your review. MORPHPROOF does not silently modify or replace your test suite.
+to your review. MorphProof does not silently modify or replace your test suite.

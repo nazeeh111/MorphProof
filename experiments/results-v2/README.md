@@ -33,7 +33,11 @@ revision for the relevant experiment.
 | [Development diagnostics](development/README.md) | Original engine, Rust Anything, JS, TS and repair | Raw local results, failures and minimized witness |
 
 GitHub jobs also upload time-limited artifacts. This checkout includes the
-public check records and local raw ledgers separately. The hosted ZIP files
+public check records and local raw ledgers separately. The first run's
+reported ratios cannot be recalculated from its check notices. Later
+paired records support fresh timing checks. The per-policy charges and
+selections in those historical notices do not include the development
+measurements needed to reconstruct them independently. The hosted ZIP files
 were inaccessible from the development environment. The first hosted
 notices lack complete policy histories. Later measurements are labeled
 replications even when the outcomes look similar.
@@ -62,6 +66,12 @@ checked on the same calls. There is no direct paired Rust-versus-library
 race in these rows. In particular, importing SciPy and allocating an array
 for tiny calls has a real cost. A faster library may be the better choice.
 
+Between the freeze commit and afbf02a, the source tree under `src`, all
+examples, the panel, agent and holdout scripts, alternatives and dependency
+pins were unchanged. The CI reporting code changed. The engine digest
+covers the application implementation and four core modules. It does not
+cover timing scripts, fixtures, tools or environment.
+
 The replication ran on shared Linux x86-64 runners with CPython 3.12.16,
 Rust 1.99.1, NumPy 2.3.5, SciPy 1.16.3 and Pillow 12.0.0. Each row below
 shows original → selected implementation. Latency covers the entire list
@@ -82,6 +92,10 @@ It approximates evaluation cost, not the launch time of a deployed server.
 RSS includes the interpreter, libraries and harness. It is not isolated
 Rust heap usage. Python allocation deltas miss some native allocations.
 
+The SciPy comparison's median full worker duration rose from 73.2 ms
+to 417.9 ms while service time fell. Import costs matter on short-lived
+processes.
+
 ### Search and build costs
 
 The panel reuses the first physical observation for an identical plan.
@@ -97,6 +111,14 @@ comparing runs.
 | QR | 8 / 12 | 0.196 | 24.788 | 24.788 | 64.974 |
 | Signal | 15 / 48 | 0.474 | 6.573 | 6.561 | 30.381 |
 | Meter | 16 / 26 | 0.090 | 4.277 | 4.235 | 18.593 |
+
+How much repeated work would recover the search cost? Divide the joint
+charge by the median of five pairwise differences in workload latency.
+Rounding up gives **189** PNG workloads, **3,303** QR workloads and
+**5,177** signal workloads. This assumes a persistent process and the same
+input mix and savings. It excludes independent acceptance, installation
+and development effort. The outermost heuristic reached the same QR and
+signal selections for 9.088 s and 2.311 s respectively.
 
 ## Which choices mattered?
 
@@ -125,7 +147,11 @@ The engine checks selected paths. The replication observed 164 Rust filter
 calls across three images, 32 mask scoring calls and three signal map calls.
 The PNG parser, decompression and assembly, QR mask search, signal reduction
 and outer application code still ran outside the generated algorithms.
-[Later traces](github-extensions.json) list retained staged frames by name.
+[Later traces](github-extensions.json) list retained staged frames by name. The hosted summaries at 3841c74
+include aggregate native counters and rollback decisions. Per-request
+routing was checked in the running evaluator. Those summaries alone cannot
+establish which request executed a given symbol. Timed passes verify
+native counts. The additional Python frame checks use profiled passes.
 Uninstrumented dependencies, the Python adapter and paths outside the supplied
 inputs remain outside that inventory. No repository was entirely retired.
 
@@ -133,7 +159,9 @@ inputs remain outside that inventory. No repository was entirely retired.
 
 The [first evaluation](holdout/README.md) used a pinned revision before
 opening either source. The mean implementation matched the six development
-and ten fresh calls, then lost all five fresh timing pairs. The subarray
+and ten fresh calls, then lost all five fresh timing pairs. The wall and
+CPU ratios were 0.040× and 0.111×. Elapsed durations were noisy. The
+direction of that decision agreed on both clocks. The subarray
 function was unsupported and its declared integer input conflicted with
 the registered float workload. It earns no compatibility credit. That
 leaves **one valid API comparison, zero deployments from two selections**.
@@ -161,7 +189,9 @@ application pass. No independent defect was found in these submissions.
 
 All used the same inherited coding model and effort, separate contexts,
 30 minutes, 16 shell invocations and two development builds at most.
-The direct submission was competitive. Two smaller images regressed for
+The direct submission was competitive. Comparing median candidate
+latencies alone yields 3.659 ms direct, 3.696 ms with Rust Anything and
+3.635 ms with MorphProof. The apparent leader changes with the statistic. Two smaller images regressed for
 every Rust solution. No human intervention was reported in the three arms.
 Shared host scheduling, exact internal model version, tokens, energy and
 total costs could not be matched. The experiment is exploratory. It tests

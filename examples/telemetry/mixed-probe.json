@@ -1,0 +1,8 @@
+[
+  {"id":"short","args":["primary",[0.25,1.0]]},
+  {"id":"large-a","args":["primary",{"$list":[-0.5,0.125,0.25,0.5],"repeat":1200}]},
+  {"id":"missing","args":["primary",[]],"raises":{"type":"builtins.ValueError","message":"no readings"}},
+  {"id":"small","args":[],"kwargs":{"channel":"primary","samples":[-1.25]}},
+  {"id":"large-b","args":["primary",{"$list":[0.5,0.25,0.0,1.0,4.0],"repeat":2500}]},
+  {"id":"end","args":["primary",[0.125]]}
+]

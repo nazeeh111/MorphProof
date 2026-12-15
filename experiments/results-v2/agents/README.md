@@ -23,3 +23,12 @@ frozen revision of the Python engine and evaluator, and a new output
 directory. The script regenerates the input after checking every submission.
 The replay compares that input byte for byte with the first one. Build
 receipts and per-call ledgers are uploaded with each run.
+
+A separate [local replication](replication/evaluation.json) completed with
+the original 90-second worker limit and byte-identical inputs after the
+first local timeout. Each native implementation passed the 240 component
+probes, five fresh images and rollback. Wall-time ratios were extremely
+unstable on this shared machine. CPU ratios were 15.10× direct, 15.18×
+with Rust Anything and 14.59× with MorphProof. Use the Linux replication
+when examining the paired workload measurements. Neither host establishes
+a general ranking.
