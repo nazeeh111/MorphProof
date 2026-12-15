@@ -67,3 +67,32 @@ independent human review.
 The reviewers found no basis for ranking coding tools or claiming a new
 general optimization method. A four-filter placement remained competitive
 against the matched single-filter comparison even with copying on both sides.
+
+## Review of the scientific workload
+
+Two additional fresh-context model reviewers examined the [photo
+report](../../experiments/results-v2/scientific.md), its protocol,
+evaluation code and raw records at [274a260](https://github.com/nazeeh111/MorphProof/commit/274a260d40beb69d0d6ca9f8330147daadc04ab0).
+The local Elephant–Goldfish packet ID was
+`133070771fb00969ad2ae48bd0e919567c3e1de19a9fc93ed602294934ec14e9`.
+The reviewers inspected only that packet. They did not rerun the migration,
+download the image corpus or perform the independent pixel decode.
+
+The systems reviewer reconciled all 15 timing pairs and their request totals.
+The language reviewer also reconciled bound argument hashes, typed outputs,
+seven active counter histories and the rollback legs. Both retained the
+original performance ordering. Each found cases where the public checker
+accepted an altered copy of the recorded data.
+
+| Finding | Follow-up |
+| --- | --- |
+| A negative duration could be offset by a later request. Throughput and worker medians could be impossible. | Require positive individual durations, reconstruct throughput, and bound the full worker median below by the entry median. Full worker times and RSS remain reported summaries. |
+| Matching totals could hide a fallback or a missing filter. | Bind every filter name and successful return count to the compiled calls and independent per-image census. Require no failures, fallbacks or coverage gaps. |
+| A duplicated development plan, changed application hash, extra event or changed argument could pass. | Reconstruct both plans and the source manifest digest. Check the probe digest, bound inputs, typed alias graph, empty effects, state and copy volume. |
+| The reported consumer counts were wrapper observations. Empty case counts were accepted. | Require four actual cases. A separate post-run consumer now checks per-call compiled counts and original function identity across both switches. |
+| The Pillow import split was missing from the compact records. | Report the application-load component, full-worker comparison and unavailable preload split explicitly. The original experiment stays unchanged. |
+
+The [regressions](../../tests/test_photo_records.py) exercise the altered
+records. The [checker](../../experiments/check_results.py) reconstructs
+arithmetic and consistency, with no independent guarantee of capture
+authenticity. All of these verdicts apply only to the recorded inputs.

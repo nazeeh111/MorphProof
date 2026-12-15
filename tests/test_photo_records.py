@@ -94,3 +94,77 @@ def test_matching_filter_totals_do_not_hide_reordered_requests():
     a["filters"], b["filters"] = b["filters"], a["filters"]
     with pytest.raises(ValueError, match="Per-file coverage"):
         CHECK["verify_photos"](tables)
+
+
+@pytest.mark.parametrize(
+    "path, value, reason",
+    [
+        (("entry", "routes", "native_failures"), 1, "fallback"),
+        (("entry", "routes", "original:png:undo_filter_up"), 1, "fallback"),
+        (("entry", "routes", "success:png:undo_filter_up"), 0, "Profile counter"),
+        (("entry", "routes", "native:png:undo_filter_up"), 0, "Profile counter"),
+        (("entry", "coverage_gaps"), ["png:undo_filter_up"], "incomplete"),
+        (("reference", "calls"), {}, "Missing filter"),
+        (("routing", "trace", "names"), ["png:undo_filter_up"], "counter labels"),
+        (("routing", "still_python", "png:undo_filter_sub"), 1, "Residual Python"),
+        (("finish", "delivery", "offline", "cases"), 0, "Offline coverage"),
+        (("finish", "delivery", "live", "images"), 0, "Live routing"),
+        (("direct", "metrics", "candidate", "median_worker_ns"), 1, "Worker duration"),
+        (("entry", "metrics", "candidate", "calls_per_second"), 1, "Throughput"),
+        (("selection", "application"), "0" * 64, "freeze"),
+        (("selection", "probes"), "0" * 64, "freeze"),
+    ],
+)
+def test_inconsistent_photographic_evidence(path, value, reason):
+    tables = photos()
+    record = tables
+    for key in path[:-1]:
+        record = record[key]
+    record[path[-1]] = value
+    with pytest.raises(ValueError, match=reason):
+        CHECK["verify_photos"](tables)
+
+
+def test_repeated_development_trial_and_changed_selection():
+    tables = photos()
+    s = tables["selection"]
+    s["attempts"][1] = s["attempts"][0]
+    s["selected"] = s["attempts"][0]["id"]
+    with pytest.raises(ValueError, match="Development plan"):
+        CHECK["verify_photos"](tables)
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("input_sha256", "1" * 64),
+        ("effects", {"files": [], "events": [["stdout", "extra"]]}),
+        ("state", ["dict", 0, [["changed", 1]]]),
+    ],
+)
+def test_rehashing_cannot_hide_changed_input_or_effect(field, value):
+    tables = photos()
+    ref = tables["reference"]
+    ref["observations"][0][field] = value
+    ref["result_sha256"] = CHECK["digest"](ref["observations"])
+    with pytest.raises(ValueError, match="input or effects"):
+        CHECK["verify_photos"](tables)
+
+
+def test_negative_call_time_hidden_in_a_positive_total():
+    tables = photos()
+    row = tables["entry"]["request_ns"]["original"][0]
+    row[0], row[1] = -1, row[0] + row[1] + 1
+    with pytest.raises(ValueError, match="Invalid request duration"):
+        CHECK["verify_photos"](tables)
+
+
+def test_consumer_rollback_catches_an_extra_compiled_call():
+    ledger = CHECK["load"]("consumer/scientific-darwin.json")
+    tables = photos()
+    check = CHECK["check_consumer_images"]
+    check(tables, ledger)
+    ledger["observations"][4]["abi"]["png:undo_filter_average"] += 1
+    ledger["observations"][4]["crossings"] += 1
+    with pytest.raises(ValueError, match="Consumer replay at call 5"):
+        check(tables, ledger)

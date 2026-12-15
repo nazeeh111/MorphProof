@@ -285,8 +285,29 @@ def check_sequence(data, plan):
 
 def requests(data):
     calls = data["request_ids"]
+    check(
+        set(data["request_ns"]) == {"original", "candidate"}
+        and len(set(calls)) == len(calls) > 0,
+        "Request identities",
+    )
     for side, samples in data["request_ns"].items():
-        check(len(samples) == 5 and all(len(r) == len(calls) for r in samples), side)
+        check(
+            len(samples) == 5
+            and all(
+                len(r) == len(calls) and all(type(ns) is int and ns > 0 for ns in r)
+                for r in samples
+            ),
+            "Invalid request duration",
+        )
+        entry = median(sum(r) for r in samples)
+        metrics = data["metrics"][side]
+        check(metrics["calls_per_second"] == len(calls) * 1e9 / entry, "Throughput")
+        check(
+            metrics["median_worker_ns"] >= entry
+            and metrics["median_load_ns"] >= 0
+            and metrics["median_attach_ns"] >= 0,
+            "Worker duration",
+        )
         check(
             [sum(r) for r in samples] == [p[side + "_ns"] for p in data["pairs"]],
             "Latency totals",
@@ -650,20 +671,43 @@ def audit():
         )
 
 
-def verify_photos(tables):
-    start = tables["selection"]
+def photo_choice(start):
+    folder = Path("../../examples/png")
+    spec = load(folder / "application.json")
+    source_hashes = {name: sha(folder / name) for name in spec["sources"]}
     check(
         start["method"]
         == start["environment"]["method"]
         == "f7c0f1b04705c7c9db01be3e92e2f9a4df09d4090a2618b10758ad9752b07b68"
-        and start["source_revision"] == "a160f384523ac70173d069954b7084bee79fb68e",
+        and start["source_revision"] == "a160f384523ac70173d069954b7084bee79fb68e"
+        and start["application"]
+        == digest([spec, source_hashes])
+        == "ce6bef978c2ebb3a748589b4e91e8c69c8df7d792b2f83b09b7830f49b8dec5e"
+        and start["probes"]
+        == sha(folder / "probe.json")
+        == "9a08631444e2410ee1fcd9e3a985ac0beeb7b7c1d5b5b1202f20dc3a903934ef",
         "Scientific workload freeze",
     )
-    check(len(start["attempts"]) == 2 and start["build_ns"] > 0, "Development budget")
+    trials = start["attempts"]
+    check(
+        len(trials) == 2
+        and start["build_ns"] > 0
+        and start["prepare_ns"] > 0
+        and start["elapsed_ns"]
+        >= start["build_ns"] + start["prepare_ns"] + sum(t["wall_ns"] for t in trials),
+        "Development budget",
+    )
     choices = []
-    for row in start["attempts"]:
-        plan = row["plan"]
-        check(digest(plan)[:12] == row["id"] and row["wall_ns"] > 0, "Development plan")
+    for row, transfer in zip(trials, ("borrow", "copy")):
+        plan = dict(
+            members=sorted(spec["regions"]), transfer=transfer, state="none", batch=0
+        )
+        check(
+            row["plan"] == plan
+            and digest(plan)[:12] == row["id"]
+            and row["wall_ns"] > 0,
+            "Development plan",
+        )
         if row["status"] != "compatible":
             continue
         score = paired(row)
@@ -675,7 +719,108 @@ def verify_photos(tables):
         and start["decision"] == "candidate",
         "Selection",
     )
-    plan = next(r["plan"] for r in start["attempts"] if r["id"] == start["selected"])
+    return next(r["plan"] for r in trials if r["id"] == start["selected"])
+
+
+def photo_reference(s, obs):
+    """Reconstruct the argument binding and typed output graph for decode.read."""
+    check(
+        sum(s["filters"].values()) == s["height"]
+        and s["bits"] == 8
+        and s["color"] in (0, 2)
+        and set(s["filters"]) <= {"sub", "up", "average", "paeth"}
+        and all(type(n) is int and n > 0 for n in s["filters"].values()),
+        "Filter census",
+    )
+    image = ["bytes", s["size_bytes"], s["sha256"]]
+    bound = ["dict", 0, [[["str", "image"], image]]]
+    check(
+        obs["input_sha256"] == digest(bound)
+        and obs["id"] == s["name"]
+        and obs.get("returns") is True
+        and "raises" not in obs
+        and obs["effects"] == dict(events=[], files=[])
+        and obs["state"] == ["dict", 0, []],
+        "Reference input or effects",
+    )
+    w, h = s["width"], s["height"]
+    channels = {0: 1, 2: 3}[s["color"]]
+    pixels = obs["after"][2][2][2][3][2]
+    result = [
+        ["int", w],
+        ["int", h],
+        ["int", channels],
+        ["bytes", w * h * channels, pixels],
+    ]
+    owners = [["tuple", 0, [["ref", 1], ["ref", 2]]], ["ref", 1], ["ref", 2]]
+    expected = [
+        "tuple",
+        3,
+        [
+            ["list", 1, [image]],
+            ["dict", 2, []],
+            ["tuple", 4, result],
+            ["tuple", 5, owners],
+        ],
+    ]
+    check(obs["after"] == expected, "Typed output or alias graph")
+    return pixels
+
+
+def photo_routes(sources, ref, plan, entry, remaining):
+    routes, trace = entry["routes"], entry["trace"]
+    members = plan["members"]
+    check(
+        entry["purpose"] == "first-use"
+        and entry["rollback"] == "compatible"
+        and entry["coverage_gaps"] is None
+        and entry["retained_requests"] == []
+        and not routes.get("native_failures")
+        and not any(k.startswith("original:") for k in routes),
+        "Native failure, fallback or incomplete acceptance",
+    )
+    check(
+        set(ref["calls"]) == set(entry["abi"]) == set(members)
+        and trace["names"] == members
+        and remaining["decode:read"] == len(sources)
+        and remaining["png:Reader.undo_filter"] == ref["dispatches"],
+        "Missing filter or wrong counter labels",
+    )
+    check_sequence(entry, plan)
+    check(
+        trace["successful"] == trace["native"][: len(sources)], "Missing native returns"
+    )
+    for prefix in ("native:", "success:"):
+        counts = {
+            k[len(prefix) :]: v for k, v in routes.items() if k.startswith(prefix)
+        }
+        check(counts == entry["abi"], "Profile counter disagrees with compiled count")
+    for column, name in enumerate(members):
+        per_file = [
+            s["filters"].get(name.removeprefix("png:undo_filter_"), 0) for s in sources
+        ]
+        check(
+            sum(per_file) == ref["calls"][name] == entry["abi"][name], "Reference rows"
+        )
+        check(remaining.get(name, 0) == 0, "Residual Python calls")
+        check(
+            [values[column] for values in trace["logical"]] == 3 * per_file,
+            "Per-file coverage",
+        )
+    decoded = sum(
+        s["height"] * s["width"] * ({0: 1, 2: 3}[s["color"]]) for s in sources
+    )
+    check(
+        sum(entry["abi"].values()) == routes["crossings"] == ref["dispatches"] == 1727
+        and plan["transfer"] == "copy"
+        and routes["copied_bytes"] == 3 * decoded,
+        "Filter bridge totals",
+    )
+
+
+def verify_photos(tables):
+    start = tables["selection"]
+    plan = photo_choice(start)
     ref, sources = tables["reference"], tables["sources"]["files"]
     results = ref["observations"]
     ids = [s["name"] for s in sources]
@@ -686,56 +831,10 @@ def verify_photos(tables):
     )
     check(digest(results) == ref["result_sha256"] and len(results) == 4, "Reference")
     check(ref["dispatches"] == sum(s["height"] for s in sources), "Dispatcher count")
-    pixels = []
-    for s, observation in zip(sources, results):
-        check(
-            sum(s["filters"].values()) == s["height"] and s["bits"] == 8,
-            "Filter census",
-        )
-        check(
-            observation.get("returns") is True and observation["id"] == s["name"],
-            "Original call",
-        )
-        record = observation["after"][2]
-        check(
-            record[0][2][0] == ["bytes", s["size_bytes"], s["sha256"]], "Image identity"
-        )
-        box = record[2][2]
-        channels = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}[s["color"]]
-        check(
-            box[:3] == [["int", v] for v in [s["width"], s["height"], channels]],
-            "Dimensions",
-        )
-        check(
-            box[3][:2] == ["bytes", channels * s["height"] * s["width"]],
-            "Decoded length",
-        )
-        pixels.append(box[3][2])
+    pixels = [photo_reference(s, o) for s, o in zip(sources, results, strict=True)]
     route = tables["routing"]
     entry = dict(tables["entry"], trace=route["trace"])
-    check(
-        entry["purpose"] == "first-use" and entry["rollback"] == "compatible",
-        "Acceptance",
-    )
-    check_sequence(entry, plan)
-    for name, count in ref["calls"].items():
-        per_file = [
-            s["filters"].get(name.removeprefix("png:undo_filter_"), 0) for s in sources
-        ]
-        check(sum(per_file) == count, "Reference rows")
-        check(
-            route["still_python"].get(name, 0)
-            == (0 if name in plan["members"] else count),
-            "Residual Python calls",
-        )
-        if name in plan["members"]:
-            column = plan["members"].index(name)
-            check(
-                [values[column] for values in entry["trace"]["logical"]]
-                == 3 * per_file,
-                "Per-file coverage",
-            )
-            check(count == entry["abi"][name], "Active native calls")
+    photo_routes(sources, ref, plan, entry, route["still_python"])
     for name in ("entry", "pillow", "direct"):
         data = tables[name]
         check(
@@ -772,24 +871,21 @@ def verify_photos(tables):
         not tables["pillow"]["abi"] and entry["abi"] == tables["direct"]["abi"],
         "Changed comparator",
     )
-    check(
-        sum(entry["abi"].values()) == entry["routes"]["crossings"] == 1727
-        and entry["routes"]["copied_bytes"]
-        == 3
-        * sum(s["height"] * s["width"] * ({0: 1, 2: 3}[s["color"]]) for s in sources),
-        "Filter bridge totals",
-    )
     delivery = tables["finish"]["delivery"]
     if entry["decision"] == "candidate":
         live, offline = delivery["live"], delivery["offline"]
         count = sum(entry["abi"].values())
         check(
-            live["pixel_sha256"] == pixels
+            live["images"] == 4
+            and live["entry"] == "decode:read"
+            and live["pixel_sha256"] == pixels
             and live["crossings"] == [count, count, 2 * count],
             "Live routing",
         )
         check(
-            offline["abi"] == entry["abi"] and offline["sequence_calls"] == 12,
+            offline["cases"] == 4
+            and offline["abi"] == entry["abi"]
+            and offline["sequence_calls"] == 12,
             "Offline coverage",
         )
         check(
@@ -798,6 +894,37 @@ def verify_photos(tables):
         )
     else:
         check(not delivery, "Unexpected deployment")
+
+
+def check_consumer_images(tables, replay):
+    """A later, independent installation used borrowing on the same four images."""
+    selection = tables["selection"]
+    trace = replay["observations"]
+    check(
+        replay["plan"] == selection["attempts"][0]["plan"]
+        and replay["port_sha256"] == selection["build"]["port.rs"]
+        and replay["original_restored"] is True
+        and len(trace) == 12,
+        "Consumer release",
+    )
+    counters = dict.fromkeys(replay["plan"]["members"], 0)
+    for i, r in enumerate(trace):
+        active = i // 4 != 1
+        image = tables["sources"]["files"][i % 4]
+        if active:
+            for key in counters:
+                counters[key] += image["filters"].get(
+                    key.removeprefix("png:undo_filter_"), 0
+                )
+        check(
+            r["active"] is active
+            and r["image"] == image["name"]
+            and r["abi"] == counters
+            and r["crossings"] == sum(counters.values())
+            and r["pixel_sha256"]
+            == tables["finish"]["delivery"]["live"]["pixel_sha256"][i % 4],
+            "Consumer replay at call " + str(i + 1),
+        )
 
 
 def scientific():
@@ -815,6 +942,7 @@ def scientific():
         "Missing scientific records",
     )
     verify_photos(tables)
+    check_consumer_images(tables, load("consumer/scientific-darwin.json"))
     check(
         tables["entry"]["decision"] == "candidate"
         and tables["direct"]["advice"] == "review-alternative",

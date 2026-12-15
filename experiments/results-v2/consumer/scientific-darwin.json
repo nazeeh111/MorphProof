@@ -1,0 +1,164 @@
+{
+  "system": "Darwin",
+  "machine": "arm64",
+  "python": "3.13.2",
+  "plan": {
+    "members": [
+      "png:undo_filter_average",
+      "png:undo_filter_paeth",
+      "png:undo_filter_sub",
+      "png:undo_filter_up"
+    ],
+    "transfer": "borrow",
+    "state": "none",
+    "batch": 0
+  },
+  "port_sha256": "0b5b6960f5c2cb859947a7fc79a3d1f1417a325d92c6089b9e65e9152bd16c9e",
+  "original_restored": true,
+  "observations": [
+    {
+      "image": "astronaut",
+      "active": true,
+      "pixel_sha256": "a8c429c18afa7b0fd5673e598d73a21225d94c864a71bbb3885126fdecb41071",
+      "abi": {
+        "png:undo_filter_sub": 1,
+        "png:undo_filter_up": 16,
+        "png:undo_filter_average": 103,
+        "png:undo_filter_paeth": 392
+      },
+      "crossings": 512
+    },
+    {
+      "image": "camera",
+      "active": true,
+      "pixel_sha256": "5cb24482a53416f99052258be2b1ee38cd31c559a70c8a8b321cba231b332e21",
+      "abi": {
+        "png:undo_filter_sub": 16,
+        "png:undo_filter_up": 55,
+        "png:undo_filter_average": 329,
+        "png:undo_filter_paeth": 624
+      },
+      "crossings": 1024
+    },
+    {
+      "image": "coffee",
+      "active": true,
+      "pixel_sha256": "0ce2b51640b9c95f19617f03eabf40c3f0368589cc1ee1190b70966165ac184f",
+      "abi": {
+        "png:undo_filter_sub": 42,
+        "png:undo_filter_up": 55,
+        "png:undo_filter_average": 616,
+        "png:undo_filter_paeth": 711
+      },
+      "crossings": 1424
+    },
+    {
+      "image": "coins",
+      "active": true,
+      "pixel_sha256": "e080cc03805f1fa70516c3cb84883d4633bda2a1b51841da7c22f3d14c072451",
+      "abi": {
+        "png:undo_filter_sub": 83,
+        "png:undo_filter_up": 99,
+        "png:undo_filter_average": 616,
+        "png:undo_filter_paeth": 929
+      },
+      "crossings": 1727
+    },
+    {
+      "image": "astronaut",
+      "active": false,
+      "pixel_sha256": "a8c429c18afa7b0fd5673e598d73a21225d94c864a71bbb3885126fdecb41071",
+      "abi": {
+        "png:undo_filter_sub": 83,
+        "png:undo_filter_up": 99,
+        "png:undo_filter_average": 616,
+        "png:undo_filter_paeth": 929
+      },
+      "crossings": 1727
+    },
+    {
+      "image": "camera",
+      "active": false,
+      "pixel_sha256": "5cb24482a53416f99052258be2b1ee38cd31c559a70c8a8b321cba231b332e21",
+      "abi": {
+        "png:undo_filter_sub": 83,
+        "png:undo_filter_up": 99,
+        "png:undo_filter_average": 616,
+        "png:undo_filter_paeth": 929
+      },
+      "crossings": 1727
+    },
+    {
+      "image": "coffee",
+      "active": false,
+      "pixel_sha256": "0ce2b51640b9c95f19617f03eabf40c3f0368589cc1ee1190b70966165ac184f",
+      "abi": {
+        "png:undo_filter_sub": 83,
+        "png:undo_filter_up": 99,
+        "png:undo_filter_average": 616,
+        "png:undo_filter_paeth": 929
+      },
+      "crossings": 1727
+    },
+    {
+      "image": "coins",
+      "active": false,
+      "pixel_sha256": "e080cc03805f1fa70516c3cb84883d4633bda2a1b51841da7c22f3d14c072451",
+      "abi": {
+        "png:undo_filter_sub": 83,
+        "png:undo_filter_up": 99,
+        "png:undo_filter_average": 616,
+        "png:undo_filter_paeth": 929
+      },
+      "crossings": 1727
+    },
+    {
+      "image": "astronaut",
+      "active": true,
+      "pixel_sha256": "a8c429c18afa7b0fd5673e598d73a21225d94c864a71bbb3885126fdecb41071",
+      "abi": {
+        "png:undo_filter_sub": 84,
+        "png:undo_filter_up": 115,
+        "png:undo_filter_average": 719,
+        "png:undo_filter_paeth": 1321
+      },
+      "crossings": 2239
+    },
+    {
+      "image": "camera",
+      "active": true,
+      "pixel_sha256": "5cb24482a53416f99052258be2b1ee38cd31c559a70c8a8b321cba231b332e21",
+      "abi": {
+        "png:undo_filter_sub": 99,
+        "png:undo_filter_up": 154,
+        "png:undo_filter_average": 945,
+        "png:undo_filter_paeth": 1553
+      },
+      "crossings": 2751
+    },
+    {
+      "image": "coffee",
+      "active": true,
+      "pixel_sha256": "0ce2b51640b9c95f19617f03eabf40c3f0368589cc1ee1190b70966165ac184f",
+      "abi": {
+        "png:undo_filter_sub": 125,
+        "png:undo_filter_up": 154,
+        "png:undo_filter_average": 1232,
+        "png:undo_filter_paeth": 1640
+      },
+      "crossings": 3151
+    },
+    {
+      "image": "coins",
+      "active": true,
+      "pixel_sha256": "e080cc03805f1fa70516c3cb84883d4633bda2a1b51841da7c22f3d14c072451",
+      "abi": {
+        "png:undo_filter_sub": 166,
+        "png:undo_filter_up": 198,
+        "png:undo_filter_average": 1232,
+        "png:undo_filter_paeth": 1858
+      },
+      "crossings": 3454
+    }
+  ]
+}

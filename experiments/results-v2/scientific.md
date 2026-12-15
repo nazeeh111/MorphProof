@@ -1,10 +1,11 @@
 # PyPNG on four previously unused scientific images
 
 **Pillow was the fastest option for this four-image workload.** The
-generated Rust filters accelerated the existing PyPNG API by **13.15×**.
-A direct comparison put Pillow **1.30×** ahead of that hybrid. Both won
-all five pairs in their respective comparisons. If the application can
-use Pillow with these semantics, evaluate that simpler switch first.
+generated Rust filters accelerated the existing PyPNG API by **13.15×**
+after initialization. A direct comparison put Pillow **1.30×** ahead of
+that hybrid at the same boundary. Each winner took all five pairs. If
+the application can use Pillow with these semantics, evaluate that
+simpler switch first.
 
 [Protocol](../scientific-png.md) · [Frozen revision](https://github.com/nazeeh111/MorphProof/commit/e42691be6a745975e04b25cd86671993999b77a6) · [First hosted run](https://github.com/nazeeh111/MorphProof/actions/runs/49486715795) · [Raw check records](github-scientific.json) · [Independent pixel digests](independent-pixels.json)
 
@@ -12,8 +13,8 @@ use Pillow with these semantics, evaluate that simpler switch first.
 
 The earlier [ten OpenMoji images](external-darwin/README.md) skipped
 every selected filter. That failure motivated a separate, purposive
-workload using four familiar sample names. No external file was examined
-before the protocol was committed. The runner tested two alternatives
+workload using four familiar sample names. No file from this corpus was
+examined before the protocol was committed. The runner tested two alternatives
 on synthetic images and recorded its selection before checking out the
 external files. The selected plan `74566245ebc3` used copied buffers for
 four generated Rust filters. The alternative borrowed the buffers.
@@ -40,11 +41,30 @@ of five paired ratios. The two statistics need not divide exactly.
 | Hybrid to Pillow | 25.14 → 19.48 | 159.1 → 205.3 | 157.33 → 146.65 | 48.1 → 48.1 | 1.30× | 1.30× |
 
 Full worker duration includes startup, staging, import, attachment,
-serialization, observation and teardown. The first row's ratio of worker
-medians is **2.89×**. Hybrid attachment alone took a median 10.26 ms.
+serialization, observation and teardown. The ratios of worker medians
+are **2.89×** for PyPNG to hybrid and **1.07×** for hybrid to Pillow.
 RSS is the reported process high-water mark, including the interpreter
-and harness. Its matching values within pairs and change between experiments
-do not establish equal allocation costs or a memory saving.
+and harness. Equal reported values within each pair do not establish
+equal allocation costs or a memory saving.
+
+| Comparison | Median application module load ms | Median attachment ms |
+| --- | ---: | ---: |
+| PyPNG to hybrid | 9.978 → 9.998 | 0.001 → 10.259 |
+| PyPNG to Pillow | 10.016 → 0.576 | 0.001 → 0.001 |
+| Hybrid to Pillow | 9.797 → 0.588 | 10.106 → 0.001 |
+
+**Reporting gap.** The [worker](../../src/morphproof/app/worker.py)
+preloads Pillow and its PNG plugin before starting the module-load timer.
+The worker total includes that work. The compact notices omit the separate
+`dependency_ns` field from the raw workers, so this table cannot establish
+Pillow's total import cost. The [original archive](https://github.com/nazeeh111/MorphProof/actions/runs/49486715795/artifacts/16853872181)
+was listed but its download returned HTTP 403 during review. The separate
+preload figure requested in the protocol remains unverified. To recover it
+from a local copy of the artifact or a new run, take the median of
+`dependency_ns` among `executions` with `mode` equal to `time`, grouped
+by `side`, in `pillow-workers.json` and `direct-workers.json`. Keep
+replication numbers separate from the first run. Subtracting medians
+would give an unreliable estimate of this component.
 
 | Fixed order | Image | PyPNG time / hybrid time | Hybrid time / Pillow time |
 | --- | --- | ---: | ---: |
@@ -76,10 +96,18 @@ bridge reported 5,654,784 copied bytes for 1,884,928 decoded bytes.
 zlib, dispatching rows and constructing the response stayed on the original
 path. None of the four selected filter functions fell back to Python.
 
-The exported consumer made 12 calls across activation, rollback and
-reactivation. Its cumulative native count went from 1,727 to 1,727 to
-3,454. Every result matched the original API. A separate standard-library
-[decoder](../verify_pixels.py) reconstructed the original workload hash,
+The Linux consumer saved pixel hashes before activation. It then compared
+12 full return tuples to that original across activation, rollback and
+reactivation. Python wrapper counts were 1,727 → 1,727 → 3,454.
+The independent compiled counters came from the separate worker runs.
+These four successful calls do not cover malformed-file exception paths.
+
+A later [Mac consumer replay](consumer/scientific-darwin.json) checked
+compiled counters and pixel hashes after **every** API call in one live
+process, using borrowed buffers. Every original function was restored.
+This is extra compatibility evidence on already exposed inputs.
+
+A separate [standard-library decoder](../verify_pixels.py) reconstructed the original workload hash,
 per-file filter histograms and every output digest using the
 [PNG reconstruction rules](https://www.w3.org/TR/png-3/#9Filters).
 That additional check was written after the experiment. It cannot affect
@@ -96,6 +124,17 @@ git clone --no-checkout --depth 1 --branch v0.24.0 https://github.com/scikit-ima
 python -I experiments/verify_pixels.py runs/science-source > runs/pixels.json
 diff -u experiments/results-v2/independent-pixels.json runs/pixels.json
 ```
+
+To exercise a trusted PyPNG package from the [quickstart](../../docs/quickstart.md),
+reuse the same data checkout with the following command.
+
+```sh
+python -I experiments/replay_scientific.py runs/delivery runs/science-source
+```
+
+The test verifies the selected filter subset, including zero compiled
+increments on the original leg. It uses a fresh process and needs no
+installed development engine. It does not change the package's acceptance.
 
 For a separate timed replication use the [frozen procedure](../scientific-png.md).
 Retrieve the public check records with

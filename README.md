@@ -11,8 +11,8 @@ can still lose to Python or NumPy.
 [Run a migration](docs/quickstart.md) · [Language and state contract](docs/regions.md) · [Measured results](experiments/results-v2/README.md) · [Reproduce](experiments/README.md) · [Agent integrations](docs/integrations.md) · [Review findings](docs/verification/application-review.md)
 
 On [four previously unused scientific images](experiments/results-v2/scientific.md),
-the generated Rust filters sped up PyPNG by **13.15×** at the public API.
-**Pillow was 1.30× faster** than the hybrid on the same sequence. On
+the generated Rust filters sped up PyPNG by **13.15×** after initialization.
+**Pillow was 1.30× faster** than the hybrid at the same API boundary. On
 [ten palette images](experiments/results-v2/external-darwin/README.md),
 none of those filters ran. MorphProof kept the original decoder.
 
