@@ -6,7 +6,8 @@ from copy import deepcopy
 from time import perf_counter_ns
 
 from ..oracle import _shrink
-from .decision import summary, symbol
+from .decision import summary
+from .routing import check_requests, symbol
 from .spec import canonical, digest
 from .survey import run
 
@@ -88,6 +89,7 @@ def route_check(targets, original, plan, candidate):
             )
         if name in candidate.get("graph", {}).get("nodes", {}):
             raise ValueError(f"Selected function {name} still ran in Python")
+    check_requests(targets, original, plan, candidate)
 
 
 class Challenge:
@@ -135,11 +137,13 @@ class Challenge:
                 if key in result
             }
         )
+        if "graph" in result:
+            record["python_by_request"] = result["graph"]["by_request"]
         record["observation_sha256"] = digest(canonical(result["observations"]))
         return result
 
     def minimize(self, plan, failure, ledger):
-        """Reduce the prefix, then the first flat float list. Never shrink into matching errors."""
+        """Reduce the prefix, then the first flat numeric list. Never shrink into matching errors."""
         i = next(i for i, r in enumerate(self.rows) if r["id"] == failure["id"])
         row = deepcopy(self.rows[i])
         attempts = []
@@ -184,15 +188,21 @@ class Challenge:
                         break
                 size //= 2
         for j, arg in enumerate(row["args"]):
-            if not isinstance(arg, list) or not all(type(x) is float for x in arg):
+            if not isinstance(arg, list) or not arg:
+                continue
+            integers = all(type(x) is int and -(2**31) <= x < 2**31 for x in arg)
+            if not integers and not all(type(x) is float for x in arg):
                 continue
 
             def mismatch(xs):
                 r = deepcopy(row)
-                r["args"][j] = xs
+                # The shared shrinker proposes simple binary64 literals.
+                # Never change the integer domain while testing simplifications.
+                r["args"][j] = list(map(int, xs)) if integers else xs
                 return reproduces(prefix + [r])
 
-            row["args"][j], _ = _shrink(arg, mismatch, max(0, 23 - len(attempts)))
+            smaller, _ = _shrink(arg, mismatch, max(0, 23 - len(attempts)))
+            row["args"][j] = list(map(int, smaller)) if integers else smaller
             break
         witness = prefix + [row]
         reproduced = reproduces(witness)

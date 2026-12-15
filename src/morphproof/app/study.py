@@ -12,6 +12,7 @@ from .build import compile_source, library_name
 from .challenge import Challenge, difference
 from .decision import alternatives, choose, order, restrict
 from .lower import emit
+from .routing import check_transfer, live_transfer as live_transfer
 from .spec import application, canonical, cases, digest, loads, save
 from .survey import collect, validate_reference
 
@@ -348,48 +349,28 @@ def accept(output, workload, evaluation):
             # Three passes with the same objects stress N -> P -> N, including
             # calls immediately either side of each state transfer.
             sequence = rows * 3
-            a = tester.call(None, "rollback", outcome["executions"], rows=sequence)
-            validate_reference(sequence, a["observations"])
-            b = tester.call(
-                winner["plan"],
-                "rollback",
-                outcome["executions"],
-                rows=sequence,
-                rollback=[len(rows), 2 * len(rows)],
-            )
-            mismatch = difference(a["observations"], b["observations"])
-            abi_trace = b["native_by_call"]
-            first, off, end = (abi_trace[n * len(rows) - 1] for n in (1, 2, 3))
-            if (
-                set(first) != set(winner["plan"]["members"])
-                or first != off
-                or any(end.get(name, 0) <= count for name, count in first.items())
-            ):
-                outcome.update(
-                    status="incompatible",
-                    rollback="failed",
-                    error="Native counters did not confirm native → original → native",
+            try:
+                a = tester.call(None, "rollback", outcome["executions"], rows=sequence)
+                validate_reference(sequence, a["observations"])
+                b = tester.call(
+                    winner["plan"],
+                    "rollback",
+                    outcome["executions"],
+                    rows=sequence,
+                    rollback=[len(rows), 2 * len(rows)],
                 )
-            elif mismatch:
-                outcome.update(
-                    status="incompatible", rollback="failed", mismatch=mismatch
-                )
-            else:
-                state_keys = [
-                    k
-                    for k in winner["plan"]["members"]
-                    if targets[k]["kind"] == "state"
-                ]
-                if not live_transfer(b, state_keys, len(rows)):
+                mismatch = difference(a["observations"], b["observations"])
+                if mismatch:
                     outcome.update(
-                        rollback="incomplete",
-                        status="incomplete",
-                        error="State transfer needs a live, changing instance across both switches",
+                        status="incompatible", rollback="failed", mismatch=mismatch
                     )
                 else:
+                    check_transfer(targets, winner["plan"], a, b, len(rows))
                     outcome.update(rollback="compatible")
                     if outcome["summary"]["useful"] and not repeated:
                         outcome["decision"] = "candidate"
+            except (RuntimeError, ValueError, OSError) as error:
+                outcome.update(status="error", rollback="failed", error=str(error))
         if (
             freeze["study_sha256"] != digest((root / "study.json").read_bytes())
             or canonical(cases(workload)) != canonical(rows)
@@ -407,26 +388,3 @@ def accept(output, workload, evaluation):
         )
         save(log, history)
         return outcome
-
-
-def live_transfer(result, keys, n):
-    """Require a surviving instance, and evidence it was exercised on both sides."""
-    if [step["action"] for step in result.get("transitions", [])] != [
-        "rollback",
-        "enable",
-        "rollback",
-    ]:
-        return False
-    for key in keys:
-        snapshots = [r["live"].get(key, {}) for r in result["transitions"]]
-        shared = set.intersection(*(set(x) for x in snapshots))
-        rows = [entry.get(key, {}) for entry in result["live_by_call"]]
-        if not any(
-            all(
-                len({row[obj] for row in rows[i : i + n] if obj in row}) >= 2
-                for i in (0, n, 2 * n)
-            )
-            for obj in shared
-        ):
-            return False
-    return True

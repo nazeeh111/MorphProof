@@ -246,7 +246,7 @@ def execute(request, root, effects):
         raise ValueError("Entry module or binding produced effects at import")
     graph = (
         Graph(root, manifest["sources"], memory=request["mode"] == "memory")
-        if request["mode"] in ("profile", "memory")
+        if request["mode"] in ("profile", "memory", "rollback")
         else None
     )
     observations, times, cpu_times, route_history = [], [], [], []

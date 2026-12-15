@@ -47,6 +47,7 @@ class Graph:
             }
         )
         self.cache = {}
+        self.by_request = []
 
     def __call__(self, frame, event, result):
         if event not in ("call", "return"):
@@ -66,6 +67,8 @@ class Graph:
             edge = self.edges[parent, name]
             edge["calls"] += 1
             self.nodes[name]["calls"] += 1
+            hit = self.by_request[-1].setdefault(name, {"calls": 0})
+            hit["calls"] += 1
             seen = set()
             # Generators send their yield value when suspended. A resumed frame
             # carries private locals which did not come from the caller.
@@ -73,6 +76,18 @@ class Graph:
             n += bool(code.co_flags & inspect.CO_VARARGS)
             n += bool(code.co_flags & inspect.CO_VARKEYWORDS)
             values = frame.f_locals
+            if code.co_argcount == 1:
+                x = values.get(code.co_varnames[0])
+                if type(x) is list or (
+                    type(x).__module__ == "numpy"
+                    and type(x).__name__ == "ndarray"
+                    and x.ndim == 1
+                ):
+                    for batch in (32, 256):
+                        key = f"batch_{batch}"
+                        hit[key] = hit.get(key, 0) + max(
+                            1, (len(x) + batch - 1) // batch
+                        )
             for arg in code.co_varnames[:n]:
                 if arg not in values:
                     continue
@@ -111,6 +126,7 @@ class Graph:
                 self.stack[-1][3] += perf_counter_ns() - entered
 
     def __enter__(self):
+        self.by_request.append({})
         sys.setprofile(self)
         return self
 
@@ -120,6 +136,7 @@ class Graph:
     def report(self):
         return {
             "nodes": dict(self.nodes),
+            "by_request": self.by_request,
             "edges": [
                 dict(caller=a, callee=b, **stats)
                 for (a, b), stats in sorted(self.edges.items())

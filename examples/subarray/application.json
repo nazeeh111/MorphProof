@@ -1,0 +1,8 @@
+{
+  "schema": "morphproof/application@1",
+  "sources": ["subject.py"],
+  "notices": ["LICENSE"],
+  "effects": "pure",
+  "entry": "subject:max_subarray",
+  "regions": {"subject:max_subarray": "int-reduce"}
+}

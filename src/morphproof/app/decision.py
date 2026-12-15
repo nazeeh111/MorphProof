@@ -8,14 +8,11 @@ import math
 import statistics
 
 from .spec import canonical, digest
+from .routing import symbol
 
 
 def label(plan):
     return digest(canonical(plan))[:12]
-
-
-def symbol(key, meta):
-    return key + ".update" if meta["kind"] == "state" else key
 
 
 def alternatives(targets, graph):

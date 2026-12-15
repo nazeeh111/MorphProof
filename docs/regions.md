@@ -20,6 +20,7 @@ development and independent execution evidence.
 | Kind | Interface | Lowering |
 | --- | --- | --- |
 | map | One built-in list of built-in floats to a fresh list | A single comprehension over the input with total binary64 arithmetic and abs |
+| int-reduce | A nonempty list of at most 65,536 built-in signed 32-bit integers to an int | Explicit contract for bounded, ordered integer folds. See below |
 | reduce | One float list to a built-in float | Ordered 0.1 reduction syntax, binary64, explicit exceptions |
 | array | A native-endian, aligned, contiguous 1D NumPy float64 array to a fresh array | Elementwise arithmetic, np.square and np.abs under numpy.errstate(all="ignore"). The caller keeps NumPy reductions and their summation order |
 | pipeline | Same-module nested calls to the supported functions | Fuse total maps with another map or an ordered whole-list reduction. Do not fuse observable exceptions across maps |
@@ -65,7 +66,12 @@ and shared or host state where applicable. Fused callers cannot also replace the
 A compatible trial must show the same ordered observations, a consistent
 native counter for every selected symbol, expected call counts, and no selected
 Python implementation still running in the profiled candidate. Additional Python
-execution remains in the report. Application time includes marshaling, FFI
+execution remains in the report. Each profiled request records calls to staged
+functions. The checker predicts the number of ABI calls for each chosen
+batch size from the original request, including one call for an empty map.
+Native counter deltas must match on each request. The middle leg of the
+rollback exercise must execute the original code exactly as many times
+as the reference did. A repeated call cannot offset a skipped one. Application time includes marshaling, FFI
 and returned values. Five trial pairs alternate order in fresh workers.
 Require at least four wins, a median wall-time ratio of at least 1.05 and a
 median CPU-time ratio of at least 1.05. The qualifying candidate with the
@@ -98,3 +104,34 @@ and omits a zero or nonfinite correction on return. [The differential test](../t
 enumerates 12³ triples per supported run. Arbitrary iterable protocols,
 mixed integers, start values, multiple axes, subclasses and other runtimes
 are excluded. A source loop still executes in source order.
+
+
+## Bounded integer folds
+
+The [integer example](../examples/subarray/README.md) opts in to
+`int-reduce`. The argument is a built-in list of 1–65,536 built-in ints,
+each between −2³¹ and 2³¹−1. Booleans and subclasses are excluded.
+`{"$i32":[1,-2,3],"repeat":8}` expands into 24 Python integers. The
+binding packs four bytes per element and returns an eight-byte integer.
+Inputs that violate the contract fail before crossing the ABI. There is no
+assumption that ordinary Python integer arithmetic wraps.
+
+The accepted body has optional initialization, a single loop and a final
+return. Iterate over the input or its tail beginning at index one. A range
+from zero or one to the input length can index the current item. Other
+reads are limited to the first and last element. Expressions may use local
+variables, integer literals, unary minus, addition, subtraction and binary
+min or max. Chained stores evaluate the right side once. Rebinding the
+input, built-ins or iteration variable is rejected.
+
+For each intermediate, the compiler bounds the magnitude by a coefficient
+times the maximum incoming register magnitude plus an offset. It adds
+bounds for addition or subtraction and takes componentwise maxima for
+min or max. It rejects coefficients greater than one. Thus the largest
+offset bounds the increase per iteration. Initial magnitudes plus the
+maximum iteration count times that offset must fit signed 64 bits. The
+return expression is checked again with this bound. This conservative
+test rejects some safe programs. It only checks arithmetic range.
+[Native enumeration](../tests/test_integer_fold.py) covers all 3,905
+lists of lengths one through five over −2, −1, 0, 1, 2 for four folds.
+It provides no general translation proof.

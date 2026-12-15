@@ -42,6 +42,7 @@ delivery = root / "mp_release"
 sys.path.insert(0, str(delivery/"runtime"))
 from morphproof.app.spec import application, cases, canonical, digest
 from morphproof.app.survey import run
+from morphproof.app.routing import check_requests, check_transfer
 
 def check():
     manifest, files, key = application(root/"application.json")
@@ -53,7 +54,8 @@ def check():
             raise ValueError(f"Changed file {name}")
     rows = cases(delivery/"workload.json")
     options = dict(candidate=str(delivery), plan=info["plan"])
-    baseline = run(manifest,files,rows)
+    targets = json.loads((delivery/"regions.json").read_bytes())["targets"]
+    baseline = run(manifest,files,rows,"profile")
     expected = digest(canonical(baseline["observations"]))
     if expected != info["observations_sha256"]:
         raise ValueError("Reference drift")
@@ -62,13 +64,15 @@ def check():
         raise ValueError("Native mismatch")
     if candidate["abi"] != info["abi"]:
         raise ValueError("Native route drift")
-    a = run(manifest,files,rows*3)
-    b = run(manifest,files,rows*3,rollback=[len(rows),len(rows)*2],**options)
+    check_requests(targets, baseline["graph"], info["plan"], candidate)
+    a = run(manifest,files,rows*3,"rollback")
+    b = run(manifest,files,rows*3,"rollback",rollback=[len(rows),len(rows)*2],**options)
     if canonical(a["observations"]) != canonical(b["observations"]):
         raise ValueError("Rollback mismatch")
-    before, during, after = [b["native_by_call"][len(rows)*n-1] for n in (1,2,3)]
-    if before != info["abi"] or before != during or any(after.get(k,0)<=n for k,n in before.items()):
-        raise ValueError("Unverified state transfer")
+    check_transfer(targets, info["plan"], a, b, len(rows))
+    before = b["native_by_call"][len(rows)-1]
+    if before != info["abi"]:
+        raise ValueError("First leg differs from accepted native route")
     print(json.dumps({"status":"compatible","cases":len(rows),"abi":before,
                       "rollback":"compatible","sequence_calls":len(rows)*3}))
 
@@ -148,6 +152,7 @@ def package(output, evaluation, destination):
         "app/spec.py",
         "app/profile.py",
         "app/survey.py",
+        "app/routing.py",
         "app/worker.py",
     ]:
         shutil.copyfile(engine / name, runtime / name)

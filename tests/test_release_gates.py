@@ -76,7 +76,14 @@ def test_repeating_challenge_cannot_turn_failure_into_first_use(tmp_path, monkey
     def call(_, plan, mode, ledger, **kwargs):
         return dict(
             observations=observed * 3,
+            graph={
+                "by_request": [
+                    {"x": {"calls": 1}} if not plan or 2 <= i < 4 else {}
+                    for i in range(6)
+                ]
+            },
             native_by_call=[{"x": n} for n in [1, 2, 2, 2, 3, 4]],
+            abi={"x": 4},
             transitions=[dict(action=x) for x in ["rollback", "enable", "rollback"]],
         )
 

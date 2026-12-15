@@ -213,7 +213,7 @@ class Router:
                 if target["kind"] == "byte-loop"
                 else [C.c_void_p, C.c_size_t, C.c_void_p, C.c_void_p]
             )
-            if target["kind"] == "grid":
+            if target["kind"] in ("grid", "int-reduce"):
                 native.argtypes = [C.c_void_p, C.c_size_t, C.POINTER(C.c_int64)]
             self.functions[key] = native
             self.patches.append((owner, name, original, self._wrap(original, key)))
@@ -239,7 +239,26 @@ class Router:
     def _invoke(self, key, arguments):
         start = perf_counter_ns() if self.measure else 0
         copy = self.plan["transfer"] == "copy"
-        if self.targets[key]["kind"] == "grid":
+        kind = self.targets[key]["kind"]
+        if kind == "int-reduce":
+            values = arguments[0]
+            if (
+                type(values) is not list
+                or not 1 <= len(values) <= self.targets[key]["max_length"]
+                or not all(type(x) is int for x in values)
+            ):
+                raise DomainError(
+                    "Expected a nonempty bounded list of signed 32-bit integers"
+                )
+            try:
+                data = array("i", values)
+            except OverflowError as exc:
+                raise DomainError("Expected signed 32-bit integers") from exc
+            if data.itemsize != 4:
+                raise DomainError("Platform requires a four-byte C int")
+            ptr, n = data.buffer_info()
+            moved = 4 * n
+        elif kind == "grid":
             matrix = arguments[0]
             if type(matrix) is not list or not 1 <= len(matrix) <= 4096:
                 raise DomainError("Expected a nonempty square boolean matrix")
@@ -256,19 +275,22 @@ class Router:
             ):
                 raise DomainError("Expected built-in boolean rows of the same width")
             data = b"".join(map(bytes, matrix))
+            ptr = C.c_char_p(data)
+            moved = 2 * n * n
+        if kind in ("grid", "int-reduce"):
             result = C.c_int64()
             before = perf_counter_ns() if self.measure else 0
-            status = self.functions[key](C.c_char_p(data), n, C.byref(result))
+            status = self.functions[key](ptr, n, C.byref(result))
             after = perf_counter_ns() if self.measure else 0
             self.counts["crossings"] += 1
             self.counts["native:" + key] += 1
             if self.measure:
-                self.counts["copied_bytes"] += 2 * n * n + 8
+                self.counts["copied_bytes"] += moved + (0 if status else 8)
                 self.counts["marshal_ns"] += before - start + perf_counter_ns() - after
                 self.counts["ffi_and_rust_ns"] += after - before
             if status:
                 self.counts["native_failures"] += 1
-                raise RuntimeError(f"Grid function failed ({status})")
+                raise RuntimeError(f"Native {kind} function failed ({status})")
             return result.value
         if self.targets[key]["kind"] != "byte-loop":
             return self._numbers(key, arguments, copy, start)

@@ -203,6 +203,17 @@ def _materialize(value, previous):
     if set(value) in ({"$bytes"}, {"$bytearray"}):
         raw = base64.b64decode(next(iter(value.values())), validate=True)
         return bytearray(raw) if "$bytearray" in value else raw
+    if "$i32" in value:
+        fields(value, {"$i32"}, {"repeat"})
+        xs, count = value["$i32"], value.get("repeat", 1)
+        if (
+            type(xs) is not list
+            or type(count) is not int
+            or not 1 <= len(xs) * count <= 65536
+            or any(type(x) is not int or not -(2**31) <= x < 2**31 for x in xs)
+        ):
+            raise ValueError("Expected 1–65536 signed 32-bit integers")
+        return xs * count
     if "$f64" in value or "$list" in value:
         key = "$f64" if "$f64" in value else "$list"
         fields(value, {key}, {"repeat"})
