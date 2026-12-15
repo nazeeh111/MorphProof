@@ -1,4 +1,5 @@
 """Verify ownership and failure receipts independently of Cargo availability."""
+from importlib import import_module
 import json
 import os
 from pathlib import Path
@@ -65,6 +66,9 @@ def test_transform_does_not_overwrite_later_build_invalidation(tmp_path):
         state=json.loads(manifest.read_text());state['built']=False
         manifest.write_text(json.dumps(state))
         return {'built':True}
-    with patch('morphproof.transform.build_candidate',side_effect=later_build_already_started):
+    # On Python 3.10 a dotted patch follows the public function of the same name.
+    module = import_module('morphproof.transform')
+    with patch.object(module, 'build_candidate', side_effect=later_build_already_started) as build:
         transform(reference,candidate,CONTRACT,build=True)
+        build.assert_called_once_with(candidate.resolve())
     assert json.loads((candidate/'manifest.json').read_text())['built'] is False
