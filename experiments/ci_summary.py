@@ -22,6 +22,8 @@ def measurements(trial):
         ],
         rollback=trial.get("rollback"),
         abi=next((r["abi"] for r in trial.get("executions", []) if r.get("abi")), {}),
+        routes=trial.get("routes"),
+        remaining={k: v["calls"] for k, v in trial.get("still_python", {}).items()},
         wall_ns=trial.get("wall_ns"),
     )
 

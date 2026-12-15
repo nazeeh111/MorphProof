@@ -48,8 +48,17 @@ def alternatives(targets, graph):
         if any(set(group) & set(targets[k].get("covers", ())) for k in group):
             continue
         kinds = {targets[k]["kind"] for k in group}
+        owners = [
+            targets[k].get("state_key", k)
+            for k in group
+            if targets[k]["kind"] in ("state", "state-pipeline")
+        ]
+        if len(set(owners)) != len(owners):
+            continue
         transfers = ["borrow", "copy"] if kinds & {"byte-loop", "array"} else ["pack"]
-        state = ["resident", "host"] if "state" in kinds else ["none"]
+        state = (
+            ["resident", "host"] if kinds & {"state", "state-pipeline"} else ["none"]
+        )
         batches = (
             [0, 256, 32] if any(targets[k].get("chunkable") for k in group) else [0]
         )
@@ -65,7 +74,11 @@ def features(plan, targets, graph):
     nodes = graph["nodes"]
     keys = set(plan["members"])
     names = {symbol(k, targets[k]) for k in keys}
-    covered = {child for k in keys for child in targets[k].get("covers", [])}
+    covered = {
+        symbol(child, targets[child]) if child in targets else child
+        for k in keys
+        for child in targets[k].get("covers", [])
+    }
     total = sum(d["self_ns"] for d in nodes.values()) or 1
     hot = sum(nodes[k]["self_ns"] for k in names | covered if k in nodes) / total
     calls = sum(nodes[k]["calls"] for k in names if k in nodes)

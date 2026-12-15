@@ -25,6 +25,8 @@ development and independent execution evidence.
 | array | A native-endian, aligned, contiguous 1D NumPy float64 array to a fresh array | Elementwise arithmetic, np.square and np.abs under numpy.errstate(all="ignore"). The caller keeps NumPy reductions and their summation order |
 | pipeline | Same-module nested calls to the supported functions | Fuse total maps with another map or an ordered whole-list reduction. Do not fuse observable exceptions across maps |
 | state | A plain class with literal float initializers and update(self, values) over a float list | Ordered updates of 1–32 named fields, with an explicit registry and bound on the live instances |
+| state-pipeline | A channel and list of floats | One checked map or map pipeline followed by a state update in the same Rust loop. Python retains the registry and result assembly |
+| grid | A square built-in list of boolean rows, side 1–4096, with optional width | A handwritten Rust scorer provided in the manifest. Packs bytes and returns a signed 64-bit score |
 | byte-loop | Stride, current bytearray, previous bytes or bytearray, output is current | Ordered in-place loop with checked signed 64-bit arithmetic, byte writes masked with 255. Stride is 1–65535, lengths are equal and 1–2³¹, and previous is distinct. Valid indices and no integer overflow are required |
 
 The Rust implementation uses typed slices and a small C ABI. Only the
@@ -53,6 +55,23 @@ and a weak table. Cutover is lazy on the next call. Rollback drains those
 buffers into the same objects and restores methods without replaying a call.
 Switch only at a quiescent point in one process. Process death, durable storage
 and distributed exactly-once delivery are out of scope.
+
+### Fusing a state update
+
+An explicit [state-pipeline entry](../examples/telemetry/fused.json) accepts a
+string or integer registry key and a list of built-in floats. The function may
+first create a missing entry using the declared zero-argument constructor.
+It looks up the class instance, calls its update on a named pure list map or
+pipeline, and returns the scalar or an ordered record of literal string keys
+to channel, result and register values. The entry, registry, stages and class
+are defined in one module. Its map may depend only on each element. Each
+traversal inside the update must visit the whole list in order. Indexing
+and slicing would change the meaning of the fused input and are declined.
+The class method is still available in Python for other callers. The public
+adapter does one registry lookup and switches only this entry. The registry
+must stay within its bound. Accepted workloads must exercise actual updates
+on both sides of the switch. A channel lookup that fails before the selected
+native region executes cannot earn coverage for that entry.
 
 ## Decisions and evidence
 

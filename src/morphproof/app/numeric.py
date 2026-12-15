@@ -108,6 +108,8 @@ def mapping(node, parameter, array):
         ):
             raise UnsupportedSource("Map must iterate the input once without filtering")
         item, expr = loop.target.id, expr.elt
+        if any(isinstance(n, ast.Name) and n.id == parameter for n in ast.walk(expr)):
+            raise UnsupportedSource("A chunkable map cannot depend on the whole input")
     # No operation here may throw on a valid input. This permits fusion across
     # a materialization boundary without changing the order of observable failures.
     if any(
@@ -312,6 +314,18 @@ def numeric(node, kind, params, symbol):
     raise UnsupportedSource(f"Unknown numerical lowering {kind}")
 
 
+def compose_maps(steps, array, functions, targets):
+    expr = "x"
+    for key in steps:
+        meta = targets[key]
+        if meta["kind"] != ("array" if array else "map"):
+            raise UnsupportedSource("Mixed array/list stages or nonterminal reduction")
+        item, code = mapping(functions[key], meta["params"][0], array)
+        # A closure binds each intermediate exactly once, also for x * x.
+        expr = f"(|{item}: f64| {code})({expr})"
+    return expr
+
+
 def fuse(node, params, symbol, steps, functions, targets):
     if len(steps) > 16 or any(k not in targets for k in steps):
         raise UnsupportedSource(
@@ -319,14 +333,7 @@ def fuse(node, params, symbol, steps, functions, targets):
         )
     scalar = targets[steps[-1]]["kind"] == "reduce"
     array = targets[steps[0]]["kind"] == "array"
-    expr = "x"
-    for key in steps[:-1] if scalar else steps:
-        meta = targets[key]
-        if meta["kind"] != ("array" if array else "map"):
-            raise UnsupportedSource("Mixed array/list stages or nonterminal reduction")
-        item, code = mapping(functions[key], meta["params"][0], array)
-        # A closure binds each intermediate exactly once, also for x * x.
-        expr = f"(|{item}: f64| {code})({expr})"
+    expr = compose_maps(steps[:-1] if scalar else steps, array, functions, targets)
     if scalar:
         if array:
             raise UnsupportedSource(

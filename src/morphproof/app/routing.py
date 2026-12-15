@@ -99,7 +99,11 @@ def check_transfer(targets, plan, reference, candidate, n):
             for row in reference["graph"]["by_request"][n : 2 * n]
         ):
             raise ValueError(f"Rollback did not exercise {name}")
-    state = [k for k in plan["members"] if targets[k]["kind"] == "state"]
+    state = [
+        targets[k].get("state_key", k)
+        for k in plan["members"]
+        if targets[k]["kind"] in ("state", "state-pipeline")
+    ]
     if not live_transfer(candidate, state, n):
         raise ValueError(
             "State transfer needs a live, changing instance across both switches"

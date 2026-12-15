@@ -22,6 +22,12 @@ challenge files are public. Do not count these as unseen repositories.
 The [Rust Anything experiments](rust-anything/README.md) pin the upstream
 source, recording and reusable sweep component.
 
+For **post-freeze development only**, the additional panel names
+`stream` and `subarray` exercise [state fusion](../examples/telemetry/README.md)
+and the corrected [integer domain](../examples/subarray/README.md).
+Both have native library alternatives. Keep these separate from the first
+holdouts and the original telemetry search.
+
 ## Interpret the panel
 
 Each application gets one frozen source snapshot and build. The panel

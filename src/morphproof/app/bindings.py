@@ -169,6 +169,7 @@ class Router:
         self.patches = []
         self.functions = {}
         self.registers = {}
+        self.streams = {}
         self.plan = plan
         self.targets = json.loads((directory / "regions.json").read_bytes())["targets"]
         receipt = json.loads((directory / "build.json").read_bytes())
@@ -199,6 +200,12 @@ class Router:
                 self.registers[key] = Registers(
                     owner, target["fields"], self.lock, plan["state"] == "resident"
                 )
+            elif target["kind"] == "state-pipeline":
+                cls = getattr(module, target["state_key"].split(":")[1])
+                self.registers[key] = Registers(
+                    cls, target["fields"], self.lock, plan["state"] == "resident"
+                )
+                self.streams[key] = module
             original = getattr(owner, name)
             if getattr(original, "__mp_router__", None) is not None:
                 raise RuntimeError("The binding is already active")
@@ -240,6 +247,8 @@ class Router:
         start = perf_counter_ns() if self.measure else 0
         copy = self.plan["transfer"] == "copy"
         kind = self.targets[key]["kind"]
+        if kind == "state-pipeline":
+            return self._stream(key, arguments, copy, start)
         if kind == "int-reduce":
             values = arguments[0]
             if (
@@ -316,6 +325,33 @@ class Router:
             self.counts["marshal_ns"] += before - start + perf_counter_ns() - after
             self.counts["ffi_and_rust_ns"] += after - before
         return None
+
+    def _stream(self, key, args, copy, start):
+        # One registry operation. One native pass. No intermediate Python list.
+        channel, values = args
+        host = self.targets[key]["host"]
+        registry = getattr(self.streams[key], host["registry"])
+        if type(registry) is not dict or type(channel) not in (str, int):
+            raise DomainError("Expected a dict with string or integer channel keys")
+        if host["create"] and channel not in registry:
+            if len(registry) >= host["limit"]:
+                raise DomainError("Stream registry reached its declared bound")
+            registry[channel] = self.registers[key].owner()
+        instance = registry[channel]
+        value = self._numbers(key, (instance, values), copy, start)
+        if host["result"] is None:
+            return value
+        output = {}
+        for field in host["result"]:
+            out, kind = field[:2]
+            output[out] = (
+                channel
+                if kind == "channel"
+                else value
+                if kind == "result"
+                else getattr(instance, field[2])
+            )
+        return output
 
     def _numbers(self, key, args, copy, start):
         target = self.targets[key]

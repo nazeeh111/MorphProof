@@ -15,3 +15,6 @@ must match for every call.
   unrelated metadata.
 - The QR example requires the same version, matrix and mask. No alternate
   encoder with a demonstrated equivalent mask policy is assumed.
+- The post-holdout integer example compares with an independent NumPy
+  prefix-sum and running-minimum algorithm in signed 64 bits. The declared
+  bounds make the prefix sums and differences representable.

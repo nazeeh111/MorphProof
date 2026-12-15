@@ -19,7 +19,8 @@ from morphproof.app.challenge import Challenge, difference, metrics
 from morphproof.app.decision import alternatives, choose, order, restrict, summary
 from morphproof.app.lower import emit
 from morphproof.app.spec import application, cases, canonical, digest, save
-from morphproof.app.study import live_transfer, method
+from morphproof.app.routing import check_transfer
+from morphproof.app.study import method
 from morphproof.app.survey import collect, run, validate_reference
 
 
@@ -68,17 +69,20 @@ def rollback(tester, plan, result):
         rows=sequence,
         rollback=[length, 2 * length],
     )
-    phases = [b["native_by_call"][i * length - 1] for i in range(1, 4)]
-    first, off, last = phases
-    state = [key for key in plan["members"] if tester.targets[key]["kind"] == "state"]
-    result["rollback"] = dict(
-        same=difference(a["observations"], b["observations"]) is None,
-        active=set(first) == set(plan["members"])
-        and first == off
-        and all(last.get(k, 0) > v for k, v in first.items()),
-        live_state=live_transfer(b, state, length) if state else None,
+    same = difference(a["observations"], b["observations"]) is None
+    try:
+        check_transfer(tester.targets, plan, a, b, length)
+    except ValueError as exc:
+        result["rollback"] = dict(same=same, active=False, error=str(exc))
+        return False
+    has_state = any(
+        tester.targets[k]["kind"] in ("state", "state-pipeline")
+        for k in plan["members"]
     )
-    return all(x is not False for x in result["rollback"].values())
+    result["rollback"] = dict(
+        same=same, active=True, live_state=True if has_state else None
+    )
+    return same
 
 
 def alternative(app, m, files, rows, survey):
@@ -89,6 +93,7 @@ def alternative(app, m, files, rows, survey):
     dependencies = {
         "png": ["PIL.Image", "PIL.PngImagePlugin"],
         "array": ["numpy"],
+        "subarray": ["numpy"],
         "telemetry": ["numpy", "scipy.signal"],
     }
     alt_manifest = dict(m, dependencies=dependencies[app])
@@ -134,7 +139,8 @@ def panel(app, root, destination, budget):
         raise ValueError("Budget is 1–64")
     start = perf_counter_ns()
     destination.mkdir(parents=True, exist_ok=False)
-    m, files, key = application(root / "application.json")
+    manifest = "fused.json" if app == "stream" else "application.json"
+    m, files, key = application(root / manifest)
     probes = cases(root / "probe.json")
     train = collect(m, files, probes)
     save(destination / "profile.json", train)
@@ -223,7 +229,7 @@ def panel(app, root, destination, budget):
             and rollback(tester, plan, outcome)
             and outcome["summary"]["useful"]
         )
-    other = alternative(app, m, files, rows, final)
+    other = alternative("telemetry" if app == "stream" else app, m, files, rows, final)
     save(
         destination / "evaluation.json",
         dict(
@@ -238,8 +244,11 @@ def panel(app, root, destination, budget):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("app", choices=["png", "array", "telemetry", "qr"])
+    parser.add_argument(
+        "app", choices=["png", "array", "telemetry", "qr", "subarray", "stream"]
+    )
     parser.add_argument("destination", type=Path)
     parser.add_argument("--budget", type=int, default=4)
     args = parser.parse_args()
-    print(panel(args.app, BASE / "examples" / args.app, args.destination, args.budget))
+    name = "telemetry" if args.app == "stream" else args.app
+    print(panel(args.app, BASE / "examples" / name, args.destination, args.budget))
