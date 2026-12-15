@@ -6,7 +6,7 @@ const folder = resolve(process.argv[2])
 const api = await import(pathToFileURL(resolve(folder,'adapter.mjs')))
 const rows = Array.from({length:600},(_,i)=>[(i-252)/257])
 const expected = rows.map(([value])=>api.intensity(value))
-api.enable()
+api.enableForComparison()
 const result = await sweep({
   original: api.intensity, rows, expected, sizes:[1,10,32,100,256,600],
   batch: (data,start,end) => {

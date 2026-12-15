@@ -58,10 +58,25 @@ def difference(left, right):
     return None
 
 
+class CoverageError(ValueError):
+    """The observations may match, but the input did not exercise a planned path."""
+
+    def __init__(self, explanation, members):
+        self.members = sorted(members)
+        super().__init__(explanation + ": " + ", ".join(self.members))
+
+
 def route_check(targets, original, plan, candidate):
     """Require per-symbol execution independent of matching return values."""
     counts = candidate["routes"]
     abi = candidate.get("abi", {})
+    unused = [
+        key
+        for key in plan["members"]
+        if not original["nodes"].get(symbol(key, targets[key]), {}).get("calls")
+    ]
+    if unused:
+        raise CoverageError("Reference workload did not call selected regions", unused)
     if (
         set(abi) != set(plan["members"])
         or sum(abi.values()) != counts.get("crossings")
@@ -80,7 +95,9 @@ def route_check(targets, original, plan, candidate):
                 successful.add(obs["input_sha256"])
             hits = current.get(key, 0)
         if len(successful) < 2:
-            raise ValueError(f"Too few successful inputs reaching {key}")
+            raise CoverageError(
+                "Too few successful inputs reaching native regions", [key]
+            )
         name = symbol(key, targets[key])
         expected = original["nodes"].get(name, {}).get("calls", 0)
         retained = counts.get("retained:" + key, 0)
@@ -224,11 +241,12 @@ class Challenge:
                     if shrink:
                         result["witness"] = self.minimize(plan, mismatch, ledger)
                     return result
+                if mode == "profile":
+                    result["still_python"] = candidate["graph"]["nodes"]
+                    result["routes"] = candidate["routes"]
                 retained = route_check(self.targets, self.graph, plan, candidate)
                 if mode == "profile":
                     result["retained_requests"] = retained
-                    result["still_python"] = candidate["graph"]["nodes"]
-                    result["routes"] = candidate["routes"]
             pairs = []
             result["pairs"] = pairs
             for i in range(trials):
@@ -256,6 +274,10 @@ class Challenge:
                 self.manifest.get("performance", {}),
                 result["summary"],
                 result["metrics"],
+            )
+        except CoverageError as exc:
+            result.update(
+                status="incomplete", coverage_gaps=exc.members, error=str(exc)
             )
         except (RuntimeError, ValueError, OSError) as exc:
             result["error"] = str(exc)

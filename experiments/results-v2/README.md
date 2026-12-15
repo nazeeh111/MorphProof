@@ -120,6 +120,11 @@ input mix and savings. It excludes independent acceptance, installation
 and development effort. The outermost heuristic reached the same QR and
 signal selections for 9.088 s and 2.311 s respectively.
 
+An [installed-wheel exercise](consumer/README.md) verified the generated
+overlay, native counters, offline replay and live state handling in
+separate environments. A second meter study passed compatibility and
+kept Python after losing on elapsed time.
+
 ## Which choices mattered?
 
 The [replicated policy records](github-replication.json) allow up to four
@@ -168,6 +173,16 @@ leaves **one valid API comparison, zero deployments from two selections**.
 Neither case was an entire unseen application. The original MorphProof
 could not lower either file. Its narrower schema did not admit the longest
 mean inputs either.
+
+## A different workload on the same application
+
+The [second prospective experiment](external-darwin/README.md) froze
+the method before selecting ten images from OpenMoji. Both groups matched
+the original observations, but every one of the 2,904 scanlines bypassed
+the four filters. **Zero native calls, zero deployments.** No Rust speedup
+was scored. Pillow also matched and was slower on both groups in the
+[hosted run](github-external.json). A successful decode on its own would
+have given a misleading impression of migration coverage.
 
 ## Coding agents and tools
 
@@ -219,6 +234,14 @@ adding object graphs, effects and state caught eight, checking execution
 paths caught ten and exercising rollback caught all eleven. The unmodified
 control passed. These are seeded defects chosen after development. They
 do not count as independent agent failures or estimate a population rate.
+
+## Typed arrays and an indexed JavaScript loop
+
+In the [Node development comparison](node/README.md), Rust beat the
+original typed-array map but lost to a short hand-written indexed loop
+on median CPU time. The separate three-stage map also passed native
+execution and rollback. These are restricted, pure arithmetic modules.
+They do not establish a benefit on arbitrary JavaScript or TypeScript code.
 
 ## What changed after seeing the failures?
 

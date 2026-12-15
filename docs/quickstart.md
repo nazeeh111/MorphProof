@@ -65,6 +65,36 @@ short-call slowdowns, high setup cost or excess memory. An explicit
 [size policy](regions.md#keeping-small-requests-on-the-original-path) also
 lets you consider keeping small inputs on the original path.
 
+## Compare a library alternative before accepting
+
+A faster Rust region can still be a poor choice if a maintained library
+already does the work. With Pillow installed, run the following on the
+development probes of the PNG study.
+
+```sh
+morphproof compare runs/png --alternative experiments/alternatives/png.py --preload PIL.Image --preload PIL.PngImagePlugin -o runs/pillow
+morphproof workbench runs/png --comparison runs/pillow
+```
+
+Use `morphproof.app.compare(study, alternative, output, preload=[...])`
+from Python. Supply a trusted Python file that can replace the entry module
+at the same import path. It must implement the public function and preserve
+the declared state roots, effects and observable behavior. Supported
+additional preloads are the same as for the main study. The reference
+source tree stays unchanged. The alternative runs only in temporary workers.
+A private copy of the alternative and a JSON report are stored in the new
+comparison directory.
+
+The incumbent is the selected plan or, on a keep decision, the original
+application. The alternative must agree with the untouched reference on
+every observation. Both sides run separate profile and memory passes
+followed by five alternating timing pairs. The report names both roles.
+A ratio above one favors the supplied alternative. `review-alternative`
+means it passed the timing gate and declared operating limits. This is
+advice based on development calls. The command cannot authorize release
+or replace the separate acceptance step. A mismatch records the failing
+side and complete first discrepancy.
+
 ## 3. Repair and resume
 
 If a build fails, read the Rust diagnostics in the attempt. If a comparison
@@ -96,6 +126,10 @@ Invalid inputs or compilation errors exit 2.
 morphproof accept runs/png --workload examples/png/challenge.json -o runs/png-check
 morphproof workbench runs/png --evaluation runs/png-check
 ```
+
+If the fresh calls bypass a selected region, the decision stays original
+and `coverage_gaps` lists the missing targets. Record that failure. Testing
+a different input mix requires a separate evaluation.
 
 Check `status`, `decision`, `purpose`, `violations`, `retained_requests` and
 `rollback` in the saved acceptance record. The evaluation pins the

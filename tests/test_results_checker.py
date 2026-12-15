@@ -51,3 +51,63 @@ def test_raw_selection_and_charges_are_recomputed():
     costs["joint"]["charge_ns"] -= 1
     with pytest.raises(ValueError, match="charge"):
         verify(record, choices, costs)
+
+
+def test_ci_records_fit_and_cannot_drop_a_trial():
+    import json
+
+    folder = Path(__file__).resolve().parents[1] / "experiments"
+    publish = run_path(str(folder / "ci_summary.py"))["panel_notices"]
+    recover = run_path(str(folder / "read_checks.py"))["panel_records"]
+    trials = {}
+    for i in range(20):
+        plan = dict(
+            members=[f"application:fold_{i}"], state="none", batch=0, transfer="pack"
+        )
+        key = TOOLS["digest"](plan)[:12]
+        pairs = [
+            dict(
+                original_ns=30000001,
+                candidate_ns=40000000,
+                original_cpu_ns=29000000,
+                candidate_cpu_ns=40000000,
+            )
+        ] * 5
+        trials[key] = dict(
+            status="compatible",
+            plan=plan,
+            pairs=pairs,
+            wall_ns=1000000000,
+            violations=[],
+        )
+    policies = {
+        f"p{i}": [
+            dict(attempt=k, cost_ns=1000 + (j + 1) * 1000000000)
+            for j, k in enumerate(list(trials)[i * 4 : i * 4 + 4])
+        ]
+        for i in range(5)
+    }
+    histories = dict(
+        trials=trials,
+        plans=24,
+        preparation_ns=1000,
+        key="0" * 64,
+        probes="1" * 64,
+        build=dict(elapsed_ns=300),
+        environment={},
+        strategies=policies,
+    )
+    lines = publish(
+        histories,
+        {p: None for p in policies},
+        {},
+        dict(status="inapplicable"),
+        {},
+        90000000000,
+    )
+    assert len(lines) <= 10 and max(map(len, lines)) <= 4000
+    parts = [json.loads(s) for s in lines]
+    restored = recover(parts[::-1])
+    TOOLS["check_trajectory"](restored[0], restored[-3], restored[-2])
+    with pytest.raises(ValueError, match="Missing|Incomplete"):
+        recover(parts[1:])

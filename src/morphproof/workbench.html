@@ -82,6 +82,7 @@ main{padding:24px 16px}h1{font-size:26px}#tabs{gap:16px;overflow:auto}#tabs butt
 <button data-view="source">Edit source</button><button data-view="details">Evidence</button>
 </nav>
 <section id="comparison">
+<div id="library" class="block" style="margin-bottom:20px" hidden><h2>Alternative module</h2><p id="advice" class="sub"></p><div id="library-data" class="scroll"></div></div>
 <div id="incomplete" hidden><h2 id="problem"></h2><pre id="diagnostic"></pre></div>
 <div id="charts">
 <div class="columns">
@@ -118,6 +119,14 @@ function table(root,titles,rows){
   titles.forEach(title=>append(head,'th',title));
   for(const row of rows){const tr=append(body,'tr');for(const x of row)append(tr,'td',x)}
   if(!rows.length)append(root,'p','No matching records','sub');
+}
+if(data.comparison){
+  const c=data.comparison;
+  $('library').hidden=false;
+  $('advice').textContent='Development probes only · '+(c.advice==='review-alternative'?'Review the alternative before proceeding':c.advice==='keep-selection'?'Keep the development choice':'No comparable result');
+  if(c.summary){
+    table($('library-data'),['Implementation','Median ms','Calls per second','Peak MiB'],['original','candidate'].map(k=>[c.roles[k],ms(c.summary[k+'_ns']),fmt(Math.round(c.metrics[k].calls_per_second)),c.metrics[k].peak_rss_bytes==null?'—':(c.metrics[k].peak_rss_bytes/1048576).toFixed(1)]));
+  }else{append($('library-data'),'pre',c.error||json(c.mismatch||c.status))}
 }
 const trials=[];
 if(data.acceptance)trials.push({name:'Fresh workload',trial:data.acceptance});

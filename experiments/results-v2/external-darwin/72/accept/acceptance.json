@@ -1,0 +1,473 @@
+{
+  "executions": [
+    {
+      "side": "candidate",
+      "mode": "profile",
+      "planned_calls": 6,
+      "wall_ns": 2956041125,
+      "elapsed_ns": [
+        6782125,
+        5355958,
+        4778667,
+        503877709,
+        5614917,
+        4478208
+      ],
+      "cpu_ns": [
+        5721000,
+        4740000,
+        4576000,
+        5560000,
+        4752000,
+        4151000
+      ],
+      "abi": {},
+      "load_ns": 847996500,
+      "attach_ns": 48134958,
+      "dependency_ns": 74625,
+      "transitions": [
+        {
+          "action": "rollback",
+          "elapsed_ns": 29750,
+          "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+          "live": {}
+        }
+      ],
+      "native_by_call": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "success_by_call": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "wire_bytes": 28207,
+      "routes": {},
+      "peak_rss_bytes": 30146560,
+      "python_by_request": [
+        {
+          "decode:read": {
+            "calls": 1
+          },
+          "png:Reader.__init__": {
+            "calls": 1
+          },
+          "png:Reader.read": {
+            "calls": 1
+          },
+          "png:Reader.preamble": {
+            "calls": 1
+          },
+          "png:Reader.validate_signature": {
+            "calls": 6
+          },
+          "png:Reader._chunk_len_type": {
+            "calls": 5
+          },
+          "png:Reader.process_chunk": {
+            "calls": 3
+          },
+          "png:Reader.chunk": {
+            "calls": 5
+          },
+          "png:Reader._process_IHDR": {
+            "calls": 1
+          },
+          "png:check_bitdepth_colortype": {
+            "calls": 1
+          },
+          "png:Reader._process_PLTE": {
+            "calls": 1
+          },
+          "png:Reader._process_tRNS": {
+            "calls": 1
+          },
+          "png:Reader.palette": {
+            "calls": 1
+          },
+          "png:group": {
+            "calls": 2
+          },
+          "decode:read.<locals>.<genexpr>": {
+            "calls": 73
+          },
+          "png:Reader._iter_bytes_to_values": {
+            "calls": 73
+          },
+          "png:Reader._iter_straight_packed": {
+            "calls": 73
+          },
+          "png:decompress": {
+            "calls": 3
+          },
+          "png:Reader.read.<locals>.iteridat": {
+            "calls": 2
+          },
+          "png:Reader.undo_filter": {
+            "calls": 72
+          },
+          "png:Reader._bytes_to_values": {
+            "calls": 72
+          }
+        },
+        {
+          "decode:read": {
+            "calls": 1
+          },
+          "png:Reader.__init__": {
+            "calls": 1
+          },
+          "png:Reader.read": {
+            "calls": 1
+          },
+          "png:Reader.preamble": {
+            "calls": 1
+          },
+          "png:Reader.validate_signature": {
+            "calls": 6
+          },
+          "png:Reader._chunk_len_type": {
+            "calls": 5
+          },
+          "png:Reader.process_chunk": {
+            "calls": 3
+          },
+          "png:Reader.chunk": {
+            "calls": 5
+          },
+          "png:Reader._process_IHDR": {
+            "calls": 1
+          },
+          "png:check_bitdepth_colortype": {
+            "calls": 1
+          },
+          "png:Reader._process_PLTE": {
+            "calls": 1
+          },
+          "png:Reader._process_tRNS": {
+            "calls": 1
+          },
+          "png:Reader.palette": {
+            "calls": 1
+          },
+          "png:group": {
+            "calls": 2
+          },
+          "decode:read.<locals>.<genexpr>": {
+            "calls": 73
+          },
+          "png:Reader._iter_bytes_to_values": {
+            "calls": 73
+          },
+          "png:Reader._iter_straight_packed": {
+            "calls": 73
+          },
+          "png:decompress": {
+            "calls": 3
+          },
+          "png:Reader.read.<locals>.iteridat": {
+            "calls": 2
+          },
+          "png:Reader.undo_filter": {
+            "calls": 72
+          },
+          "png:Reader._bytes_to_values": {
+            "calls": 72
+          }
+        },
+        {
+          "decode:read": {
+            "calls": 1
+          },
+          "png:Reader.__init__": {
+            "calls": 1
+          },
+          "png:Reader.read": {
+            "calls": 1
+          },
+          "png:Reader.preamble": {
+            "calls": 1
+          },
+          "png:Reader.validate_signature": {
+            "calls": 6
+          },
+          "png:Reader._chunk_len_type": {
+            "calls": 5
+          },
+          "png:Reader.process_chunk": {
+            "calls": 3
+          },
+          "png:Reader.chunk": {
+            "calls": 5
+          },
+          "png:Reader._process_IHDR": {
+            "calls": 1
+          },
+          "png:check_bitdepth_colortype": {
+            "calls": 1
+          },
+          "png:Reader._process_PLTE": {
+            "calls": 1
+          },
+          "png:Reader._process_tRNS": {
+            "calls": 1
+          },
+          "png:Reader.palette": {
+            "calls": 1
+          },
+          "png:group": {
+            "calls": 2
+          },
+          "decode:read.<locals>.<genexpr>": {
+            "calls": 73
+          },
+          "png:Reader._iter_bytes_to_values": {
+            "calls": 73
+          },
+          "png:Reader._iter_straight_packed": {
+            "calls": 73
+          },
+          "png:decompress": {
+            "calls": 3
+          },
+          "png:Reader.read.<locals>.iteridat": {
+            "calls": 2
+          },
+          "png:Reader.undo_filter": {
+            "calls": 72
+          },
+          "png:Reader._bytes_to_values": {
+            "calls": 72
+          }
+        },
+        {
+          "decode:read": {
+            "calls": 1
+          },
+          "png:Reader.__init__": {
+            "calls": 1
+          },
+          "png:Reader.read": {
+            "calls": 1
+          },
+          "png:Reader.preamble": {
+            "calls": 1
+          },
+          "png:Reader.validate_signature": {
+            "calls": 6
+          },
+          "png:Reader._chunk_len_type": {
+            "calls": 5
+          },
+          "png:Reader.process_chunk": {
+            "calls": 3
+          },
+          "png:Reader.chunk": {
+            "calls": 5
+          },
+          "png:Reader._process_IHDR": {
+            "calls": 1
+          },
+          "png:check_bitdepth_colortype": {
+            "calls": 1
+          },
+          "png:Reader._process_PLTE": {
+            "calls": 1
+          },
+          "png:Reader._process_tRNS": {
+            "calls": 1
+          },
+          "png:Reader.palette": {
+            "calls": 1
+          },
+          "png:group": {
+            "calls": 2
+          },
+          "decode:read.<locals>.<genexpr>": {
+            "calls": 73
+          },
+          "png:Reader._iter_bytes_to_values": {
+            "calls": 73
+          },
+          "png:Reader._iter_straight_packed": {
+            "calls": 73
+          },
+          "png:decompress": {
+            "calls": 3
+          },
+          "png:Reader.read.<locals>.iteridat": {
+            "calls": 2
+          },
+          "png:Reader.undo_filter": {
+            "calls": 72
+          },
+          "png:Reader._bytes_to_values": {
+            "calls": 72
+          }
+        },
+        {
+          "decode:read": {
+            "calls": 1
+          },
+          "png:Reader.__init__": {
+            "calls": 1
+          },
+          "png:Reader.read": {
+            "calls": 1
+          },
+          "png:Reader.preamble": {
+            "calls": 1
+          },
+          "png:Reader.validate_signature": {
+            "calls": 6
+          },
+          "png:Reader._chunk_len_type": {
+            "calls": 5
+          },
+          "png:Reader.process_chunk": {
+            "calls": 3
+          },
+          "png:Reader.chunk": {
+            "calls": 5
+          },
+          "png:Reader._process_IHDR": {
+            "calls": 1
+          },
+          "png:check_bitdepth_colortype": {
+            "calls": 1
+          },
+          "png:Reader._process_PLTE": {
+            "calls": 1
+          },
+          "png:Reader._process_tRNS": {
+            "calls": 1
+          },
+          "png:Reader.palette": {
+            "calls": 1
+          },
+          "png:group": {
+            "calls": 2
+          },
+          "decode:read.<locals>.<genexpr>": {
+            "calls": 73
+          },
+          "png:Reader._iter_bytes_to_values": {
+            "calls": 73
+          },
+          "png:Reader._iter_straight_packed": {
+            "calls": 73
+          },
+          "png:decompress": {
+            "calls": 3
+          },
+          "png:Reader.read.<locals>.iteridat": {
+            "calls": 2
+          },
+          "png:Reader.undo_filter": {
+            "calls": 72
+          },
+          "png:Reader._bytes_to_values": {
+            "calls": 72
+          }
+        },
+        {
+          "decode:read": {
+            "calls": 1
+          },
+          "png:Reader.__init__": {
+            "calls": 1
+          },
+          "png:Reader.read": {
+            "calls": 1
+          },
+          "png:Reader.preamble": {
+            "calls": 1
+          },
+          "png:Reader.validate_signature": {
+            "calls": 6
+          },
+          "png:Reader._chunk_len_type": {
+            "calls": 5
+          },
+          "png:Reader.process_chunk": {
+            "calls": 3
+          },
+          "png:Reader.chunk": {
+            "calls": 5
+          },
+          "png:Reader._process_IHDR": {
+            "calls": 1
+          },
+          "png:check_bitdepth_colortype": {
+            "calls": 1
+          },
+          "png:Reader._process_PLTE": {
+            "calls": 1
+          },
+          "png:Reader._process_tRNS": {
+            "calls": 1
+          },
+          "png:Reader.palette": {
+            "calls": 1
+          },
+          "png:group": {
+            "calls": 2
+          },
+          "decode:read.<locals>.<genexpr>": {
+            "calls": 73
+          },
+          "png:Reader._iter_bytes_to_values": {
+            "calls": 73
+          },
+          "png:Reader._iter_straight_packed": {
+            "calls": 73
+          },
+          "png:decompress": {
+            "calls": 3
+          },
+          "png:Reader.read.<locals>.iteridat": {
+            "calls": 2
+          },
+          "png:Reader.undo_filter": {
+            "calls": 72
+          },
+          "png:Reader._bytes_to_values": {
+            "calls": 72
+          }
+        }
+      ],
+      "observation_sha256": "d02021c8643caa7988ab1c17c345dac92a615600fa767340c167ae99450e6a43"
+    }
+  ],
+  "status": "error",
+  "error": "Missing or inconsistent independent ABI call counts",
+  "wall_ns": 2956859500,
+  "decision": "original",
+  "rollback": "unverified",
+  "plan": {
+    "members": [
+      "png:undo_filter_average",
+      "png:undo_filter_paeth",
+      "png:undo_filter_sub",
+      "png:undo_filter_up"
+    ],
+    "transfer": "copy",
+    "state": "none",
+    "batch": 0
+  },
+  "purpose": "first-use",
+  "exposure": 1,
+  "inputs": {
+    "freeze.json": "354f12fec6b4489326a48deea2161340f763085ff7d649a0f466439761784083",
+    "workload.json": "4df5244024f70f9d9301152231dff9402d0725faeaed2beb34d5b290dd84ae09",
+    "survey.json": "c4d5b80f198d461ce960e036ef914933c19ce5fd93a50e07a9795dad1ef9def6"
+  }
+}

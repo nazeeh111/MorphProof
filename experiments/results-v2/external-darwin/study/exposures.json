@@ -1,0 +1,48 @@
+[
+  {
+    "workload_sha256": "c2c6844b93f7177bb5c9c25409e9446489e316a561a86f533949869aa13e2b22",
+    "study_sha256": "d07602e2ff0c79df32e36c1528869a24c2ac3719f530b91f471904df7e3c3129",
+    "calls": [
+      "0a6496f2bbab2bce217c6a0f2d241f57ec4f88332f623df05a3fd5af29191802",
+      "d8d10cdf7b082b7777dc381a0aff7ee6469ef8a72ed3d621ca7eb52516a64706",
+      "e4657f3213c6167bada83372e1669f8e6ee5de5d5749c97a896aa71fa4fbd119",
+      "9fa96441407a4322b46ff96eaa5078fb66032c5cf5ed4be6b515425a2010d418",
+      "4ecc7572b5e310284069a3c429345c34e29656912015df09d256e9eb79ac7594",
+      "d05c2e99f2696b63fb44efadf2f91527716e151f83e93bb5fd3747202511af7c"
+    ],
+    "status": "error",
+    "index": 1,
+    "observed": [
+      "269821c72faeada0c88da1a8564cfdac35274eb8078019cbd20b03b42b5714fa",
+      "65e9ff36e9523d0e7f2fd3f6e5d0a6ce72304ea8006e20e218d315d683fc41c2",
+      "7f1df8356b34fb7dcc40d0e7a68d1515626e21a2b6c6fb359caee87435798611",
+      "bed13827da25f5ee7c6ecd1cd8b83b61a1755d14d5e24c1d7c79cd9affb5c669",
+      "dde3d6f5f2bfc9ba11c4b340354da6d6a2d0a5c44eff9c51beb2aa8cc3b52ff6",
+      "a3f81381d64b1d564106ae8ea21048b98939777572c600795a7cadde2ac89c27"
+    ],
+    "purpose": "first-use",
+    "decision": "original",
+    "receipt": "d3c06090e267368bfd0a1cf8e9907eef9fc45bb77e3c41069030c1ddb373c0f6"
+  },
+  {
+    "workload_sha256": "62859761da8cc13180492f8541a6bb087714c2b6885313ebb6b0af15c95a49a5",
+    "study_sha256": "d07602e2ff0c79df32e36c1528869a24c2ac3719f530b91f471904df7e3c3129",
+    "calls": [
+      "a530811204c4ae9e80be1aca82aef5001e44c3320a5bfbd950c3d2b3d67b5d28",
+      "ce3980a72c8c9c97b2dcedb95a735d1a9f214e59d9f12cb642eb2956dcb63399",
+      "a05b6eb607dbad59755e4e1683c2c4ff8dc92daf0d4a5e17c86d91b77de4902f",
+      "93175dfbff3f0cfbff792467164b013e4fb2fad1d0df8707f30b9e4e6b9673b7"
+    ],
+    "status": "error",
+    "index": 2,
+    "observed": [
+      "bdaf2ea7a5c9bb4236eb1e4814ee5472bffb4228d802ff0a279c4e9f5aef111c",
+      "4dac9acdc492635835d83b9101b79fde8541ebcde2ede566045878ccb02672ae",
+      "cc65e24e31862154f9a2abdfcb59c7f0972a062ee2becf39fb4caed2ee62e86a",
+      "0b233e0bd9aa3a81882b6d8a7b13d5f343f9e144a7f93beb490671d23c35d827"
+    ],
+    "purpose": "first-use",
+    "decision": "original",
+    "receipt": "9777498233616b570a0079efece93417fe78265f351e53bb87b744da929ffee7"
+  }
+]

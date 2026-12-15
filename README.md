@@ -14,7 +14,9 @@ On the [first hosted development panel](experiments/results-v2/README.md),
 all four PyPNG filters together reached **17.03×** and a fused signal
 pipeline reached **5.73×** the original warm application speed. The
 original meter search kept Python. Neither prospective source selection
-deployed. Short requests can regress even when total latency improves.
+deployed. In a separate [ten-image holdout](experiments/results-v2/external-darwin/README.md)
+none of the selected filters ran. MorphProof kept the original decoder.
+Short requests can regress even when total latency improves.
 
 Start your own [repository draft](docs/applications.md#starting-from-a-repository)
 with `morphproof init path/to/src --entry myapp.api:run -o runs/draft`.
@@ -41,6 +43,11 @@ keep the current implementation.
 morphproof accept runs/png --workload examples/png/challenge.json -o runs/png-check
 morphproof workbench runs/png --evaluation runs/png-check
 ```
+
+For an existing library alternative, [compare the two implementations
+directly](docs/quickstart.md#compare-a-library-alternative-before-accepting)
+on your development workload. This is useful when a vectorized library
+may already remove the bottleneck.
 
 Only after a fresh `candidate` decision can you export the checked build.
 The package includes source, its platform-specific library, an opt-in

@@ -1,0 +1,11 @@
+{
+  "sha256": {
+    "original.mjs": "f034cc57fbfefff309670902ede0d543edc5caaeedd827b7a6684d104f409b86",
+    "port.rs": "cf8fb506e6b8f36256dbfc8eafbef6340abe963a451d035649554209366af00e",
+    "adapter.mjs": "bffeab7bed636ad51aa84b5f946aa32e1020ed5677ea3e9fe095dc82af58f74d",
+    "check.mjs": "3f533bc5f9e9b004c51e955d46037b0bfb7ed35c488a337e118f5a0d2b5cdbe7",
+    "region.node": "a205d8d9fd0bc3a0ad8642d5330b0fcb6ba57b733808f79a8fb7cdd14afeddbf",
+    "probe.json": "25f772d64b13f3d6ffb6a32a14d06770edcfa76b03e38eaa273929cee507d646"
+  },
+  "useful": true
+}

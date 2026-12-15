@@ -58,63 +58,91 @@ def _arithmetic(node, param):
 
 
 def translate(source, extension):
+    """Recognize complete declarations. Only total, independent scalar stages may fuse."""
     if extension not in (".mjs", ".mts"):
         raise ValueError("Use .mjs or .mts")
-    # Admit two complete declarations only. No line break after 'return' (ASI).
     number, vector = (
         (r"\s*:\s*number", r"\s*:\s*Float64Array") if extension == ".mts" else ("", "")
     )
     identifier = r"([A-Za-z_][A-Za-z0-9_]*)"
     signature = r"\s*export\s+function\s+" + identifier + r"\s*\(\s*" + identifier
-    pattern = (
+    scalar = re.compile(
         signature
         + number
         + r"\s*\)"
         + number
-        + r"\s*\{\s*return[ \t]+([A-Za-z0-9 .()+\-*/\t]+);\s*\}"
-        + signature
+        + r"\s*\{\s*return[ \t]+([A-Za-z0-9_. ()+\-*/\t]+);\s*\}"
+    )
+    batch = re.compile(
+        signature
         + vector
         + r"\s*\)"
         + vector
         + r"\s*\{\s*return[ \t]+"
         + identifier
-        + r"\.map\(\s*"
-        + identifier
-        + r"\s*\);\s*\}\s*"
+        + r"((?:\.map\([ \t]*[A-Za-z_][A-Za-z0-9_]*[ \t]*\)){1,8});\s*\}\s*"
     )
-    match = re.fullmatch(pattern, source)
-    if match is None:
-        raise ValueError(
-            "Expected an exported scalar function followed by a Float64Array map"
-        )
-    point, x, expr, frame, values, receiver, callback = match.groups()
+    reserved = {
+        "Math",
+        "Float64Array",
+        "ArrayBuffer",
+        "Object",
+        "JSON",
+        "URL",
+        "Error",
+        "TypeError",
+        "enable",
+        "enableForComparison",
+        "rollback",
+        "nativeCalls",
+        "active",
+        "calls",
+        "original",
+        "require",
+        "readFileSync",
+        "createRequire",
+        "createHash",
+        "__FRAME__",
+        "__POINT__",
+        "__SOURCE__",
+    }
+    offset = 0
+    stages = {}
+    # Do not allow a newline after return. In JavaScript that can be an
+    # automatic semicolon. The final declaration must consume the rest.
+    while not (last := batch.fullmatch(source, offset)):
+        match = scalar.match(source, offset)
+        if match is None or len(stages) >= 8:
+            raise ValueError(
+                "Expected scalar declarations and one Float64Array map pipeline"
+            )
+        point, param, expr = match.groups()
+        if point in stages or {point, param} & reserved:
+            raise ValueError("Shadowed JavaScript binding")
+        if len(expr) > 1024 or re.search(r"//|/\*|\*\*|\+\+|--|0[xXbBoO]", expr):
+            raise ValueError("Outside the arithmetic grammar")
+        tree = ast.parse(expr.strip(), mode="eval")
+        stages[point] = _arithmetic(tree.body, param)
+        offset = match.end()
+    frame, values, receiver, chain = last.groups()
+    callbacks = re.findall(r"\.map\([ \t]*" + identifier + r"[ \t]*\)", chain)
     if (
-        receiver != values
-        or point != callback
-        or values == point
-        or point == frame
-        or set([point, x, frame, values])
-        & {
-            "Math",
-            "Float64Array",
-            "enable",
-            "rollback",
-            "nativeCalls",
-            "active",
-            "calls",
-            "original",
-            "require",
-            "readFileSync",
-            "createRequire",
-            "createHash",
-        }
+        not stages
+        or values != receiver
+        or set(callbacks) != stages.keys()
+        or {frame, values} & (reserved | stages.keys())
     ):
         raise ValueError("Shadowed or mismatched JavaScript binding")
-    if len(expr) > 1024 or re.search(r"//|/\*|\*\*|\+\+|--|0[xXbBoO]", expr):
-        raise ValueError("Outside the arithmetic grammar")
-    tree = ast.parse(expr.strip(), mode="eval")
-    rust = _arithmetic(tree.body, x)
-    return dict(point=point, frame=frame, expression=rust)
+    # Evaluate each body once and in order for each element. All supported
+    # operations use Number values, without observable callbacks or effects.
+    rust = "\n    ".join(f"let x = {stages[name]};" for name in callbacks) + "\n    x"
+    return dict(
+        point=callbacks[0],
+        points=list(stages),
+        stages=callbacks,
+        frame=frame,
+        expression=rust,
+    )
 
 
 def workload(path):
@@ -225,6 +253,7 @@ def migrate(source, probe, challenge, destination):
     out.mkdir(parents=True, exist_ok=False)
     module = "original" + source.suffix
     (out / module).write_bytes(data)
+    probe_source_hash = digest(Path(probe).read_bytes())
     save(out / "probe.json", workload(probe))
     rust = (
         (RUNTIME / "port.rs")
@@ -237,7 +266,7 @@ def migrate(source, probe, challenge, destination):
         .read_text()
         .replace("__SOURCE__", module)
         .replace("__FRAME__", parsed["frame"])
-        .replace("__POINT__", parsed["point"])
+        .replace("__POINT__", ", ".join(parsed["points"]))
     )
     (out / "adapter.mjs").write_text(adapter)
     shutil.copyfile(RUNTIME / "check.mjs", out / "check.mjs")
@@ -288,6 +317,7 @@ def migrate(source, probe, challenge, destination):
         out / "freeze.json",
         dict(sha256=meta["sha256"], useful=development["summary"]["useful"]),
     )
+    challenge_source_hash = digest(Path(challenge).read_bytes())
     save(out / "challenge.json", workload(challenge))
     challenge_hash = digest((out / "challenge.json").read_bytes())
     final = _compare(out, "challenge.json", seen)
@@ -295,8 +325,8 @@ def migrate(source, probe, challenge, destination):
         identities() != meta["sha256"]
         or digest((out / "challenge.json").read_bytes()) != challenge_hash
         or source.read_bytes() != data
-        or workload(probe) != loads((out / "probe.json").read_bytes())
-        or workload(challenge) != loads((out / "challenge.json").read_bytes())
+        or digest(Path(probe).read_bytes()) != probe_source_hash
+        or digest(Path(challenge).read_bytes()) != challenge_source_hash
         or loads((out / "build.json").read_bytes()) != meta
     ):
         raise ValueError("Changed Node build")
@@ -306,9 +336,10 @@ def migrate(source, probe, challenge, destination):
         decision="candidate" if useful else "original",
         rollback="compatible",
         challenge_sha256=challenge_hash,
-        original_exports=[parsed["point"]]
+        build_sha256=digest((out / "build.json").read_bytes()),
+        original_exports=parsed["points"]
         if useful
-        else [parsed["point"], parsed["frame"]],
+        else [*parsed["points"], parsed["frame"]],
     )
     save(out / "result.json", final)
     return final

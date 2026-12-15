@@ -46,7 +46,7 @@ if (mode === 'recheck') {
 } else {
   const module = await import(mode === 'original' ? './' + build.source : './adapter.mjs')
   const fn = module[build.frame]
-  if (mode !== 'original') module.enable()
+  if (mode !== 'original') module.enableForComparison()
   const native = mode === 'original' ? null : createRequire(import.meta.url)('./region.node')
   if (native && native.count() !== 0) throw Error('Unexpected startup execution')
   const before = samples.map(hash)
@@ -79,7 +79,7 @@ if (mode === 'recheck') {
   if (native && (module.nativeCalls() !== native_calls + (passes+5)*samples.length ||
                  native.count() !== module.nativeCalls())) throw Error('Wrong route count after rollback')
   if (native) {
-    module.enable()
+    module.enableForComparison()
     for (let i=0; i<samples.length; i++) {
       const xs = samples[i], out = fn(xs)
       if (out.buffer === xs.buffer || hash(xs)!==before[i] ||

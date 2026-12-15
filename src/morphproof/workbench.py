@@ -9,7 +9,7 @@ from pathlib import Path
 from .app.spec import digest, loads
 
 
-def render(run, evaluation=None):
+def render(run, evaluation=None, *, comparison=None):
     root = Path(run).resolve()
 
     def read(name):
@@ -36,6 +36,19 @@ def render(run, evaluation=None):
         for name, source in data["sources"].items()
         if name in last and digest(source.encode("utf-8")) != last[name]
     ]
+    if comparison:
+        folder = Path(comparison)
+        report = loads((folder / "comparison.json").read_bytes())
+        if (
+            report.get("study_sha256") != digest(raw)
+            or report.get("purpose") != "development"
+            or report.get("alternative_sha256")
+            != digest((folder / "alternative.py").read_bytes())
+        ):
+            raise ValueError(
+                "Alternative module changed or comparison is for a different study"
+            )
+        data["comparison"] = report
     if evaluation:
         location = Path(evaluation)
         freeze = loads((location / "freeze.json").read_bytes())
@@ -98,11 +111,12 @@ def configure(commands):
     )
     sub.add_argument("run", type=Path)
     sub.add_argument("--evaluation", type=Path)
+    sub.add_argument("--comparison", type=Path, help="Advisory comparison directory")
     sub.add_argument("--serve", action="store_true")
     sub.add_argument("--port", type=int, default=8766)
 
     def execute(args):
-        path = render(args.run, args.evaluation)
+        path = render(args.run, args.evaluation, comparison=args.comparison)
         print(path)
         if args.serve:
             serve(path, args.port)

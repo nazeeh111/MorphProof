@@ -1,0 +1,153 @@
+{
+  "method": "98da85ef1d24e7e96d45acae50c4e048a545e08aa93dad24dc726423373a38c9",
+  "source_revision": "5689e8258b7c73edcdf0660d1883ca661496d7d7",
+  "corpus": "hfg-gmuend/openmoji",
+  "corpus_revision": "122132b88b586f31f75e50794908a81c9718314e",
+  "harness_revision": null,
+  "application": "ce6bef978c2ebb3a748589b4e91e8c69c8df7d792b2f83b09b7830f49b8dec5e",
+  "environment": {
+    "python": "3.12.13",
+    "system": "Darwin",
+    "machine": "arm64",
+    "cores": 10,
+    "dependencies": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "Pillow": "13.0.0"
+    },
+    "method": "98da85ef1d24e7e96d45acae50c4e048a545e08aa93dad24dc726423373a38c9",
+    "commit": null
+  },
+  "study_sha256": "d07602e2ff0c79df32e36c1528869a24c2ac3719f530b91f471904df7e3c3129",
+  "decision": "candidate",
+  "selected": "74566245ebc3",
+  "preparation_ns": 33515462250,
+  "attempts": [
+    {
+      "id": "88bd1752cecf",
+      "plan": {
+        "members": [
+          "png:undo_filter_average",
+          "png:undo_filter_paeth",
+          "png:undo_filter_sub",
+          "png:undo_filter_up"
+        ],
+        "transfer": "borrow",
+        "state": "none",
+        "batch": 0
+      },
+      "status": "compatible",
+      "summary": {
+        "original_ns": 1317442708,
+        "candidate_ns": 2777125,
+        "speedup": 330.14834631383115,
+        "cpu_speedup": 14.835310537334264,
+        "paired_wins": 5,
+        "trials": 5,
+        "useful": true
+      },
+      "wall_ns": 58375660541,
+      "pairs": [
+        {
+          "original_cpu_ns": 39867000,
+          "original_ns": 823940333,
+          "candidate_cpu_ns": 2436000,
+          "candidate_ns": 2495667
+        },
+        {
+          "candidate_cpu_ns": 2517000,
+          "candidate_ns": 2777125,
+          "original_cpu_ns": 39502000,
+          "original_ns": 862608418
+        },
+        {
+          "original_cpu_ns": 38682000,
+          "original_ns": 1800155791,
+          "candidate_cpu_ns": 2684000,
+          "candidate_ns": 2769166
+        },
+        {
+          "candidate_cpu_ns": 2866000,
+          "candidate_ns": 3898459,
+          "original_cpu_ns": 42518000,
+          "original_ns": 1317442708
+        },
+        {
+          "original_cpu_ns": 39109000,
+          "original_ns": 1886465459,
+          "candidate_cpu_ns": 3505000,
+          "candidate_ns": 6721625
+        }
+      ]
+    },
+    {
+      "id": "74566245ebc3",
+      "plan": {
+        "members": [
+          "png:undo_filter_average",
+          "png:undo_filter_paeth",
+          "png:undo_filter_sub",
+          "png:undo_filter_up"
+        ],
+        "transfer": "copy",
+        "state": "none",
+        "batch": 0
+      },
+      "status": "compatible",
+      "summary": {
+        "original_ns": 1532886334,
+        "candidate_ns": 2214042,
+        "speedup": 627.0990256674957,
+        "cpu_speedup": 17.902796882164147,
+        "paired_wins": 5,
+        "trials": 5,
+        "useful": true
+      },
+      "wall_ns": 53726629833,
+      "pairs": [
+        {
+          "original_cpu_ns": 39046000,
+          "original_ns": 1177345458,
+          "candidate_cpu_ns": 2181000,
+          "candidate_ns": 2173667
+        },
+        {
+          "candidate_cpu_ns": 2226000,
+          "candidate_ns": 2214042,
+          "original_cpu_ns": 43603000,
+          "original_ns": 1532781250
+        },
+        {
+          "original_cpu_ns": 40968000,
+          "original_ns": 1670513417,
+          "candidate_cpu_ns": 2342000,
+          "candidate_ns": 2663875
+        },
+        {
+          "candidate_cpu_ns": 4203000,
+          "candidate_ns": 488405125,
+          "original_cpu_ns": 41202000,
+          "original_ns": 1532886334
+        },
+        {
+          "original_cpu_ns": 40696000,
+          "original_ns": 1707799209,
+          "candidate_cpu_ns": 2085000,
+          "candidate_ns": 2175291
+        }
+      ]
+    }
+  ],
+  "builds": [
+    {
+      "build_ns": 6663956833,
+      "artifacts": {
+        "port.rs": "0b5b6960f5c2cb859947a7fc79a3d1f1417a325d92c6089b9e65e9152bd16c9e",
+        "bindings.py": "1138a20eaead4a77669964731c32b81bd1ee9fc739932abb35d7612376842dfc",
+        "regions.json": "eb13cd79d9aa1b94577245a29e789e69b32114ba3779591b8fe0f355d55be1d7",
+        "build.json": "d11feccc719c77b091166ff5a8eb1127b0d985bfbe1384413c463afa57f31b32",
+        "regions.dylib": "0db1035aaa213d956fbf7e90fdff7887084ffa31939160249112b65fe32de0a9"
+      }
+    }
+  ]
+}

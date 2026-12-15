@@ -15,6 +15,7 @@ import importlib.metadata
 from time import perf_counter_ns
 
 from morphproof.app.build import compile_source
+from morphproof.app.comparison import compare_workload
 from morphproof.app.challenge import Challenge, difference, metrics
 from morphproof.app.decision import alternatives, choose, order, restrict, summary
 from morphproof.app.lower import emit
@@ -86,17 +87,20 @@ def rollback(tester, plan, result):
     return same
 
 
+PRELOAD = {
+    "png": ["PIL.Image", "PIL.PngImagePlugin"],
+    "array": ["numpy"],
+    "subarray": ["numpy"],
+    "telemetry": ["numpy", "scipy.signal"],
+}
+
+
 def alternative(app, m, files, rows, survey):
     """Benchmark a strong existing native implementation behind the same public API."""
     path = BASE / "experiments" / "alternatives" / f"{app}.py"
     if not path.is_file():
         return {"status": "inapplicable"}
-    dependencies = {
-        "png": ["PIL.Image", "PIL.PngImagePlugin"],
-        "array": ["numpy"],
-        "subarray": ["numpy"],
-        "telemetry": ["numpy", "scipy.signal"],
-    }
+    dependencies = PRELOAD[app]
     alt_manifest = dict(m, dependencies=dependencies[app])
     alt = dict(files)
     alt[m["entry"].split(":")[0] + ".py"] = path.read_bytes()
@@ -244,9 +248,18 @@ def panel(app, root, destination, budget):
             and outcome["summary"]["useful"]
             and not outcome.get("violations")
         )
-    other = alternative(
-        "telemetry" if app in ("stream", "mixed") else app, m, files, rows, final
-    )
+    library = "telemetry" if app in ("stream", "mixed") else app
+    other = alternative(library, m, files, rows, final)
+    winner = selections["joint"]
+    if winner and fresh[winner]["deploy"] and other["status"] == "compatible":
+        # Additional pairs on the same fresh public calls. Never feed them
+        # back into the selected plan or the original acceptance decision.
+        other["direct"] = compare_workload(
+            tester,
+            result["trials"][winner]["plan"],
+            (BASE / "experiments" / "alternatives" / f"{library}.py").read_bytes(),
+            PRELOAD[library],
+        )
     save(
         destination / "evaluation.json",
         dict(

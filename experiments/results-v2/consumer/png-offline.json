@@ -1,0 +1,1 @@
+{"status": "compatible", "cases": 3, "abi": {"png:undo_filter_sub": 40, "png:undo_filter_up": 41, "png:undo_filter_average": 42, "png:undo_filter_paeth": 41}, "rollback": "compatible", "sequence_calls": 9}

@@ -1,0 +1,24 @@
+{
+  "study_sha256": "d07602e2ff0c79df32e36c1528869a24c2ac3719f530b91f471904df7e3c3129",
+  "method_sha256": "98da85ef1d24e7e96d45acae50c4e048a545e08aa93dad24dc726423373a38c9",
+  "plan": {
+    "members": [
+      "png:undo_filter_average",
+      "png:undo_filter_paeth",
+      "png:undo_filter_sub",
+      "png:undo_filter_up"
+    ],
+    "transfer": "copy",
+    "state": "none",
+    "batch": 0
+  },
+  "artifacts": {
+    "port.rs": "0b5b6960f5c2cb859947a7fc79a3d1f1417a325d92c6089b9e65e9152bd16c9e",
+    "bindings.py": "1138a20eaead4a77669964731c32b81bd1ee9fc739932abb35d7612376842dfc",
+    "regions.json": "eb13cd79d9aa1b94577245a29e789e69b32114ba3779591b8fe0f355d55be1d7",
+    "build.json": "d11feccc719c77b091166ff5a8eb1127b0d985bfbe1384413c463afa57f31b32",
+    "regions.dylib": "0db1035aaa213d956fbf7e90fdff7887084ffa31939160249112b65fe32de0a9"
+  },
+  "exposure": 1,
+  "workload_sha256": "c2c6844b93f7177bb5c9c25409e9446489e316a561a86f533949869aa13e2b22"
+}

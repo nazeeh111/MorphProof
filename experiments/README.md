@@ -68,6 +68,13 @@ and omit some native allocations. No source port is considered cost-free just
 because it was supplied in advance. The QR implementation was prepared by
 hand. Human elapsed repair effort is unknown unless explicitly timed.
 
+Later panels add a direct comparison when both the joint plan and a
+library alternative pass the fresh workload. Five **additional** pairs
+compare selected implementation time over library time. These results are
+diagnostic only and do not feed back into placement. The `mixed` panel
+uses different stream calls and optional entry-size dispatch. Use
+`no-threshold` for its matched ablation.
+
 The original v1 selector experiments remain in this directory. See
 [the technical report](../docs/technical-report.md) for their distinct
 questions and budgets.

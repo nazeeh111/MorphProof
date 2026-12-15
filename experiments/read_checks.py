@@ -18,6 +18,50 @@ def api(path):
     return json.loads(subprocess.check_output(["gh", "api", f"repos/{REPO}/{path}"]))
 
 
+def panel_records(rows):
+    """Reassemble the named tables. Fail on a partial or malformed notice."""
+    if not all(isinstance(r, dict) for r in rows):
+        raise ValueError("Incomplete panel check. Read the raw artifact for this run.")
+    (header,) = [r for r in rows if "panel" in r]
+    columns = header["columns"]
+    if columns != [
+        "original_ns",
+        "candidate_ns",
+        "original_cpu_ns",
+        "candidate_cpu_ns",
+    ]:
+        raise ValueError("Unknown timing columns")
+    dev = {**header["panel"], "development": {}}
+    tables = sorted((r for r in rows if "attempts" in r), key=lambda r: r["first"])
+    for i, t in enumerate(tables):
+        if i != t["first"] or dev["development"].keys() & t["attempts"].keys():
+            raise ValueError("Missing or duplicate development trial")
+        dev["development"].update(t["attempts"])
+    routes = {r["route_for"]: r["trace"] for r in rows if "route_for" in r}
+    trials = []
+    for row in sorted((r for r in rows if "plan" in r), key=lambda r: r["plan"]):
+        trial = row["fresh"]
+        trial["pairs"] = [dict(zip(columns, p, strict=True)) for p in trial["pairs"]]
+        if "trace" not in trial:
+            trial["trace"] = routes.pop(row["plan"])
+        trace = trial["trace"]
+        if trace:
+            for side in ["original_receivers", "tested_receivers"]:
+                for batch in trace[side]:
+                    for event in batch:
+                        event[0] = trace["receiver_classes"][event[0]]
+        trials.append(row)
+    (alt,) = [r for r in rows if "alternative" in r]
+    used = {k for data in header["costs"].values() for k in data["ids"]}
+    if (
+        routes
+        or used != dev["development"].keys()
+        or {r["plan"] for r in trials} != header["setup"]["plans"].keys()
+    ):
+        raise ValueError("Incomplete panel evidence")
+    return [dev, *trials, alt, header["selections"], header["costs"], header["setup"]]
+
+
 def collect(run_id):
     info = api(f"actions/runs/{run_id}")
     if info["status"] != "completed":
@@ -42,23 +86,7 @@ def collect(run_id):
         if rows:
             # Check annotation order may vary. Normalize by data type.
             if job["name"].startswith("regions ("):
-
-                def rank(row):
-                    if not isinstance(row, dict):
-                        raise ValueError("Incomplete numeric record")
-                    if "development" in row:
-                        return 0
-                    if "plan" in row:
-                        return 1
-                    if "alternative" in row:
-                        return 2
-                    if "joint" in row:
-                        return 4 if isinstance(row["joint"], dict) else 3
-                    if "plans" in row:
-                        return 5
-                    raise ValueError("Unknown check record")
-
-                rows.sort(key=rank)
+                rows = panel_records(rows)
             checks[job["name"]] = dict(
                 url=job["html_url"], conclusion=job["conclusion"], notices=rows
             )

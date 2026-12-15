@@ -15,6 +15,9 @@ from ..contracts import unique_object
 from ..worker import decode
 
 
+DEPENDENCIES = ("numpy", "scipy.signal", "PIL.Image", "PIL.PngImagePlugin")
+
+
 def _bad_number(token):
     raise ValueError(f"Use a tagged float for {token}")
 
@@ -103,8 +106,7 @@ def application(path):
         raise ValueError("Expected morphproof/application@1 with pure or local effects")
     dependencies = manifest.get("dependencies", [])
     if not isinstance(dependencies, list) or any(
-        n not in ("numpy", "scipy.signal", "PIL.Image", "PIL.PngImagePlugin")
-        for n in dependencies
+        n not in DEPENDENCIES for n in dependencies
     ):
         raise ValueError("Unknown preloaded numerical dependency")
     names = manifest["sources"]

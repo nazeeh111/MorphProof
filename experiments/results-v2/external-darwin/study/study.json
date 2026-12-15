@@ -1,0 +1,2131 @@
+{
+  "schema": "morphproof/study@1",
+  "strategy": "joint",
+  "budget": 2,
+  "python": "3.12.13",
+  "system": "Darwin",
+  "arch": "arm64",
+  "method_sha256": "98da85ef1d24e7e96d45acae50c4e048a545e08aa93dad24dc726423373a38c9",
+  "application_sha256": "ce6bef978c2ebb3a748589b4e91e8c69c8df7d792b2f83b09b7830f49b8dec5e",
+  "probe_sha256": "12a0e4285f9aafd6aa178a3d353928256543496069427e81ad7ec1ef9f66a65b",
+  "frozen": {
+    "application.json": "537a162dac46c73cd47e366d31b5571a9d2ee86040f5a9cca2c75eb534e3ec9d",
+    "probe.json": "9a08631444e2410ee1fcd9e3a985ac0beeb7b7c1d5b5b1202f20dc3a903934ef",
+    "plans.json": "64b96de039c71fe926269be7b1d25b3f987c53c3d3b91f3d0c8228aef670ab5c",
+    "survey.json": "c25db95157fb9e8c3fde4a221d090cff2bf96fa17d9ec1fd6984ad822f856d3f",
+    "edit/regions.json": "eb13cd79d9aa1b94577245a29e789e69b32114ba3779591b8fe0f355d55be1d7",
+    "decode.py": "e2536adb8b32ab8b17fd5aafcc474057f27cc7157efa544c35b507f0c1886c6b",
+    "png.py": "557d77647d4d726b6413dc92ae3019ddb7a0d5687493e5645ae8222f94c39a2d"
+  },
+  "declined": {},
+  "generations": [
+    {
+      "index": 1,
+      "inputs": {
+        "port.rs": "0b5b6960f5c2cb859947a7fc79a3d1f1417a325d92c6089b9e65e9152bd16c9e",
+        "bindings.py": "1138a20eaead4a77669964731c32b81bd1ee9fc739932abb35d7612376842dfc",
+        "regions.json": "eb13cd79d9aa1b94577245a29e789e69b32114ba3779591b8fe0f355d55be1d7"
+      },
+      "attempts": [
+        {
+          "plan": {
+            "members": [
+              "png:undo_filter_average",
+              "png:undo_filter_paeth",
+              "png:undo_filter_sub",
+              "png:undo_filter_up"
+            ],
+            "transfer": "borrow",
+            "state": "none",
+            "batch": 0
+          },
+          "prior": 0.7124809872883288,
+          "adjustment": 0.0,
+          "score": 0.7124809872883288,
+          "features": {
+            "fraction": 0.8662347209507971,
+            "retained": 0.0,
+            "frequency": 0.15879017013232513,
+            "transfer": 0,
+            "fusion": 0.0,
+            "resident": 0.0,
+            "chunked": 0.0,
+            "threshold": 0.0,
+            "width": 1.0
+          },
+          "id": "88bd1752cecf",
+          "status": "compatible",
+          "executions": [
+            {
+              "side": "candidate",
+              "mode": "profile",
+              "planned_calls": 2,
+              "wall_ns": 6894219916,
+              "elapsed_ns": [
+                3140708,
+                1201535583
+              ],
+              "cpu_ns": [
+                1975000,
+                23225000
+              ],
+              "abi": {
+                "png:undo_filter_sub": 42,
+                "png:undo_filter_up": 42,
+                "png:undo_filter_average": 42,
+                "png:undo_filter_paeth": 42
+              },
+              "load_ns": 929290250,
+              "attach_ns": 140503583,
+              "dependency_ns": 92542,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 15083,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_average": 2,
+                  "png:undo_filter_paeth": 2
+                },
+                {
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_average": 42,
+                  "png:undo_filter_paeth": 42
+                }
+              ],
+              "success_by_call": [
+                {
+                  "png:undo_filter_paeth": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_average": 2
+                },
+                {
+                  "png:undo_filter_paeth": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_average": 42
+                }
+              ],
+              "wire_bytes": 10588,
+              "routes": {
+                "crossings": 168,
+                "native:png:undo_filter_paeth": 42,
+                "copied_bytes": 0,
+                "marshal_ns": 118650123,
+                "ffi_and_rust_ns": 37312128,
+                "success:png:undo_filter_paeth": 42,
+                "native:png:undo_filter_up": 42,
+                "success:png:undo_filter_up": 42,
+                "native:png:undo_filter_sub": 42,
+                "success:png:undo_filter_sub": 42,
+                "native:png:undo_filter_average": 42,
+                "success:png:undo_filter_average": 42
+              },
+              "peak_rss_bytes": 29638656,
+              "python_by_request": [
+                {
+                  "decode:read": {
+                    "calls": 1
+                  },
+                  "png:Reader.__init__": {
+                    "calls": 1
+                  },
+                  "png:Reader.read": {
+                    "calls": 1
+                  },
+                  "png:Reader.preamble": {
+                    "calls": 1
+                  },
+                  "png:Reader.validate_signature": {
+                    "calls": 4
+                  },
+                  "png:Reader._chunk_len_type": {
+                    "calls": 3
+                  },
+                  "png:Reader.process_chunk": {
+                    "calls": 1
+                  },
+                  "png:Reader.chunk": {
+                    "calls": 3
+                  },
+                  "png:Reader._process_IHDR": {
+                    "calls": 1
+                  },
+                  "png:check_bitdepth_colortype": {
+                    "calls": 1
+                  },
+                  "decode:read.<locals>.<genexpr>": {
+                    "calls": 9
+                  },
+                  "png:Reader._iter_bytes_to_values": {
+                    "calls": 9
+                  },
+                  "png:Reader._iter_straight_packed": {
+                    "calls": 9
+                  },
+                  "png:decompress": {
+                    "calls": 3
+                  },
+                  "png:Reader.read.<locals>.iteridat": {
+                    "calls": 2
+                  },
+                  "png:Reader.undo_filter": {
+                    "calls": 8
+                  },
+                  "png:Reader._bytes_to_values": {
+                    "calls": 8
+                  }
+                },
+                {
+                  "decode:read": {
+                    "calls": 1
+                  },
+                  "png:Reader.__init__": {
+                    "calls": 1
+                  },
+                  "png:Reader.read": {
+                    "calls": 1
+                  },
+                  "png:Reader.preamble": {
+                    "calls": 1
+                  },
+                  "png:Reader.validate_signature": {
+                    "calls": 4
+                  },
+                  "png:Reader._chunk_len_type": {
+                    "calls": 3
+                  },
+                  "png:Reader.process_chunk": {
+                    "calls": 1
+                  },
+                  "png:Reader.chunk": {
+                    "calls": 3
+                  },
+                  "png:Reader._process_IHDR": {
+                    "calls": 1
+                  },
+                  "png:check_bitdepth_colortype": {
+                    "calls": 1
+                  },
+                  "decode:read.<locals>.<genexpr>": {
+                    "calls": 161
+                  },
+                  "png:Reader._iter_bytes_to_values": {
+                    "calls": 161
+                  },
+                  "png:Reader._iter_straight_packed": {
+                    "calls": 161
+                  },
+                  "png:decompress": {
+                    "calls": 3
+                  },
+                  "png:Reader.read.<locals>.iteridat": {
+                    "calls": 2
+                  },
+                  "png:Reader.undo_filter": {
+                    "calls": 160
+                  },
+                  "png:Reader._bytes_to_values": {
+                    "calls": 160
+                  }
+                }
+              ],
+              "observation_sha256": "58da45cf8991dc6555b7c703445511a86b27265bcd29272792a158a86e703fc9"
+            },
+            {
+              "side": "candidate",
+              "mode": "memory",
+              "planned_calls": 2,
+              "wall_ns": 10858089334,
+              "elapsed_ns": [
+                772251875,
+                5695435500
+              ],
+              "cpu_ns": [
+                10785000,
+                176028000
+              ],
+              "abi": {
+                "png:undo_filter_sub": 42,
+                "png:undo_filter_up": 42,
+                "png:undo_filter_average": 42,
+                "png:undo_filter_paeth": 42
+              },
+              "load_ns": 1163542959,
+              "attach_ns": 17551083,
+              "dependency_ns": 38500,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 76125,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_average": 2,
+                  "png:undo_filter_paeth": 2
+                },
+                {
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_average": 42,
+                  "png:undo_filter_paeth": 42
+                }
+              ],
+              "success_by_call": [
+                {
+                  "png:undo_filter_paeth": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_average": 2
+                },
+                {
+                  "png:undo_filter_paeth": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_average": 42
+                }
+              ],
+              "wire_bytes": 11064,
+              "routes": {
+                "crossings": 168,
+                "native:png:undo_filter_paeth": 42,
+                "success:png:undo_filter_paeth": 42,
+                "native:png:undo_filter_up": 42,
+                "success:png:undo_filter_up": 42,
+                "native:png:undo_filter_sub": 42,
+                "success:png:undo_filter_sub": 42,
+                "native:png:undo_filter_average": 42,
+                "success:png:undo_filter_average": 42
+              },
+              "peak_rss_bytes": 30867456,
+              "traced_peak_bytes": 643218,
+              "python_by_request": [
+                {
+                  "decode:read": {
+                    "calls": 1
+                  },
+                  "png:Reader.__init__": {
+                    "calls": 1
+                  },
+                  "png:Reader.read": {
+                    "calls": 1
+                  },
+                  "png:Reader.preamble": {
+                    "calls": 1
+                  },
+                  "png:Reader.validate_signature": {
+                    "calls": 4
+                  },
+                  "png:Reader._chunk_len_type": {
+                    "calls": 3
+                  },
+                  "png:Reader.process_chunk": {
+                    "calls": 1
+                  },
+                  "png:Reader.chunk": {
+                    "calls": 3
+                  },
+                  "png:Reader._process_IHDR": {
+                    "calls": 1
+                  },
+                  "png:check_bitdepth_colortype": {
+                    "calls": 1
+                  },
+                  "decode:read.<locals>.<genexpr>": {
+                    "calls": 9
+                  },
+                  "png:Reader._iter_bytes_to_values": {
+                    "calls": 9
+                  },
+                  "png:Reader._iter_straight_packed": {
+                    "calls": 9
+                  },
+                  "png:decompress": {
+                    "calls": 3
+                  },
+                  "png:Reader.read.<locals>.iteridat": {
+                    "calls": 2
+                  },
+                  "png:Reader.undo_filter": {
+                    "calls": 8
+                  },
+                  "png:Reader._bytes_to_values": {
+                    "calls": 8
+                  }
+                },
+                {
+                  "decode:read": {
+                    "calls": 1
+                  },
+                  "png:Reader.__init__": {
+                    "calls": 1
+                  },
+                  "png:Reader.read": {
+                    "calls": 1
+                  },
+                  "png:Reader.preamble": {
+                    "calls": 1
+                  },
+                  "png:Reader.validate_signature": {
+                    "calls": 4
+                  },
+                  "png:Reader._chunk_len_type": {
+                    "calls": 3
+                  },
+                  "png:Reader.process_chunk": {
+                    "calls": 1
+                  },
+                  "png:Reader.chunk": {
+                    "calls": 3
+                  },
+                  "png:Reader._process_IHDR": {
+                    "calls": 1
+                  },
+                  "png:check_bitdepth_colortype": {
+                    "calls": 1
+                  },
+                  "decode:read.<locals>.<genexpr>": {
+                    "calls": 161
+                  },
+                  "png:Reader._iter_bytes_to_values": {
+                    "calls": 161
+                  },
+                  "png:Reader._iter_straight_packed": {
+                    "calls": 161
+                  },
+                  "png:decompress": {
+                    "calls": 3
+                  },
+                  "png:Reader.read.<locals>.iteridat": {
+                    "calls": 2
+                  },
+                  "png:Reader.undo_filter": {
+                    "calls": 160
+                  },
+                  "png:Reader._bytes_to_values": {
+                    "calls": 160
+                  }
+                }
+              ],
+              "observation_sha256": "58da45cf8991dc6555b7c703445511a86b27265bcd29272792a158a86e703fc9"
+            },
+            {
+              "side": "original",
+              "mode": "time",
+              "planned_calls": 2,
+              "wall_ns": 3236954000,
+              "elapsed_ns": [
+                250958,
+                823689375
+              ],
+              "cpu_ns": [
+                257000,
+                39610000
+              ],
+              "load_ns": 949167417,
+              "attach_ns": 2375,
+              "dependency_ns": 44041,
+              "transitions": [],
+              "wire_bytes": 3718,
+              "peak_rss_bytes": 30654464,
+              "observation_sha256": "58da45cf8991dc6555b7c703445511a86b27265bcd29272792a158a86e703fc9"
+            },
+            {
+              "side": "candidate",
+              "mode": "time",
+              "planned_calls": 2,
+              "wall_ns": 3123281750,
+              "elapsed_ns": [
+                342083,
+                2153584
+              ],
+              "cpu_ns": [
+                349000,
+                2087000
+              ],
+              "abi": {
+                "png:undo_filter_sub": 42,
+                "png:undo_filter_up": 42,
+                "png:undo_filter_average": 42,
+                "png:undo_filter_paeth": 42
+              },
+              "load_ns": 880077667,
+              "attach_ns": 13624875,
+              "dependency_ns": 40625,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 31125,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_average": 2,
+                  "png:undo_filter_paeth": 2
+                },
+                {
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_average": 42,
+                  "png:undo_filter_paeth": 42
+                }
+              ],
+              "success_by_call": [
+                {
+                  "png:undo_filter_paeth": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_average": 2
+                },
+                {
+                  "png:undo_filter_paeth": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_average": 42
+                }
+              ],
+              "wire_bytes": 4984,
+              "routes": {
+                "crossings": 168,
+                "native:png:undo_filter_paeth": 42,
+                "success:png:undo_filter_paeth": 42,
+                "native:png:undo_filter_up": 42,
+                "success:png:undo_filter_up": 42,
+                "native:png:undo_filter_sub": 42,
+                "success:png:undo_filter_sub": 42,
+                "native:png:undo_filter_average": 42,
+                "success:png:undo_filter_average": 42
+              },
+              "peak_rss_bytes": 31080448,
+              "observation_sha256": "58da45cf8991dc6555b7c703445511a86b27265bcd29272792a158a86e703fc9"
+            },
+            {
+              "side": "candidate",
+              "mode": "time",
+              "planned_calls": 2,
+              "wall_ns": 4033078750,
+              "elapsed_ns": [
+                425500,
+                2351625
+              ],
+              "cpu_ns": [
+                431000,
+                2086000
+              ],
+              "abi": {
+                "png:undo_filter_sub": 42,
+                "png:undo_filter_up": 42,
+                "png:undo_filter_average": 42,
+                "png:undo_filter_paeth": 42
+              },
+              "load_ns": 573832375,
+              "attach_ns": 817056333,
+              "dependency_ns": 51417,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 24917,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_average": 2,
+                  "png:undo_filter_paeth": 2
+                },
+                {
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_average": 42,
+                  "png:undo_filter_paeth": 42
+                }
+              ],
+              "success_by_call": [
+                {
+                  "png:undo_filter_paeth": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_average": 2
+                },
+                {
+                  "png:undo_filter_paeth": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_average": 42
+                }
+              ],
+              "wire_bytes": 4985,
+              "routes": {
+                "crossings": 168,
+                "native:png:undo_filter_paeth": 42,
+                "success:png:undo_filter_paeth": 42,
+                "native:png:undo_filter_up": 42,
+                "success:png:undo_filter_up": 42,
+                "native:png:undo_filter_sub": 42,
+                "success:png:undo_filter_sub": 42,
+                "native:png:undo_filter_average": 42,
+                "success:png:undo_filter_average": 42
+              },
+              "peak_rss_bytes": 29835264,
+              "observation_sha256": "58da45cf8991dc6555b7c703445511a86b27265bcd29272792a158a86e703fc9"
+            },
+            {
+              "side": "original",
+              "mode": "time",
+              "planned_calls": 2,
+              "wall_ns": 4362663167,
+              "elapsed_ns": [
+                227084,
+                862381334
+              ],
+              "cpu_ns": [
+                235000,
+                39267000
+              ],
+              "load_ns": 404965583,
+              "attach_ns": 1667,
+              "dependency_ns": 35916,
+              "transitions": [],
+              "wire_bytes": 3718,
+              "peak_rss_bytes": 30015488,
+              "observation_sha256": "58da45cf8991dc6555b7c703445511a86b27265bcd29272792a158a86e703fc9"
+            },
+            {
+              "side": "original",
+              "mode": "time",
+              "planned_calls": 2,
+              "wall_ns": 4000577958,
+              "elapsed_ns": [
+                174958,
+                1799980833
+              ],
+              "cpu_ns": [
+                179000,
+                38503000
+              ],
+              "load_ns": 17233583,
+              "attach_ns": 1875,
+              "dependency_ns": 40750,
+              "transitions": [],
+              "wire_bytes": 3718,
+              "peak_rss_bytes": 29753344,
+              "observation_sha256": "58da45cf8991dc6555b7c703445511a86b27265bcd29272792a158a86e703fc9"
+            },
+            {
+              "side": "candidate",
+              "mode": "time",
+              "planned_calls": 2,
+              "wall_ns": 5754219208,
+              "elapsed_ns": [
+                580541,
+                2188625
+              ],
+              "cpu_ns": [
+                489000,
+                2195000
+              ],
+              "abi": {
+                "png:undo_filter_sub": 42,
+                "png:undo_filter_up": 42,
+                "png:undo_filter_average": 42,
+                "png:undo_filter_paeth": 42
+              },
+              "load_ns": 519899917,
+              "attach_ns": 12263666,
+              "dependency_ns": 70208,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 49292,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_average": 2,
+                  "png:undo_filter_paeth": 2
+                },
+                {
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_average": 42,
+                  "png:undo_filter_paeth": 42
+                }
+              ],
+              "success_by_call": [
+                {
+                  "png:undo_filter_paeth": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_average": 2
+                },
+                {
+                  "png:undo_filter_paeth": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_average": 42
+                }
+              ],
+              "wire_bytes": 4984,
+              "routes": {
+                "crossings": 168,
+                "native:png:undo_filter_paeth": 42,
+                "success:png:undo_filter_paeth": 42,
+                "native:png:undo_filter_up": 42,
+                "success:png:undo_filter_up": 42,
+                "native:png:undo_filter_sub": 42,
+                "success:png:undo_filter_sub": 42,
+                "native:png:undo_filter_average": 42,
+                "success:png:undo_filter_average": 42
+              },
+              "peak_rss_bytes": 30654464,
+              "observation_sha256": "58da45cf8991dc6555b7c703445511a86b27265bcd29272792a158a86e703fc9"
+            },
+            {
+              "side": "candidate",
+              "mode": "time",
+              "planned_calls": 2,
+              "wall_ns": 2918536417,
+              "elapsed_ns": [
+                365875,
+                3532584
+              ],
+              "cpu_ns": [
+                372000,
+                2494000
+              ],
+              "abi": {
+                "png:undo_filter_sub": 42,
+                "png:undo_filter_up": 42,
+                "png:undo_filter_average": 42,
+                "png:undo_filter_paeth": 42
+              },
+              "load_ns": 857338083,
+              "attach_ns": 232636084,
+              "dependency_ns": 79291,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 22958,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_average": 2,
+                  "png:undo_filter_paeth": 2
+                },
+                {
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_average": 42,
+                  "png:undo_filter_paeth": 42
+                }
+              ],
+              "success_by_call": [
+                {
+                  "png:undo_filter_paeth": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_average": 2
+                },
+                {
+                  "png:undo_filter_paeth": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_average": 42
+                }
+              ],
+              "wire_bytes": 4985,
+              "routes": {
+                "crossings": 168,
+                "native:png:undo_filter_paeth": 42,
+                "success:png:undo_filter_paeth": 42,
+                "native:png:undo_filter_up": 42,
+                "success:png:undo_filter_up": 42,
+                "native:png:undo_filter_sub": 42,
+                "success:png:undo_filter_sub": 42,
+                "native:png:undo_filter_average": 42,
+                "success:png:undo_filter_average": 42
+              },
+              "peak_rss_bytes": 30130176,
+              "observation_sha256": "58da45cf8991dc6555b7c703445511a86b27265bcd29272792a158a86e703fc9"
+            },
+            {
+              "side": "original",
+              "mode": "time",
+              "planned_calls": 2,
+              "wall_ns": 4875788250,
+              "elapsed_ns": [
+                203250,
+                1317239458
+              ],
+              "cpu_ns": [
+                208000,
+                42310000
+              ],
+              "load_ns": 620197375,
+              "attach_ns": 2792,
+              "dependency_ns": 42000,
+              "transitions": [],
+              "wire_bytes": 3719,
+              "peak_rss_bytes": 30949376,
+              "observation_sha256": "58da45cf8991dc6555b7c703445511a86b27265bcd29272792a158a86e703fc9"
+            },
+            {
+              "side": "original",
+              "mode": "time",
+              "planned_calls": 2,
+              "wall_ns": 4133039417,
+              "elapsed_ns": [
+                396917,
+                1886068542
+              ],
+              "cpu_ns": [
+                286000,
+                38823000
+              ],
+              "load_ns": 39231125,
+              "attach_ns": 2875,
+              "dependency_ns": 37625,
+              "transitions": [],
+              "wire_bytes": 3718,
+              "peak_rss_bytes": 30998528,
+              "observation_sha256": "58da45cf8991dc6555b7c703445511a86b27265bcd29272792a158a86e703fc9"
+            },
+            {
+              "side": "candidate",
+              "mode": "time",
+              "planned_calls": 2,
+              "wall_ns": 4169544875,
+              "elapsed_ns": [
+                1245958,
+                5475667
+              ],
+              "cpu_ns": [
+                525000,
+                2980000
+              ],
+              "abi": {
+                "png:undo_filter_sub": 42,
+                "png:undo_filter_up": 42,
+                "png:undo_filter_average": 42,
+                "png:undo_filter_paeth": 42
+              },
+              "load_ns": 591090917,
+              "attach_ns": 20037916,
+              "dependency_ns": 38792,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 25292,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_average": 2,
+                  "png:undo_filter_paeth": 2
+                },
+                {
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_average": 42,
+                  "png:undo_filter_paeth": 42
+                }
+              ],
+              "success_by_call": [
+                {
+                  "png:undo_filter_paeth": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_average": 2
+                },
+                {
+                  "png:undo_filter_paeth": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_average": 42
+                }
+              ],
+              "wire_bytes": 4985,
+              "routes": {
+                "crossings": 168,
+                "native:png:undo_filter_paeth": 42,
+                "success:png:undo_filter_paeth": 42,
+                "native:png:undo_filter_up": 42,
+                "success:png:undo_filter_up": 42,
+                "native:png:undo_filter_sub": 42,
+                "success:png:undo_filter_sub": 42,
+                "native:png:undo_filter_average": 42,
+                "success:png:undo_filter_average": 42
+              },
+              "peak_rss_bytes": 29949952,
+              "observation_sha256": "58da45cf8991dc6555b7c703445511a86b27265bcd29272792a158a86e703fc9"
+            }
+          ],
+          "retained_requests": [],
+          "still_python": {
+            "decode:read": {
+              "calls": 2,
+              "inclusive_ns": 1204211041,
+              "self_ns": 518703
+            },
+            "png:Reader.__init__": {
+              "calls": 2,
+              "inclusive_ns": 10250,
+              "self_ns": 10250
+            },
+            "png:Reader.read": {
+              "calls": 2,
+              "inclusive_ns": 935209,
+              "self_ns": 59292
+            },
+            "png:Reader.preamble": {
+              "calls": 2,
+              "inclusive_ns": 856833,
+              "self_ns": 25625
+            },
+            "png:Reader.validate_signature": {
+              "calls": 8,
+              "inclusive_ns": 17417,
+              "self_ns": 17417
+            },
+            "png:Reader._chunk_len_type": {
+              "calls": 6,
+              "inclusive_ns": 566876,
+              "self_ns": 566876
+            },
+            "png:Reader.process_chunk": {
+              "calls": 2,
+              "inclusive_ns": 208417,
+              "self_ns": 25043
+            },
+            "png:Reader.chunk": {
+              "calls": 6,
+              "inclusive_ns": 206835,
+              "self_ns": 107377
+            },
+            "png:Reader._process_IHDR": {
+              "calls": 2,
+              "inclusive_ns": 69417,
+              "self_ns": 44959
+            },
+            "png:check_bitdepth_colortype": {
+              "calls": 2,
+              "inclusive_ns": 3167,
+              "self_ns": 3167
+            },
+            "decode:read.<locals>.<genexpr>": {
+              "calls": 170,
+              "inclusive_ns": 1127954377,
+              "self_ns": 1333830
+            },
+            "png:Reader._iter_bytes_to_values": {
+              "calls": 170,
+              "inclusive_ns": 1091656295,
+              "self_ns": 19946376
+            },
+            "png:Reader._iter_straight_packed": {
+              "calls": 170,
+              "inclusive_ns": 625077683,
+              "self_ns": 76092516
+            },
+            "png:decompress": {
+              "calls": 6,
+              "inclusive_ns": 616332,
+              "self_ns": 188665
+            },
+            "png:Reader.read.<locals>.iteridat": {
+              "calls": 4,
+              "inclusive_ns": 367542,
+              "self_ns": 19250
+            },
+            "png:Reader.undo_filter": {
+              "calls": 168,
+              "inclusive_ns": 347077706,
+              "self_ns": 347077706
+            },
+            "png:Reader._bytes_to_values": {
+              "calls": 168,
+              "inclusive_ns": 23621699,
+              "self_ns": 23621699
+            }
+          },
+          "routes": {
+            "crossings": 168,
+            "native:png:undo_filter_paeth": 42,
+            "copied_bytes": 0,
+            "marshal_ns": 118650123,
+            "ffi_and_rust_ns": 37312128,
+            "success:png:undo_filter_paeth": 42,
+            "native:png:undo_filter_up": 42,
+            "success:png:undo_filter_up": 42,
+            "native:png:undo_filter_sub": 42,
+            "success:png:undo_filter_sub": 42,
+            "native:png:undo_filter_average": 42,
+            "success:png:undo_filter_average": 42
+          },
+          "pairs": [
+            {
+              "original_cpu_ns": 39867000,
+              "original_ns": 823940333,
+              "candidate_cpu_ns": 2436000,
+              "candidate_ns": 2495667
+            },
+            {
+              "candidate_cpu_ns": 2517000,
+              "candidate_ns": 2777125,
+              "original_cpu_ns": 39502000,
+              "original_ns": 862608418
+            },
+            {
+              "original_cpu_ns": 38682000,
+              "original_ns": 1800155791,
+              "candidate_cpu_ns": 2684000,
+              "candidate_ns": 2769166
+            },
+            {
+              "candidate_cpu_ns": 2866000,
+              "candidate_ns": 3898459,
+              "original_cpu_ns": 42518000,
+              "original_ns": 1317442708
+            },
+            {
+              "original_cpu_ns": 39109000,
+              "original_ns": 1886465459,
+              "candidate_cpu_ns": 3505000,
+              "candidate_ns": 6721625
+            }
+          ],
+          "summary": {
+            "original_ns": 1317442708,
+            "candidate_ns": 2777125,
+            "speedup": 330.14834631383115,
+            "cpu_speedup": 14.835310537334264,
+            "paired_wins": 5,
+            "trials": 5,
+            "useful": true
+          },
+          "metrics": {
+            "original": {
+              "calls_per_second": 1.51809258031128,
+              "peak_rss_bytes": 30998528,
+              "median_worker_ns": 4133039417,
+              "median_load_ns": 404965583,
+              "median_attach_ns": 2375
+            },
+            "candidate": {
+              "calls_per_second": 720.1692397713463,
+              "peak_rss_bytes": 31080448,
+              "median_worker_ns": 4033078750,
+              "median_load_ns": 591090917,
+              "median_attach_ns": 20037916
+            },
+            "calls": [
+              {
+                "id": "rgb-7x8-1",
+                "original_ns": 227084,
+                "candidate_ns": 425500,
+                "speedup": 0.5336874265569918
+              },
+              {
+                "id": "rgb-384x160-17",
+                "original_ns": 1317239458,
+                "candidate_ns": 2351625,
+                "speedup": 372.8826994630559
+              }
+            ]
+          },
+          "violations": [],
+          "wall_ns": 58375660541
+        },
+        {
+          "plan": {
+            "members": [
+              "png:undo_filter_average",
+              "png:undo_filter_paeth",
+              "png:undo_filter_sub",
+              "png:undo_filter_up"
+            ],
+            "transfer": "copy",
+            "state": "none",
+            "batch": 0
+          },
+          "prior": 0.6384169872883287,
+          "adjustment": 0.1807119386900571,
+          "score": 0.8191289259783858,
+          "features": {
+            "fraction": 0.8662347209507971,
+            "retained": 0.0,
+            "frequency": 0.15879017013232513,
+            "transfer": 0.37032,
+            "fusion": 0.0,
+            "resident": 0.0,
+            "chunked": 0.0,
+            "threshold": 0.0,
+            "width": 1.0
+          },
+          "id": "74566245ebc3",
+          "status": "compatible",
+          "executions": [
+            {
+              "side": "candidate",
+              "mode": "profile",
+              "planned_calls": 2,
+              "wall_ns": 4187834875,
+              "elapsed_ns": [
+                615782500,
+                792384416
+              ],
+              "cpu_ns": [
+                2271000,
+                18277000
+              ],
+              "abi": {
+                "png:undo_filter_sub": 42,
+                "png:undo_filter_up": 42,
+                "png:undo_filter_average": 42,
+                "png:undo_filter_paeth": 42
+              },
+              "load_ns": 19769750,
+              "attach_ns": 20859875,
+              "dependency_ns": 174042,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 25375,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_average": 2,
+                  "png:undo_filter_paeth": 2
+                },
+                {
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_average": 42,
+                  "png:undo_filter_paeth": 42
+                }
+              ],
+              "success_by_call": [
+                {
+                  "png:undo_filter_paeth": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_average": 2
+                },
+                {
+                  "png:undo_filter_paeth": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_average": 42
+                }
+              ],
+              "wire_bytes": 10599,
+              "routes": {
+                "crossings": 168,
+                "native:png:undo_filter_paeth": 42,
+                "copied_bytes": 553464,
+                "marshal_ns": 13848665,
+                "ffi_and_rust_ns": 1260580,
+                "success:png:undo_filter_paeth": 42,
+                "native:png:undo_filter_up": 42,
+                "success:png:undo_filter_up": 42,
+                "native:png:undo_filter_sub": 42,
+                "success:png:undo_filter_sub": 42,
+                "native:png:undo_filter_average": 42,
+                "success:png:undo_filter_average": 42
+              },
+              "peak_rss_bytes": 31588352,
+              "python_by_request": [
+                {
+                  "decode:read": {
+                    "calls": 1
+                  },
+                  "png:Reader.__init__": {
+                    "calls": 1
+                  },
+                  "png:Reader.read": {
+                    "calls": 1
+                  },
+                  "png:Reader.preamble": {
+                    "calls": 1
+                  },
+                  "png:Reader.validate_signature": {
+                    "calls": 4
+                  },
+                  "png:Reader._chunk_len_type": {
+                    "calls": 3
+                  },
+                  "png:Reader.process_chunk": {
+                    "calls": 1
+                  },
+                  "png:Reader.chunk": {
+                    "calls": 3
+                  },
+                  "png:Reader._process_IHDR": {
+                    "calls": 1
+                  },
+                  "png:check_bitdepth_colortype": {
+                    "calls": 1
+                  },
+                  "decode:read.<locals>.<genexpr>": {
+                    "calls": 9
+                  },
+                  "png:Reader._iter_bytes_to_values": {
+                    "calls": 9
+                  },
+                  "png:Reader._iter_straight_packed": {
+                    "calls": 9
+                  },
+                  "png:decompress": {
+                    "calls": 3
+                  },
+                  "png:Reader.read.<locals>.iteridat": {
+                    "calls": 2
+                  },
+                  "png:Reader.undo_filter": {
+                    "calls": 8
+                  },
+                  "png:Reader._bytes_to_values": {
+                    "calls": 8
+                  }
+                },
+                {
+                  "decode:read": {
+                    "calls": 1
+                  },
+                  "png:Reader.__init__": {
+                    "calls": 1
+                  },
+                  "png:Reader.read": {
+                    "calls": 1
+                  },
+                  "png:Reader.preamble": {
+                    "calls": 1
+                  },
+                  "png:Reader.validate_signature": {
+                    "calls": 4
+                  },
+                  "png:Reader._chunk_len_type": {
+                    "calls": 3
+                  },
+                  "png:Reader.process_chunk": {
+                    "calls": 1
+                  },
+                  "png:Reader.chunk": {
+                    "calls": 3
+                  },
+                  "png:Reader._process_IHDR": {
+                    "calls": 1
+                  },
+                  "png:check_bitdepth_colortype": {
+                    "calls": 1
+                  },
+                  "decode:read.<locals>.<genexpr>": {
+                    "calls": 161
+                  },
+                  "png:Reader._iter_bytes_to_values": {
+                    "calls": 161
+                  },
+                  "png:Reader._iter_straight_packed": {
+                    "calls": 161
+                  },
+                  "png:decompress": {
+                    "calls": 3
+                  },
+                  "png:Reader.read.<locals>.iteridat": {
+                    "calls": 2
+                  },
+                  "png:Reader.undo_filter": {
+                    "calls": 160
+                  },
+                  "png:Reader._bytes_to_values": {
+                    "calls": 160
+                  }
+                }
+              ],
+              "observation_sha256": "58da45cf8991dc6555b7c703445511a86b27265bcd29272792a158a86e703fc9"
+            },
+            {
+              "side": "candidate",
+              "mode": "memory",
+              "planned_calls": 2,
+              "wall_ns": 10014661916,
+              "elapsed_ns": [
+                11547042,
+                7078658541
+              ],
+              "cpu_ns": [
+                10702000,
+                179355000
+              ],
+              "abi": {
+                "png:undo_filter_sub": 42,
+                "png:undo_filter_up": 42,
+                "png:undo_filter_average": 42,
+                "png:undo_filter_paeth": 42
+              },
+              "load_ns": 688789250,
+              "attach_ns": 13000916,
+              "dependency_ns": 36292,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 50291,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_average": 2,
+                  "png:undo_filter_paeth": 2
+                },
+                {
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_average": 42,
+                  "png:undo_filter_paeth": 42
+                }
+              ],
+              "success_by_call": [
+                {
+                  "png:undo_filter_paeth": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_average": 2
+                },
+                {
+                  "png:undo_filter_paeth": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_average": 42
+                }
+              ],
+              "wire_bytes": 11067,
+              "routes": {
+                "crossings": 168,
+                "native:png:undo_filter_paeth": 42,
+                "success:png:undo_filter_paeth": 42,
+                "native:png:undo_filter_up": 42,
+                "success:png:undo_filter_up": 42,
+                "native:png:undo_filter_sub": 42,
+                "success:png:undo_filter_sub": 42,
+                "native:png:undo_filter_average": 42,
+                "success:png:undo_filter_average": 42
+              },
+              "peak_rss_bytes": 30818304,
+              "traced_peak_bytes": 643260,
+              "python_by_request": [
+                {
+                  "decode:read": {
+                    "calls": 1
+                  },
+                  "png:Reader.__init__": {
+                    "calls": 1
+                  },
+                  "png:Reader.read": {
+                    "calls": 1
+                  },
+                  "png:Reader.preamble": {
+                    "calls": 1
+                  },
+                  "png:Reader.validate_signature": {
+                    "calls": 4
+                  },
+                  "png:Reader._chunk_len_type": {
+                    "calls": 3
+                  },
+                  "png:Reader.process_chunk": {
+                    "calls": 1
+                  },
+                  "png:Reader.chunk": {
+                    "calls": 3
+                  },
+                  "png:Reader._process_IHDR": {
+                    "calls": 1
+                  },
+                  "png:check_bitdepth_colortype": {
+                    "calls": 1
+                  },
+                  "decode:read.<locals>.<genexpr>": {
+                    "calls": 9
+                  },
+                  "png:Reader._iter_bytes_to_values": {
+                    "calls": 9
+                  },
+                  "png:Reader._iter_straight_packed": {
+                    "calls": 9
+                  },
+                  "png:decompress": {
+                    "calls": 3
+                  },
+                  "png:Reader.read.<locals>.iteridat": {
+                    "calls": 2
+                  },
+                  "png:Reader.undo_filter": {
+                    "calls": 8
+                  },
+                  "png:Reader._bytes_to_values": {
+                    "calls": 8
+                  }
+                },
+                {
+                  "decode:read": {
+                    "calls": 1
+                  },
+                  "png:Reader.__init__": {
+                    "calls": 1
+                  },
+                  "png:Reader.read": {
+                    "calls": 1
+                  },
+                  "png:Reader.preamble": {
+                    "calls": 1
+                  },
+                  "png:Reader.validate_signature": {
+                    "calls": 4
+                  },
+                  "png:Reader._chunk_len_type": {
+                    "calls": 3
+                  },
+                  "png:Reader.process_chunk": {
+                    "calls": 1
+                  },
+                  "png:Reader.chunk": {
+                    "calls": 3
+                  },
+                  "png:Reader._process_IHDR": {
+                    "calls": 1
+                  },
+                  "png:check_bitdepth_colortype": {
+                    "calls": 1
+                  },
+                  "decode:read.<locals>.<genexpr>": {
+                    "calls": 161
+                  },
+                  "png:Reader._iter_bytes_to_values": {
+                    "calls": 161
+                  },
+                  "png:Reader._iter_straight_packed": {
+                    "calls": 161
+                  },
+                  "png:decompress": {
+                    "calls": 3
+                  },
+                  "png:Reader.read.<locals>.iteridat": {
+                    "calls": 2
+                  },
+                  "png:Reader.undo_filter": {
+                    "calls": 160
+                  },
+                  "png:Reader._bytes_to_values": {
+                    "calls": 160
+                  }
+                }
+              ],
+              "observation_sha256": "58da45cf8991dc6555b7c703445511a86b27265bcd29272792a158a86e703fc9"
+            },
+            {
+              "side": "original",
+              "mode": "time",
+              "planned_calls": 2,
+              "wall_ns": 3027771958,
+              "elapsed_ns": [
+                267667,
+                1177077791
+              ],
+              "cpu_ns": [
+                279000,
+                38767000
+              ],
+              "load_ns": 22552708,
+              "attach_ns": 1958,
+              "dependency_ns": 38750,
+              "transitions": [],
+              "wire_bytes": 3718,
+              "peak_rss_bytes": 31522816,
+              "observation_sha256": "58da45cf8991dc6555b7c703445511a86b27265bcd29272792a158a86e703fc9"
+            },
+            {
+              "side": "candidate",
+              "mode": "time",
+              "planned_calls": 2,
+              "wall_ns": 3213397250,
+              "elapsed_ns": [
+                287000,
+                1886667
+              ],
+              "cpu_ns": [
+                291000,
+                1890000
+              ],
+              "abi": {
+                "png:undo_filter_sub": 42,
+                "png:undo_filter_up": 42,
+                "png:undo_filter_average": 42,
+                "png:undo_filter_paeth": 42
+              },
+              "load_ns": 610202084,
+              "attach_ns": 12892667,
+              "dependency_ns": 49916,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 11583,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_average": 2,
+                  "png:undo_filter_paeth": 2
+                },
+                {
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_average": 42,
+                  "png:undo_filter_paeth": 42
+                }
+              ],
+              "success_by_call": [
+                {
+                  "png:undo_filter_paeth": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_average": 2
+                },
+                {
+                  "png:undo_filter_paeth": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_average": 42
+                }
+              ],
+              "wire_bytes": 4982,
+              "routes": {
+                "crossings": 168,
+                "native:png:undo_filter_paeth": 42,
+                "success:png:undo_filter_paeth": 42,
+                "native:png:undo_filter_up": 42,
+                "success:png:undo_filter_up": 42,
+                "native:png:undo_filter_sub": 42,
+                "success:png:undo_filter_sub": 42,
+                "native:png:undo_filter_average": 42,
+                "success:png:undo_filter_average": 42
+              },
+              "peak_rss_bytes": 30392320,
+              "observation_sha256": "58da45cf8991dc6555b7c703445511a86b27265bcd29272792a158a86e703fc9"
+            },
+            {
+              "side": "candidate",
+              "mode": "time",
+              "planned_calls": 2,
+              "wall_ns": 3941803625,
+              "elapsed_ns": [
+                381542,
+                1832500
+              ],
+              "cpu_ns": [
+                388000,
+                1838000
+              ],
+              "abi": {
+                "png:undo_filter_sub": 42,
+                "png:undo_filter_up": 42,
+                "png:undo_filter_average": 42,
+                "png:undo_filter_paeth": 42
+              },
+              "load_ns": 647451666,
+              "attach_ns": 12841958,
+              "dependency_ns": 67416,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 16958,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_average": 2,
+                  "png:undo_filter_paeth": 2
+                },
+                {
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_average": 42,
+                  "png:undo_filter_paeth": 42
+                }
+              ],
+              "success_by_call": [
+                {
+                  "png:undo_filter_paeth": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_average": 2
+                },
+                {
+                  "png:undo_filter_paeth": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_average": 42
+                }
+              ],
+              "wire_bytes": 4982,
+              "routes": {
+                "crossings": 168,
+                "native:png:undo_filter_paeth": 42,
+                "success:png:undo_filter_paeth": 42,
+                "native:png:undo_filter_up": 42,
+                "success:png:undo_filter_up": 42,
+                "native:png:undo_filter_sub": 42,
+                "success:png:undo_filter_sub": 42,
+                "native:png:undo_filter_average": 42,
+                "success:png:undo_filter_average": 42
+              },
+              "peak_rss_bytes": 30752768,
+              "observation_sha256": "58da45cf8991dc6555b7c703445511a86b27265bcd29272792a158a86e703fc9"
+            },
+            {
+              "side": "original",
+              "mode": "time",
+              "planned_calls": 2,
+              "wall_ns": 4029898375,
+              "elapsed_ns": [
+                557084,
+                1532224166
+              ],
+              "cpu_ns": [
+                271000,
+                43332000
+              ],
+              "load_ns": 20282333,
+              "attach_ns": 2625,
+              "dependency_ns": 66708,
+              "transitions": [],
+              "wire_bytes": 3718,
+              "peak_rss_bytes": 31277056,
+              "observation_sha256": "58da45cf8991dc6555b7c703445511a86b27265bcd29272792a158a86e703fc9"
+            },
+            {
+              "side": "original",
+              "mode": "time",
+              "planned_calls": 2,
+              "wall_ns": 4789003083,
+              "elapsed_ns": [
+                270500,
+                1670242917
+              ],
+              "cpu_ns": [
+                278000,
+                40690000
+              ],
+              "load_ns": 990696000,
+              "attach_ns": 2541,
+              "dependency_ns": 35959,
+              "transitions": [],
+              "wire_bytes": 3719,
+              "peak_rss_bytes": 30752768,
+              "observation_sha256": "58da45cf8991dc6555b7c703445511a86b27265bcd29272792a158a86e703fc9"
+            },
+            {
+              "side": "candidate",
+              "mode": "time",
+              "planned_calls": 2,
+              "wall_ns": 4027580833,
+              "elapsed_ns": [
+                593417,
+                2070458
+              ],
+              "cpu_ns": [
+                370000,
+                1972000
+              ],
+              "abi": {
+                "png:undo_filter_sub": 42,
+                "png:undo_filter_up": 42,
+                "png:undo_filter_average": 42,
+                "png:undo_filter_paeth": 42
+              },
+              "load_ns": 797512375,
+              "attach_ns": 35138500,
+              "dependency_ns": 59375,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 16333,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_average": 2,
+                  "png:undo_filter_paeth": 2
+                },
+                {
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_average": 42,
+                  "png:undo_filter_paeth": 42
+                }
+              ],
+              "success_by_call": [
+                {
+                  "png:undo_filter_paeth": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_average": 2
+                },
+                {
+                  "png:undo_filter_paeth": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_average": 42
+                }
+              ],
+              "wire_bytes": 4982,
+              "routes": {
+                "crossings": 168,
+                "native:png:undo_filter_paeth": 42,
+                "success:png:undo_filter_paeth": 42,
+                "native:png:undo_filter_up": 42,
+                "success:png:undo_filter_up": 42,
+                "native:png:undo_filter_sub": 42,
+                "success:png:undo_filter_sub": 42,
+                "native:png:undo_filter_average": 42,
+                "success:png:undo_filter_average": 42
+              },
+              "peak_rss_bytes": 30375936,
+              "observation_sha256": "58da45cf8991dc6555b7c703445511a86b27265bcd29272792a158a86e703fc9"
+            },
+            {
+              "side": "candidate",
+              "mode": "time",
+              "planned_calls": 2,
+              "wall_ns": 3392198000,
+              "elapsed_ns": [
+                337500,
+                488067625
+              ],
+              "cpu_ns": [
+                342000,
+                3861000
+              ],
+              "abi": {
+                "png:undo_filter_sub": 42,
+                "png:undo_filter_up": 42,
+                "png:undo_filter_average": 42,
+                "png:undo_filter_paeth": 42
+              },
+              "load_ns": 620468000,
+              "attach_ns": 148076667,
+              "dependency_ns": 46750,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 19750,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_average": 2,
+                  "png:undo_filter_paeth": 2
+                },
+                {
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_average": 42,
+                  "png:undo_filter_paeth": 42
+                }
+              ],
+              "success_by_call": [
+                {
+                  "png:undo_filter_paeth": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_average": 2
+                },
+                {
+                  "png:undo_filter_paeth": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_average": 42
+                }
+              ],
+              "wire_bytes": 4985,
+              "routes": {
+                "crossings": 168,
+                "native:png:undo_filter_paeth": 42,
+                "success:png:undo_filter_paeth": 42,
+                "native:png:undo_filter_up": 42,
+                "success:png:undo_filter_up": 42,
+                "native:png:undo_filter_sub": 42,
+                "success:png:undo_filter_sub": 42,
+                "native:png:undo_filter_average": 42,
+                "success:png:undo_filter_average": 42
+              },
+              "peak_rss_bytes": 31719424,
+              "observation_sha256": "58da45cf8991dc6555b7c703445511a86b27265bcd29272792a158a86e703fc9"
+            },
+            {
+              "side": "original",
+              "mode": "time",
+              "planned_calls": 2,
+              "wall_ns": 5267846208,
+              "elapsed_ns": [
+                211917,
+                1532674417
+              ],
+              "cpu_ns": [
+                216000,
+                40986000
+              ],
+              "load_ns": 431637792,
+              "attach_ns": 2708,
+              "dependency_ns": 53041,
+              "transitions": [],
+              "wire_bytes": 3719,
+              "peak_rss_bytes": 29622272,
+              "observation_sha256": "58da45cf8991dc6555b7c703445511a86b27265bcd29272792a158a86e703fc9"
+            },
+            {
+              "side": "original",
+              "mode": "time",
+              "planned_calls": 2,
+              "wall_ns": 5028006125,
+              "elapsed_ns": [
+                246209,
+                1707553000
+              ],
+              "cpu_ns": [
+                256000,
+                40440000
+              ],
+              "load_ns": 266547750,
+              "attach_ns": 2125,
+              "dependency_ns": 66750,
+              "transitions": [],
+              "wire_bytes": 3719,
+              "peak_rss_bytes": 31162368,
+              "observation_sha256": "58da45cf8991dc6555b7c703445511a86b27265bcd29272792a158a86e703fc9"
+            },
+            {
+              "side": "candidate",
+              "mode": "time",
+              "planned_calls": 2,
+              "wall_ns": 2791534583,
+              "elapsed_ns": [
+                271208,
+                1904083
+              ],
+              "cpu_ns": [
+                276000,
+                1809000
+              ],
+              "abi": {
+                "png:undo_filter_sub": 42,
+                "png:undo_filter_up": 42,
+                "png:undo_filter_average": 42,
+                "png:undo_filter_paeth": 42
+              },
+              "load_ns": 16098833,
+              "attach_ns": 12266208,
+              "dependency_ns": 46208,
+              "transitions": [
+                {
+                  "action": "rollback",
+                  "elapsed_ns": 12167,
+                  "state_sha256": "49fc4bd830790b568cb6a02aafaf3a5c201c3b8cdad38975590b0fa79b0bae6d",
+                  "live": {}
+                }
+              ],
+              "native_by_call": [
+                {
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_average": 2,
+                  "png:undo_filter_paeth": 2
+                },
+                {
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_average": 42,
+                  "png:undo_filter_paeth": 42
+                }
+              ],
+              "success_by_call": [
+                {
+                  "png:undo_filter_paeth": 2,
+                  "png:undo_filter_up": 2,
+                  "png:undo_filter_sub": 2,
+                  "png:undo_filter_average": 2
+                },
+                {
+                  "png:undo_filter_paeth": 42,
+                  "png:undo_filter_up": 42,
+                  "png:undo_filter_sub": 42,
+                  "png:undo_filter_average": 42
+                }
+              ],
+              "wire_bytes": 4981,
+              "routes": {
+                "crossings": 168,
+                "native:png:undo_filter_paeth": 42,
+                "success:png:undo_filter_paeth": 42,
+                "native:png:undo_filter_up": 42,
+                "success:png:undo_filter_up": 42,
+                "native:png:undo_filter_sub": 42,
+                "success:png:undo_filter_sub": 42,
+                "native:png:undo_filter_average": 42,
+                "success:png:undo_filter_average": 42
+              },
+              "peak_rss_bytes": 31834112,
+              "observation_sha256": "58da45cf8991dc6555b7c703445511a86b27265bcd29272792a158a86e703fc9"
+            }
+          ],
+          "retained_requests": [],
+          "still_python": {
+            "decode:read": {
+              "calls": 2,
+              "inclusive_ns": 1407969416,
+              "self_ns": 12482963
+            },
+            "png:Reader.__init__": {
+              "calls": 2,
+              "inclusive_ns": 10958,
+              "self_ns": 10958
+            },
+            "png:Reader.read": {
+              "calls": 2,
+              "inclusive_ns": 6394875,
+              "self_ns": 895667
+            },
+            "png:Reader.preamble": {
+              "calls": 2,
+              "inclusive_ns": 5481376,
+              "self_ns": 79792
+            },
+            "png:Reader.validate_signature": {
+              "calls": 8,
+              "inclusive_ns": 19376,
+              "self_ns": 19376
+            },
+            "png:Reader._chunk_len_type": {
+              "calls": 6,
+              "inclusive_ns": 2773876,
+              "self_ns": 2773876
+            },
+            "png:Reader.process_chunk": {
+              "calls": 2,
+              "inclusive_ns": 250916,
+              "self_ns": 42708
+            },
+            "png:Reader.chunk": {
+              "calls": 6,
+              "inclusive_ns": 259917,
+              "self_ns": 129084
+            },
+            "png:Reader._process_IHDR": {
+              "calls": 2,
+              "inclusive_ns": 67750,
+              "self_ns": 41667
+            },
+            "png:check_bitdepth_colortype": {
+              "calls": 2,
+              "inclusive_ns": 3416,
+              "self_ns": 3416
+            },
+            "decode:read.<locals>.<genexpr>": {
+              "calls": 170,
+              "inclusive_ns": 1376302957,
+              "self_ns": 3832625
+            },
+            "png:Reader._iter_bytes_to_values": {
+              "calls": 170,
+              "inclusive_ns": 1319229415,
+              "self_ns": 1192994
+            },
+            "png:Reader._iter_straight_packed": {
+              "calls": 170,
+              "inclusive_ns": 1152657827,
+              "self_ns": 195272817
+            },
+            "png:decompress": {
+              "calls": 6,
+              "inclusive_ns": 11935749,
+              "self_ns": 11634082
+            },
+            "png:Reader.read.<locals>.iteridat": {
+              "calls": 4,
+              "inclusive_ns": 265792,
+              "self_ns": 21749
+            },
+            "png:Reader.undo_filter": {
+              "calls": 168,
+              "inclusive_ns": 428722045,
+              "self_ns": 428722045
+            },
+            "png:Reader._bytes_to_values": {
+              "calls": 168,
+              "inclusive_ns": 2165994,
+              "self_ns": 2165994
+            }
+          },
+          "routes": {
+            "crossings": 168,
+            "native:png:undo_filter_paeth": 42,
+            "copied_bytes": 553464,
+            "marshal_ns": 13848665,
+            "ffi_and_rust_ns": 1260580,
+            "success:png:undo_filter_paeth": 42,
+            "native:png:undo_filter_up": 42,
+            "success:png:undo_filter_up": 42,
+            "native:png:undo_filter_sub": 42,
+            "success:png:undo_filter_sub": 42,
+            "native:png:undo_filter_average": 42,
+            "success:png:undo_filter_average": 42
+          },
+          "pairs": [
+            {
+              "original_cpu_ns": 39046000,
+              "original_ns": 1177345458,
+              "candidate_cpu_ns": 2181000,
+              "candidate_ns": 2173667
+            },
+            {
+              "candidate_cpu_ns": 2226000,
+              "candidate_ns": 2214042,
+              "original_cpu_ns": 43603000,
+              "original_ns": 1532781250
+            },
+            {
+              "original_cpu_ns": 40968000,
+              "original_ns": 1670513417,
+              "candidate_cpu_ns": 2342000,
+              "candidate_ns": 2663875
+            },
+            {
+              "candidate_cpu_ns": 4203000,
+              "candidate_ns": 488405125,
+              "original_cpu_ns": 41202000,
+              "original_ns": 1532886334
+            },
+            {
+              "original_cpu_ns": 40696000,
+              "original_ns": 1707799209,
+              "candidate_cpu_ns": 2085000,
+              "candidate_ns": 2175291
+            }
+          ],
+          "summary": {
+            "original_ns": 1532886334,
+            "candidate_ns": 2214042,
+            "speedup": 627.0990256674957,
+            "cpu_speedup": 17.902796882164147,
+            "paired_wins": 5,
+            "trials": 5,
+            "useful": true
+          },
+          "metrics": {
+            "original": {
+              "calls_per_second": 1.3047281821484358,
+              "peak_rss_bytes": 31522816,
+              "median_worker_ns": 4789003083,
+              "median_load_ns": 266547750,
+              "median_attach_ns": 2541
+            },
+            "candidate": {
+              "calls_per_second": 903.3252305060157,
+              "peak_rss_bytes": 31834112,
+              "median_worker_ns": 3392198000,
+              "median_load_ns": 620468000,
+              "median_attach_ns": 12892667
+            },
+            "calls": [
+              {
+                "id": "rgb-7x8-1",
+                "original_ns": 267667,
+                "candidate_ns": 337500,
+                "speedup": 0.9078235155305153
+              },
+              {
+                "id": "rgb-384x160-17",
+                "original_ns": 1532674417,
+                "candidate_ns": 1904083,
+                "speedup": 806.7021485101365
+              }
+            ]
+          },
+          "violations": [],
+          "wall_ns": 53726629833
+        }
+      ],
+      "status": "complete",
+      "artifacts": {
+        "port.rs": "0b5b6960f5c2cb859947a7fc79a3d1f1417a325d92c6089b9e65e9152bd16c9e",
+        "bindings.py": "1138a20eaead4a77669964731c32b81bd1ee9fc739932abb35d7612376842dfc",
+        "regions.json": "eb13cd79d9aa1b94577245a29e789e69b32114ba3779591b8fe0f355d55be1d7",
+        "build.json": "d11feccc719c77b091166ff5a8eb1127b0d985bfbe1384413c463afa57f31b32",
+        "regions.dylib": "0db1035aaa213d956fbf7e90fdff7887084ffa31939160249112b65fe32de0a9"
+      },
+      "build_ns": 6663956833,
+      "diagnostics": []
+    }
+  ],
+  "prepare_ns": 33515462250,
+  "selected": "74566245ebc3",
+  "decision": "candidate",
+  "reason": "Paired application latency improved on the development workload"
+}

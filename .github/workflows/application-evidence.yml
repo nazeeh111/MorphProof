@@ -6,6 +6,7 @@ on:
       - 'experiments/panel.py'
       - 'experiments/check_install.py'
       - 'experiments/ci_summary.py'
+      - 'experiments/node_compare.py'
       - 'experiments/alternatives/**'
       - 'experiments/rust-anything/**'
   workflow_dispatch:
@@ -66,13 +67,14 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: 1.99.1
-      - run: python -m pip install .
+      - run: python -m pip install . Pillow==12.0.0
       - name: Migrate and check both transfers
         run: |
           morphproof migrate examples/png/application.json --workload examples/png/probe.json -o runs/png --plans 2
           morphproof migrate examples/png/application.json --workload examples/png/probe.json -o runs/png --resume
+          morphproof compare runs/png --alternative experiments/alternatives/png.py --preload PIL.Image --preload PIL.PngImagePlugin -o runs/pillow
           morphproof accept runs/png --workload examples/png/challenge.json -o runs/evaluation
-          morphproof workbench runs/png --evaluation runs/evaluation
+          morphproof workbench runs/png --evaluation runs/evaluation --comparison runs/pillow
           morphproof package runs/png --evaluation runs/evaluation -o runs/package
           python -m venv runs/consumer
           runs/consumer/bin/python -I runs/package/recheck.py | tee runs/replay.json
@@ -98,6 +100,9 @@ jobs:
             morphproof node examples/node/sensor.$ext --workload examples/node/probe.json --challenge examples/node/challenge.json -o runs/node-$ext
             node runs/node-$ext/check.mjs
           done
+          morphproof node examples/node/cascade.mts --workload examples/node/probe.json --challenge examples/node/challenge.json -o runs/node-cascade
+          node runs/node-cascade/check.mjs
+          python experiments/node_compare.py runs/node-mts runs/node-comparison.json
           node experiments/rust-anything/sweep.mjs runs/node-mts > runs/sweep.json
       - run: python experiments/ci_summary.py runs portable
       - uses: actions/upload-artifact@v4
@@ -108,6 +113,7 @@ jobs:
             runs/*.json
             runs/png/*.json
             runs/png/workbench.html
+            runs/pillow/comparison.json
             runs/meter/*.json
             runs/meter-check/*.json
             runs/repair/result.json

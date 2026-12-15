@@ -77,6 +77,14 @@ def paths(trial, plan, targets):
     # Preserve equality of register values across both traces without repeating
     # long hashes. Tokens identify distinct field-digest values in this run.
     ids = {}
+    classes = sorted(
+        {
+            event["target"]
+            for side in switches
+            for row in side.get("receivers_by_call", [])
+            for event in row
+        }
+    )
 
     def receivers(side):
         def token(x):
@@ -85,7 +93,7 @@ def paths(trial, plan, targets):
         return [
             [
                 [
-                    e["target"],
+                    classes.index(e["target"]),
                     e["identity"],
                     e["native"],
                     token(e["before"]),
@@ -116,6 +124,7 @@ def paths(trial, plan, targets):
             [row.get(k, 0) for k in members] for row in single[0]["success_by_call"]
         ],
         observations_match=left["observation_sha256"] == right["observation_sha256"],
+        receiver_classes=classes,
         original_receivers=receivers(left),
         tested_receivers=receivers(right),
         phases=[step["action"] for step in right["transitions"]],
@@ -156,6 +165,89 @@ def compact(obj):
     return json.dumps(obj, separators=(",", ":"), allow_nan=False)
 
 
+def panel_notices(dev, choices, fresh, other, targets, total_ns):
+    """Use one notice per bounded table, keeping the downloadable ledgers separate."""
+    meta = development(dev)
+    trials = meta.pop("development")
+    rows = []
+    table = {}
+    for key, trial in trials.items():
+        if table and len(compact({**table, key: trial})) > 3600:
+            rows.append(compact(dict(attempts=table, first=len(rows))))
+            table = {}
+        table[key] = trial
+    if table:
+        rows.append(compact(dict(attempts=table, first=len(rows))))
+
+    for key, value in fresh.items():
+        plan = dev["trials"][key]["plan"]
+        entry = measurements(value)
+        # Same order of columns as the development trials table.
+        entry["pairs"] = samples(value)
+        # Full frame names are in the raw ledgers. Keep a small self-time
+        # ranking here alongside the aggregate bridge counts.
+        frames = value.get("still_python", {})
+        entry["frame_count"] = len(frames)
+        entry["remaining"] = {
+            k: frames[k]["calls"]
+            for k in sorted(frames, key=lambda k: -frames[k]["self_ns"])[:8]
+        }
+        entry["trace"] = paths(value, plan, targets)
+        record = dict(
+            plan=key, status=value["status"], deploy=value["deploy"], fresh=entry
+        )
+        if len(compact(record)) > 3900:
+            rows.append(compact(dict(route_for=key, trace=entry.pop("trace"))))
+        rows.append(compact(record))
+    alt_record = dict(alternative=other["status"], fresh=measurements(other))
+    if "direct" in other:
+        match = other["direct"]
+        alt_record["direct"] = dict(
+            plan=choices["joint"],
+            status=match["status"],
+            roles=match["roles"],
+            summary=match.get("summary"),
+            pairs=match["pairs"],
+            advice=match["advice"],
+            violations=match.get("violations"),
+            wall_ns=match["wall_ns"],
+            native=next((r["abi"] for r in match["executions"] if r.get("abi")), {}),
+        )
+    rows.append(compact(alt_record))
+    costs = {
+        strategy: dict(
+            ids=[step["attempt"] for step in curve],
+            charge_ns=curve[-1]["cost_ns"] if curve else dev["preparation_ns"],
+        )
+        for strategy, curve in dev["strategies"].items()
+    }
+    setup = dict(
+        plans={k: dev["trials"][k]["plan"] for k in fresh},
+        elapsed_ns=total_ns,
+        compile_ns=dev["build"]["elapsed_ns"] if dev.get("build") else None,
+        environment=dev["environment"],
+    )
+    rows.append(
+        compact(
+            dict(
+                columns=[
+                    "original_ns",
+                    "candidate_ns",
+                    "original_cpu_ns",
+                    "candidate_cpu_ns",
+                ],
+                panel=meta,
+                selections=choices,
+                costs=costs,
+                setup=setup,
+            )
+        )
+    )
+    if len(rows) > 10 or any(len(r) > 4000 for r in rows):
+        raise ValueError("Panel summary exceeds check limits. See the full artifact.")
+    return rows
+
+
 def render(root, title):
     if title == "agents":
         data = load(root / "evaluation.json")
@@ -193,49 +285,15 @@ def render(root, title):
         data = load(root / "evaluation.json")
         strategies = load(root / "freeze.json")["selections"]
         dev = load(root / "development.json")
-        rows = [compact(development(dev))]
         targets = load(root / "candidate/regions.json")["targets"]
-        for key, value in data["fresh"].items():
-            rows.append(
-                compact(
-                    dict(
-                        plan=key,
-                        status=value["status"],
-                        deploy=value["deploy"],
-                        fresh=dict(
-                            measurements(value),
-                            trace=paths(value, dev["trials"][key]["plan"], targets),
-                        ),
-                    )
-                )
-            )
-        alt = data["alternative"]
-        rows.append(compact(dict(alternative=alt["status"], fresh=measurements(alt))))
-        rows.append(compact(strategies))
-        rows.append(
-            compact(
-                {
-                    strategy: dict(
-                        ids=[step["attempt"] for step in curve],
-                        charge_ns=curve[-1]["cost_ns"]
-                        if curve
-                        else dev["preparation_ns"],
-                    )
-                    for strategy, curve in dev["strategies"].items()
-                }
-            )
+        return panel_notices(
+            dev,
+            strategies,
+            data["fresh"],
+            data["alternative"],
+            targets,
+            data["total_physical_ns"],
         )
-        rows.append(
-            compact(
-                dict(
-                    plans={key: dev["trials"][key]["plan"] for key in data["fresh"]},
-                    elapsed_ns=data["total_physical_ns"],
-                    compile_ns=dev["build"]["elapsed_ns"] if dev.get("build") else None,
-                    environment=dev["environment"],
-                )
-            )
-        )
-        return rows
     if title == "comparisons":
         return [
             f"{side} {x['calls']} calls, {x['mismatches']} mismatches, "
@@ -254,7 +312,49 @@ def render(root, title):
     meter = load(root / "meter/study.json")
     mcheck = root / "meter-check/acceptance.json"
     live = root / "meter-live.json"
+    pillow = load(root / "pillow/comparison.json")
+    node = load(root / "node-comparison.json")
+    cascade = load(root / "node-cascade/result.json")
     return [
+        compact(
+            dict(
+                pillow_vs_selection=pillow["advice"],
+                roles=pillow["roles"],
+                status=pillow["status"],
+                summary=pillow["summary"],
+                pairs=pillow["pairs"],
+            )
+        ),
+        compact(
+            dict(
+                cascade=cascade["decision"],
+                summary=cascade["summary"],
+                pairs=cascade["pairs"],
+                rollback=cascade["rollback"],
+                original_exports=cascade["original_exports"],
+            )
+        ),
+        compact(
+            dict(
+                node_trial=node["comparisons"],
+                node=node["engine"],
+                compile_ns=node["compile_ns"],
+                samples=[
+                    {
+                        k: [
+                            v["elapsed_ns"],
+                            v["cpu_ns"],
+                            v["worker_ns"],
+                            v["rss_bytes"],
+                            v["abi"],
+                        ]
+                        for k, v in row.items()
+                    }
+                    for row in node["rounds"]
+                ],
+                passes=node["rounds"][0]["map"]["passes"],
+            )
+        ),
         compact(
             dict(
                 png_consumer=load(root / "live.json"),

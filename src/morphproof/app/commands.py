@@ -39,6 +39,7 @@ def _migrate(args):
                             "plan",
                             "summary",
                             "error",
+                            "coverage_gaps",
                             "retained_requests",
                             "violations",
                         )
@@ -70,6 +71,8 @@ def _accept(args):
                     "plan",
                     "summary",
                     "error",
+                    "purpose",
+                    "coverage_gaps",
                     "retained_requests",
                     "violations",
                     "rollback",
@@ -79,6 +82,24 @@ def _accept(args):
             indent=2,
         )
     )
+    return int(result["status"] != "compatible")
+
+
+def _compare(args):
+    from .comparison import compare
+
+    result = compare(args.run, args.alternative, args.output, preload=args.preload)
+    keys = (
+        "status",
+        "advice",
+        "roles",
+        "plan",
+        "summary",
+        "violations",
+        "failed_side",
+        "error",
+    )
+    print(json.dumps({k: result[k] for k in keys if k in result}, indent=2))
     return int(result["status"] != "compatible")
 
 
@@ -149,5 +170,22 @@ def configure(commands):
     package.add_argument("run", type=Path)
     package.add_argument("--evaluation", type=Path, required=True)
     package.set_defaults(execute=_package)
-    for cmd in [migrate, accept, package]:
+    compare = commands.add_parser(
+        "compare", help="Measure a library alternative against the development choice"
+    )
+    compare.add_argument("run", type=Path)
+    compare.add_argument(
+        "--alternative",
+        type=Path,
+        required=True,
+        help="Trusted replacement for the entry module",
+    )
+    compare.add_argument(
+        "--preload",
+        action="append",
+        default=[],
+        help="Additional supported numerical dependency, repeatable",
+    )
+    compare.set_defaults(execute=_compare)
+    for cmd in [migrate, accept, package, compare]:
         cmd.add_argument("-o", "--output", type=Path, required=True)

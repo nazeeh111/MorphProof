@@ -16,7 +16,7 @@ import pytest
 
 from morphproof.app.bindings import DomainError, Router
 from morphproof.app.build import compile_source
-from morphproof.app.challenge import difference, route_check
+from morphproof.app.challenge import Challenge, difference, route_check
 from morphproof.app.decision import alternatives, choose, order, summary
 from morphproof.app.lower import emit, generate
 from morphproof.app.spec import application, cases, observed, save
@@ -200,6 +200,23 @@ def test_byte_filters(tmp_path, monkeypatch):
                     with pytest.raises(DomainError):
                         now(stride, row, row, row)
     sys.modules.pop("png")
+
+
+@native
+def test_identical_unfiltered_png_outputs_cannot_qualify(tmp_path):
+    from runpy import run_path
+    case = run_path(str(EXAMPLES / "png" / "images.py"))["case"]
+    d = tmp_path / "unused-filters"
+    m, files, targets = make(d, "png")
+    rows = [case(4, 10, [0], 91), case(17, 8, [0], 0)]
+    ref = collect(m, files, rows)
+    outcome = Challenge(m, files, rows, ref, d, targets).test(plan(list(targets), transfer="copy"))
+    assert outcome["status"] == "incomplete"
+    assert outcome["coverage_gaps"] == sorted(targets)
+    assert "Reference workload did not call" in outcome["error"]
+    assert outcome["executions"][0]["abi"] == {}
+    assert not outcome["routes"] and "pairs" not in outcome
+    assert outcome["still_python"]["png:Reader.undo_filter"]["calls"] == 18
 
 
 @native

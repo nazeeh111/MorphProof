@@ -1,0 +1,1 @@
+{"entry": "decode:read", "status": "compatible", "crossings": [164, 164, 328], "rollback": "compatible", "images": 3, "pixel_sha256": ["617780dcca23d2c18fbc291cb3938858d095d8b156cbe643aca7a9d9bec1b13e", "03269ae0b7f72b3ebfecb15f8c258ab2850ed1efd910e279234be56235b13739", "af7127bf3324f3d2779842c0395c15031037dd6efcc173f07af2916d57d1bf08"]}

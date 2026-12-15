@@ -18,3 +18,6 @@ must match for every call.
 - The post-holdout integer example compares with an independent NumPy
   prefix-sum and running-minimum algorithm in signed 64 bits. The declared
   bounds make the prefix sums and differences representable.
+
+- The Node sensor has a [handwritten indexed loop](node-sensor.mjs). It
+  handles the public sensor example only. See [the three-way procedure](../../docs/node.md#a-stronger-local-baseline).

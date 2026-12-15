@@ -333,6 +333,24 @@ def panel(jobs, method=METHOD, apps=("png", "qr", "array", "telemetry")):
         else:
             print(app, "kept original")
         other = next(r for r in notes if isinstance(r, dict) and "alternative" in r)
+        if "direct" in other:
+            versus = other["direct"]
+            check(
+                versus["plan"] == joint and trials[joint]["deploy"],
+                "Wrong library comparator",
+            )
+            if versus["status"] == "compatible":
+                direct = paired(versus)
+                check(
+                    versus["native"] == trials[joint]["fresh"]["abi"],
+                    "Changed direct execution path",
+                )
+                useful = direct["useful"] and not versus["violations"]
+                check(
+                    (versus["advice"] == "review-alternative") == useful,
+                    "Incorrect comparison advice",
+                )
+                print("  selected time over library time", round(direct["speedup"], 3))
         if other["alternative"] == "compatible":
             paired(other["fresh"])
             if raw:
@@ -373,6 +391,177 @@ def local():
                 paired(trial)
 
 
+def external():
+    base = Path("external-darwin")
+    hosted = load("github-external.json")
+    check(
+        hosted["commit"] == "f73d4cca33853e808907f996207e7a141a97d18c",
+        "Image harness revision",
+    )
+    notes = hosted["checks"]["holdout"]["notices"]
+    freeze = next(x for x in notes if "selected" in x)
+    selected = load(base / "selection.json")
+    check(
+        selected["study_sha256"] == sha(base / "study/study.json"),
+        "External selection changed",
+    )
+    for choice in (selected, freeze):
+        check(
+            choice["method"]
+            == "98da85ef1d24e7e96d45acae50c4e048a545e08aa93dad24dc726423373a38c9",
+            "Image engine",
+        )
+        eligible = []
+        for attempt in choice["attempts"]:
+            med = paired(attempt)
+            if med["useful"] and attempt["status"] == "compatible":
+                eligible.append(
+                    (
+                        med["candidate_ns"],
+                        len(attempt["plan"]["members"]),
+                        attempt["id"],
+                    )
+                )
+        check(
+            min(eligible)[-1] == choice["selected"] == "74566245ebc3",
+            "Unexpected development choice",
+        )
+    for size, count in ((72, 6), (618, 4)):
+        folder = base / str(size)
+        platform = next(x for x in notes if x.get("size") == size)
+        local_result = load(folder / "result.json")
+        check(
+            platform["selection_sha256"] == digest(freeze)
+            and local_result["selection_sha256"] == digest(selected),
+            "Wrong frozen selection",
+        )
+        check(
+            len(local_result["sources"]) == count
+            and all(
+                local_result[key] == platform[key]
+                for key in (
+                    "sources",
+                    "reference",
+                    "workload_sha256",
+                    "plan",
+                    "purpose",
+                    "error",
+                )
+            ),
+            "External workload drift",
+        )
+        survey = load(folder / "accept/survey.json")
+        result = load(folder / "accept/acceptance.json")
+        check(survey["distinct_returns"] == count, "Incomplete image observations")
+        check(
+            digest(survey["observations"])
+            == result["executions"][0]["observation_sha256"]
+            == platform["reference"],
+            "Output changed",
+        )
+        check(
+            survey["graph"]["nodes"]["png:Reader.undo_filter"]["calls"] == size * count,
+            "Dispatch count",
+        )
+        check(
+            load(base / "filters.json")[str(size)]["totals"] == {"0": size * count},
+            "Scanline totals",
+        )
+        for row in (platform, local_result):
+            check(
+                row["status"] == "error"
+                and row["decision"] == "original"
+                and row["reference_filters"] == {}
+                and not row["fresh"]["abi"]
+                and not row["fresh"]["pairs"],
+                "Unobserved Rust work was scored",
+            )
+            check(row["pillow"]["status"] == "compatible", "Pillow comparison")
+            paired(row["pillow"]["fresh"])
+            requests(row["pillow"]["fresh"])
+        print(
+            "External inputs", size, "pixels", count, "images, no native filter calls"
+        )
+
+
+def installed():
+    records = load("github-packages.json")["portable"]
+    live = load("consumer/png-live.json")
+    offline = load("consumer/png-offline.json")
+    check(live == records["png_consumer"], "Consumer output differs between platforms")
+    check(
+        live["status"] == live["rollback"] == "compatible"
+        and live["crossings"] == [164, 164, 328]
+        and sum(offline["abi"].values()) == 164
+        and offline["sequence_calls"] == 9
+        and offline["cases"] == 3,
+        "Missing original leg",
+    )
+    check(
+        records["meter_consumer"]["crossings"] == [1, 1, 2], "Missing stateful switch"
+    )
+
+    def archived(name):
+        return json.loads(gzip.decompress((BASE / "consumer" / name).read_bytes()))
+
+    meter = archived("meter-study.json.gz")
+    fresh = archived("meter-acceptance.json.gz")
+    first = next(
+        a for a in meter["generations"][-1]["attempts"] if a["id"] == meter["selected"]
+    )
+    check(
+        paired(first)["useful"] and not paired(fresh)["useful"],
+        "Expected different development and fresh gates",
+    )
+    check(
+        fresh["decision"] == "original" and fresh["rollback"] == "compatible",
+        "Unexpected release",
+    )
+    check(fresh["plan"] == first["plan"], "Changed plan")
+
+
+def node_examples():
+    for app in ("sensor", "cascade"):
+        root = Path("node") / app
+        final = load(root / "result.json")
+        check(
+            final["build_sha256"] == sha(root / "build.json"),
+            "Changed Node build record",
+        )
+        for sample, n in [(load(root / "development.json"), 3), (final, 2)]:
+            check(paired(sample)["useful"], "Recorded Node timing gate")
+            rows = sample["executions"]
+            check(
+                len(rows) == 10
+                and all(
+                    row["observations"] == rows[0]["observations"]
+                    and row["native_calls"]
+                    == row["abi_calls"]
+                    == (n if row["side"] == "native" else 0)
+                    and row["rollback"]
+                    for row in rows
+                ),
+                app + " observations",
+            )
+    extra = load("node/loop.json")
+    check(
+        extra["status"] == "compatible" and len(extra["rounds"]) == 5,
+        "Incomplete loop comparison",
+    )
+    for name, summary in extra["comparisons"].items():
+        a, b = name.split("_over_")
+        pairs = [
+            dict(
+                original_ns=p[a]["elapsed_ns"],
+                candidate_ns=p[b]["elapsed_ns"],
+                original_cpu_ns=p[a]["cpu_ns"],
+                candidate_cpu_ns=p[b]["cpu_ns"],
+            )
+            for p in extra["rounds"]
+        ]
+        paired(dict(summary=summary, pairs=pairs))
+
+
 def main():
     check(load("github-first.json")["commit"] == FROZEN, "Wrong first run")
     jobs = load("github-replication.json")["checks"]
@@ -382,6 +571,9 @@ def main():
     holdouts()
     panel(jobs)
     replay(jobs)
+    external()
+    installed()
+    node_examples()
     local()
     ablation = json.loads(gzip.decompress((BASE / "sensitivity.json.gz").read_bytes()))
     check(ablation["subjects"]["control"]["first_detected"] is None, "Control mismatch")

@@ -1,0 +1,262 @@
+{
+  "size": 72,
+  "decision": "original",
+  "status": "error",
+  "selection_sha256": "b74f43a88b09bfc0cfe39dc9584d56e7b447381e519046271be6e7a041adafd5",
+  "sources": [
+    {
+      "path": "color/72x72/1F99F.png",
+      "blob": "8f28576ea679e1d3db91d8fc97be557033d260b5",
+      "sha256": "5c7c10fcc758af44c18b96e6cb948f6683af40963175fe9419e67763d53b8e85",
+      "bytes": 2028,
+      "bit_depth": 8,
+      "color_type": 3
+    },
+    {
+      "path": "color/72x72/E15A.png",
+      "blob": "a5ec8afba7a845b82fb59e12d5e600fc205c4397",
+      "sha256": "14667f962a057f5df474c25fa57d3332505132aded9693414c76f87d39320b97",
+      "bytes": 1728,
+      "bit_depth": 8,
+      "color_type": 3
+    },
+    {
+      "path": "color/72x72/2935.png",
+      "blob": "ea16901c1707fd493da93de3bbf37ae34e06e5b2",
+      "sha256": "fbac4bfec54d3430505ff994ccc1276842faf1bafcb67da6d2f78adabeed78d4",
+      "bytes": 1373,
+      "bit_depth": 8,
+      "color_type": 3
+    },
+    {
+      "path": "color/72x72/1F9B5.png",
+      "blob": "4a76be3dd591ccd7faecd9e2643d5c6c55d68af3",
+      "sha256": "937d4e906a0d2387d4e67285337ecf7ef1767cebe2bffa19d7d60c19b475514a",
+      "bytes": 1733,
+      "bit_depth": 8,
+      "color_type": 3
+    },
+    {
+      "path": "color/72x72/1FAA5.png",
+      "blob": "d6997856c87a98ac588d85d3f6148b3a5cea203f",
+      "sha256": "56de28575d9806a274aa78df0e33f883f44c6391cfec64054aff178c23e2c3b6",
+      "bytes": 1506,
+      "bit_depth": 8,
+      "color_type": 3
+    },
+    {
+      "path": "color/72x72/1FAC3-1F3FD.png",
+      "blob": "f7aebc44be6116a0f999eb166544a8950012d4a2",
+      "sha256": "e7a5ae76d430427bfeaa47c0757c2036efe94a4f699ec32470d6caf4b2e77ead",
+      "bytes": 2147,
+      "bit_depth": 8,
+      "color_type": 3
+    }
+  ],
+  "acquisition_ns": 23462726500,
+  "workload_sha256": "c2c6844b93f7177bb5c9c25409e9446489e316a561a86f533949869aa13e2b22",
+  "plan": {
+    "members": [
+      "png:undo_filter_average",
+      "png:undo_filter_paeth",
+      "png:undo_filter_sub",
+      "png:undo_filter_up"
+    ],
+    "transfer": "copy",
+    "state": "none",
+    "batch": 0
+  },
+  "purpose": "first-use",
+  "fresh": {
+    "summary": null,
+    "request_ids": [],
+    "request_ns": {
+      "original": [],
+      "candidate": []
+    },
+    "pairs": [],
+    "metrics": {},
+    "regressions": [],
+    "rollback": "unverified",
+    "abi": {},
+    "routes": null,
+    "retained_requests": null,
+    "violations": null,
+    "remaining": {},
+    "wall_ns": 2956859500
+  },
+  "route": null,
+  "error": "Missing or inconsistent independent ABI call counts",
+  "reference": "d02021c8643caa7988ab1c17c345dac92a615600fa767340c167ae99450e6a43",
+  "reference_filters": {},
+  "pillow": {
+    "status": "compatible",
+    "fresh": {
+      "summary": {
+        "original_ns": 2102835,
+        "candidate_ns": 41121165,
+        "speedup": 0.04390244151070842,
+        "cpu_speedup": 0.04962962962962963,
+        "paired_wins": 1,
+        "trials": 5,
+        "useful": false
+      },
+      "request_ids": [
+        "1F99F",
+        "E15A",
+        "2935",
+        "1F9B5",
+        "1FAA5",
+        "1FAC3-1F3FD"
+      ],
+      "request_ns": {
+        "original": [
+          [
+            706375,
+            504959,
+            239167,
+            175791,
+            125417,
+            120958
+          ],
+          [
+            1115833,
+            349959,
+            206167,
+            192334,
+            188500,
+            186709
+          ],
+          [
+            1023500,
+            243667,
+            383292,
+            165084,
+            149208,
+            138084
+          ],
+          [
+            667000,
+            163792,
+            124459,
+            229583,
+            225792,
+            49457583
+          ],
+          [
+            400542,
+            184208,
+            164375,
+            150500,
+            146291,
+            155333
+          ]
+        ],
+        "candidate": [
+          [
+            40085208,
+            196541,
+            360916,
+            165959,
+            167958,
+            144583
+          ],
+          [
+            49553417,
+            266750,
+            620958,
+            158167,
+            219167,
+            192417
+          ],
+          [
+            849224417,
+            232042,
+            120583,
+            124625,
+            256917,
+            165833
+          ],
+          [
+            34041125,
+            288208,
+            192750,
+            102333,
+            123167,
+            87083
+          ],
+          [
+            33775583,
+            186292,
+            126667,
+            107750,
+            101917,
+            105708
+          ]
+        ]
+      },
+      "pairs": [
+        {
+          "original_ns": 1872667,
+          "original_cpu_ns": 1541000,
+          "candidate_ns": 41121165,
+          "candidate_cpu_ns": 31050000
+        },
+        {
+          "candidate_ns": 51010876,
+          "candidate_cpu_ns": 30541000,
+          "original_ns": 2239502,
+          "original_cpu_ns": 1673000
+        },
+        {
+          "original_ns": 2102835,
+          "original_cpu_ns": 1418000,
+          "candidate_ns": 850124417,
+          "candidate_cpu_ns": 33217000
+        },
+        {
+          "candidate_ns": 34834666,
+          "candidate_cpu_ns": 29273000,
+          "original_ns": 50868209,
+          "original_cpu_ns": 1691000
+        },
+        {
+          "original_ns": 1201249,
+          "original_cpu_ns": 1217000,
+          "candidate_ns": 34403917,
+          "candidate_cpu_ns": 30228000
+        }
+      ],
+      "metrics": {
+        "original": {
+          "calls_per_second": 2853.2909144084056,
+          "peak_rss_bytes": 31391744,
+          "median_worker_ns": 2349195292,
+          "median_load_ns": 23678958,
+          "median_attach_ns": 2250
+        },
+        "candidate": {
+          "calls_per_second": 145.9102629996013,
+          "peak_rss_bytes": 37961728,
+          "median_worker_ns": 6116690791,
+          "median_load_ns": 1506500,
+          "median_attach_ns": 1917
+        }
+      },
+      "regressions": [
+        "1F99F",
+        "2935",
+        "1FAA5",
+        "1FAC3-1F3FD"
+      ],
+      "rollback": null,
+      "abi": {},
+      "routes": null,
+      "retained_requests": null,
+      "violations": null,
+      "remaining": {},
+      "wall_ns": null
+    }
+  },
+  "total_ns": 94659046916
+}

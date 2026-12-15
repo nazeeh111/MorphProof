@@ -1,0 +1,221 @@
+{
+  "size": 618,
+  "decision": "original",
+  "status": "error",
+  "selection_sha256": "b74f43a88b09bfc0cfe39dc9584d56e7b447381e519046271be6e7a041adafd5",
+  "sources": [
+    {
+      "path": "color/618x618/1F469-200D-2764-FE0F-200D-1F468.png",
+      "blob": "c5b0acee9248404b36ffa0f2fae8bdb51b5a401b",
+      "sha256": "2f1ebd8c0b7f9673259eaa78e67c175a4fed87f0d232f3a6d1a2980f75432f68",
+      "bytes": 17335,
+      "bit_depth": 8,
+      "color_type": 3
+    },
+    {
+      "path": "color/618x618/1F317.png",
+      "blob": "abca4618876724e05d7eb8099102ffd73d4c3be5",
+      "sha256": "cdb0c672ace382e1d4728725658633776242a55d93e6c645c9d36559668aadc6",
+      "bytes": 9532,
+      "bit_depth": 8,
+      "color_type": 3
+    },
+    {
+      "path": "color/618x618/1F9D1-1F3FE-200D-1F9AF.png",
+      "blob": "4df8b0019a894d2e6648a20bb8ab44b728f05356",
+      "sha256": "e75b4858b840ab8b10c67ed1fdf5ae9886461319f49360673ea049dda53c1bac",
+      "bytes": 13633,
+      "bit_depth": 8,
+      "color_type": 3
+    },
+    {
+      "path": "color/618x618/1F469-1F3FF-200D-2764-FE0F-200D-1F468-1F3FE.png",
+      "blob": "477bde70f506997b8f66a410a0d21ff1223b679d",
+      "sha256": "fee4f93374a7db9115947ff728399b2e53876ab944252fc4c01bfb120d1e8271",
+      "bytes": 17285,
+      "bit_depth": 8,
+      "color_type": 3
+    }
+  ],
+  "acquisition_ns": 16752385625,
+  "workload_sha256": "62859761da8cc13180492f8541a6bb087714c2b6885313ebb6b0af15c95a49a5",
+  "plan": {
+    "members": [
+      "png:undo_filter_average",
+      "png:undo_filter_paeth",
+      "png:undo_filter_sub",
+      "png:undo_filter_up"
+    ],
+    "transfer": "copy",
+    "state": "none",
+    "batch": 0
+  },
+  "purpose": "first-use",
+  "fresh": {
+    "summary": null,
+    "request_ids": [],
+    "request_ns": {
+      "original": [],
+      "candidate": []
+    },
+    "pairs": [],
+    "metrics": {},
+    "regressions": [],
+    "rollback": "unverified",
+    "abi": {},
+    "routes": null,
+    "retained_requests": null,
+    "violations": null,
+    "remaining": {},
+    "wall_ns": 6330481708
+  },
+  "route": null,
+  "error": "Missing or inconsistent independent ABI call counts",
+  "reference": "440236f865fb8bf57d19bed162662e3f4ada25be8ed82d9560f1d089444043e3",
+  "reference_filters": {},
+  "pillow": {
+    "status": "compatible",
+    "fresh": {
+      "summary": {
+        "original_ns": 281462668,
+        "candidate_ns": 48815501,
+        "speedup": 0.4916003536752558,
+        "cpu_speedup": 0.17258518474160128,
+        "paired_wins": 2,
+        "trials": 5,
+        "useful": false
+      },
+      "request_ids": [
+        "1F469-200D-2764-FE0F-200D-1F468",
+        "1F317",
+        "1F9D1-1F3FE-200D-1F9AF",
+        "1F469-1F3FF-200D-2764-FE0F-200D-1F468-1F3FE"
+      ],
+      "request_ns": {
+        "original": [
+          [
+            310575083,
+            1348375,
+            4319375,
+            1530375
+          ],
+          [
+            3644334,
+            2265750,
+            1985709,
+            3259250
+          ],
+          [
+            242582792,
+            47817375,
+            1257125,
+            1210792
+          ],
+          [
+            1343209,
+            34475292,
+            244499833,
+            1144334
+          ],
+          [
+            38510542,
+            100649000,
+            43377375,
+            1150625
+          ]
+        ],
+        "candidate": [
+          [
+            25896708,
+            527292,
+            495333,
+            551917
+          ],
+          [
+            46404458,
+            603667,
+            1148667,
+            658709
+          ],
+          [
+            593994750,
+            542000,
+            600916,
+            606584
+          ],
+          [
+            946913042,
+            893791,
+            1873292,
+            901750
+          ],
+          [
+            38354791,
+            723792,
+            694208,
+            730166
+          ]
+        ]
+      },
+      "pairs": [
+        {
+          "original_ns": 317773208,
+          "original_cpu_ns": 6087000,
+          "candidate_ns": 27471250,
+          "candidate_cpu_ns": 25607000
+        },
+        {
+          "candidate_ns": 48815501,
+          "candidate_cpu_ns": 30204000,
+          "original_ns": 11155043,
+          "original_cpu_ns": 6644000
+        },
+        {
+          "original_ns": 292868084,
+          "original_cpu_ns": 5785000,
+          "candidate_ns": 595744250,
+          "candidate_cpu_ns": 33935000
+        },
+        {
+          "candidate_ns": 950581875,
+          "candidate_cpu_ns": 35203000,
+          "original_ns": 281462668,
+          "original_cpu_ns": 5124000
+        },
+        {
+          "original_ns": 183687542,
+          "original_cpu_ns": 5764000,
+          "candidate_ns": 40502957,
+          "candidate_cpu_ns": 33398000
+        }
+      ],
+      "metrics": {
+        "original": {
+          "calls_per_second": 14.211476173458285,
+          "peak_rss_bytes": 33243136,
+          "median_worker_ns": 2419452667,
+          "median_load_ns": 314323875,
+          "median_attach_ns": 2500
+        },
+        "candidate": {
+          "calls_per_second": 81.94118503464709,
+          "peak_rss_bytes": 39845888,
+          "median_worker_ns": 4107893167,
+          "median_load_ns": 1631208,
+          "median_attach_ns": 2333
+        }
+      },
+      "regressions": [
+        "1F469-200D-2764-FE0F-200D-1F468"
+      ],
+      "rollback": null,
+      "abi": {},
+      "routes": null,
+      "retained_requests": null,
+      "violations": null,
+      "remaining": {},
+      "wall_ns": null
+    }
+  },
+  "total_ns": 132131661959
+}
